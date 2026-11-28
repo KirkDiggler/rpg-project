@@ -443,8 +443,17 @@ Five finishes switch their color and matching normal together in the real render
 13 browser checks cover normal modes, history, unchanged geometry/trim/neighbor.
 Fresh-browser import has zero engine refusals/page crashes.88 focused tests and14
 provider checks pass. [Private evidence](https://github.com/KirkDiggler/rpg-game-assets/tree/feat/material-channels/evidence/material-channels/courtyard-walls).
-Operator early look and full acceptance remain; no personal castle file was supplied
-or changed, and other castle walls retain their authored appearances.
+Kirk accepted the wall early view ("works great",1192#issuecomment-7245412926).
+No personal castle file was supplied or changed; other castle walls retain their
+authored appearances. Full S7 acceptance/review/release gates remain.
+
+**Wall delivery check (same code heads):** an isolated copy starts inside the
+courtyard for reachable observation. Actual UI strength0.5 → Save copy → Play
+preserves the dimensionless value and paired normal. Fresh browser/reload and a
+cold API restart retain0.5 after its source file changes to2, without a source
+fetch. Two separate player/browser identities also receive/render0.5. This does
+not claim the standing castle ingress script or NPC/frame boundaries were walked.
+[Private delivery receipts](https://github.com/KirkDiggler/rpg-game-assets/tree/feat/material-channels/evidence/material-channels/courtyard-wall-walk).
 
 **Files:** private Assets `evidence/material-channels/` and selected recipe/catalog
 changes via normal custody; one untracked API `content/material-channels-walk.yaml`;
@@ -455,13 +464,16 @@ pins; saved native document and captured values; reproducible review/walk eviden
 Original/default exact restore; Off/0.5/1/2 only within verified ranges; two
 placements differ independently. Source-zero case stays fixed. No broad enrollment,
 operator deployment, parked-gateway work or substitute door-palette work.
-- [x] Boot own isolated ports and offer the wall-focused early view before walk/review; operator look remains pending.
+- [x] Boot own isolated ports and offer the wall-focused early view before walk/review; Kirk reports "works great".
 - [ ] Verify actual material effects, height/normal basis, standing/downed and
   supported frame behavior through ordinary editing; preserve private evidence.
 - [ ] Obtain any required exact provider publication approval; install atomically
   with genuine receipt and normal merged-source consumption policy.
-- [ ] Run named native/Play/reload/cold-host and two-recipient checks plus applicable
-  standing castle steps; measure costs before deferring them.
+- [x] Wall-specific native Save-copy → Play/reload, changed-source cold-host and
+  two-player/browser checks; exact values and source-fetch absence recorded.
+- [ ] Complete remaining named NPC/frame/real-emissive checks and applicable
+  standing castle steps before claiming full S7 acceptance; measure costs before
+  deferring them. Lantern promotion remains parked, not a courtyard prerequisite.
 - [ ] Conduct the required bounded independent feature review after the operator's
   early look; fix/disposition findings and run affected gates.
 - [ ] Hand operator the inside-out merge order; adopt real tags/pins and recheck

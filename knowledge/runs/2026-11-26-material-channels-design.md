@@ -29,3 +29,13 @@ Slice [rpg-project#1192](https://github.com/KirkDiggler/rpg-project/issues/1192)
 **Interpretation:** Lantern preparation was useful capability proof but was becoming a delivery detour. Its promotion is parked, not a courtyard prerequisite. A first scratch copy used PyYAML and changed authored `on` keys to boolean keys; engine refusal exposed the mistake. Byte-preserving targeted edits corrected preparation without changing product code. A probe's allocation-ID assertion was also too strong for intentionally recreated fitted geometry; actual position/normal/index hashes are the correct invariant. Inline screenshots were omitted by the image reader, so numeric browser checks are not visual acceptance.
 
 **Next:** Operator early look at <http://localhost:3198/_job_1192_courtyard.html>, then continue the courtyard work and the remaining acceptance/review gates on [1192](https://github.com/KirkDiggler/rpg-project/issues/1192). No provider publication, merge or deployment is authorized by this preview.
+
+## 2026-11-28 — after the accepted wall look
+
+**Question:** Does the accepted wall behavior hold through real save and captured Play, rather than only native editing?
+
+**Evidence:** Kirk reports "works great" — [accepted look](https://github.com/KirkDiggler/rpg-project/issues/1192#issuecomment-7245412926). At the same Web/API heads, a separate owned walk copy starts inside the courtyard. UI strength0.5 survives Save-copy, Play, fresh-browser resume and reload. Its saved source is then changed to2 through authoring; warm and cold-host resumes still render captured0.5, without fetching the source. Two separate player/browser identities also receive and render0.5 with matching normals — [private receipts](https://github.com/KirkDiggler/rpg-game-assets/tree/feat/material-channels/evidence/material-channels/courtyard-wall-walk).
+
+**Interpretation:** The actual wall journey supports dimensionless captured intent and source independence. An initial probe waited for network-idle despite persistent gRPC streams and timed out after the Play UI had resumed; the corrected check waits for the actual control and material state. The first two-player setup omitted the required campaign ID; the existing Studio constant corrected the fixture. Neither needed product changes. This does not stand in for hidden-NPC/frame checks or the standing castle ingress walk.
+
+**Next:** Courtyard population remains the goal; lantern promotion stays parked. Independent review and remaining feature/provider/release gates still apply. No merge permission was inferred from the accepted look.
