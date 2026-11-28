@@ -427,11 +427,25 @@ T2/T8; code gates do not approve source installation or merging.
 
 **Delivers:** integrated R1–R10 finish line. **Owner:** lead across existing owners.
 **Prerequisites:** T1–T7, genuine dependency pins, isolated environment.
-**Current decision gate:** the normalized lantern is a new unpinned world ref;
-normal preview refuses it without changing the existing wall-only preview. The
-operator must choose the world-asset prerequisite/publication sequence or approve
-a bounded candidate-world preview extension. No publication permission is inferred
-from preparation approval — [checkpoint and recommendation](https://github.com/KirkDiggler/rpg-project/issues/1192#issuecomment-7237784887).
+**Current operator priority:** populate the courtyard, with walls as a major part
+of that work. Channel controls serve the walls and eligible props; a separate
+lantern promotion is parked, not a prerequisite for courtyard progress. The next
+early view uses existing verified wall assets and approved props. Preserve the
+lantern evidence and capability-based emissive support without adding a new asset
+campaign or preview infrastructure. Full S7 acceptance and release gates remain;
+this priority correction does not imply publication, merge or deployment permission.
+
+**Wall early view (2026-11-28):** isolated `local/material-channels`, Web3198/API8138,
+Web7c822c5b/API f8369513. Open <http://localhost:3198/_job_1192_courtyard.html>.
+Two front courtyard walls in a copy of the shipped reference use Castle Wall01;
+only the west wall starts with Large gray masonry, the east remains Original.
+Five finishes switch their color and matching normal together in the real renderer;
+13 browser checks cover normal modes, history, unchanged geometry/trim/neighbor.
+Fresh-browser import has zero engine refusals/page crashes.88 focused tests and14
+provider checks pass. [Private evidence](https://github.com/KirkDiggler/rpg-game-assets/tree/feat/material-channels/evidence/material-channels/courtyard-walls).
+Operator early look and full acceptance remain; no personal castle file was supplied
+or changed, and other castle walls retain their authored appearances.
+
 **Files:** private Assets `evidence/material-channels/` and selected recipe/catalog
 changes via normal custody; one untracked API `content/material-channels-walk.yaml`;
 Project plan/checklist/run record; normal dependency files only for final repins.
@@ -441,7 +455,7 @@ pins; saved native document and captured values; reproducible review/walk eviden
 Original/default exact restore; Off/0.5/1/2 only within verified ranges; two
 placements differ independently. Source-zero case stays fixed. No broad enrollment,
 operator deployment, parked-gateway work or substitute door-palette work.
-- [ ] Boot own isolated ports and offer the early view before walk/review.
+- [x] Boot own isolated ports and offer the wall-focused early view before walk/review; operator look remains pending.
 - [ ] Verify actual material effects, height/normal basis, standing/downed and
   supported frame behavior through ordinary editing; preserve private evidence.
 - [ ] Obtain any required exact provider publication approval; install atomically

@@ -19,3 +19,13 @@ Slice [rpg-project#1192](https://github.com/KirkDiggler/rpg-project/issues/1192)
 ## Mistaken
 
 - A first draft could have treated one NPC appearance ref as one GLB; the author check caught the omitted representation contract before implementation and the design now requires both bindings — [design case file](https://github.com/KirkDiggler/rpg-project/pull/1189).
+
+## 2026-11-28 — courtyard wall early view
+
+**Question:** Can the completed controls move courtyard population forward without making lantern promotion the next milestone?
+
+**Evidence:** Kirk redirected the work toward filling the courtyard, walls first, and confirmed that selecting a brick style should carry its matching normal map. The existing wall-only candidate runs on isolated Web3198/API8138 at Web7c822c5b/API f8369513. Two plain front courtyard walls in a reference-copy castle use the published Castle Wall01; the personal castle file was not supplied or changed.88 focused tests,14 provider checks and13 browser checks pass; a fresh browser imports the real Studio download with zero engine refusals/page crashes. Five looks carry matching color/normal images; normal modes/history preserve geometry bytes, trim and the second placement — [private evidence](https://github.com/KirkDiggler/rpg-game-assets/tree/feat/material-channels/evidence/material-channels/courtyard-walls).
+
+**Interpretation:** Lantern preparation was useful capability proof but was becoming a delivery detour. Its promotion is parked, not a courtyard prerequisite. A first scratch copy used PyYAML and changed authored `on` keys to boolean keys; engine refusal exposed the mistake. Byte-preserving targeted edits corrected preparation without changing product code. A probe's allocation-ID assertion was also too strong for intentionally recreated fitted geometry; actual position/normal/index hashes are the correct invariant. Inline screenshots were omitted by the image reader, so numeric browser checks are not visual acceptance.
+
+**Next:** Operator early look at <http://localhost:3198/_job_1192_courtyard.html>, then continue the courtyard work and the remaining acceptance/review gates on [1192](https://github.com/KirkDiggler/rpg-project/issues/1192). No provider publication, merge or deployment is authorized by this preview.
