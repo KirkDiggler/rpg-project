@@ -91,3 +91,10 @@ flowchart LR
   re-pins them here.
 - **Hold or toggle.** The over-the-shoulder look is held on the spike; a
   toggle may suit play better once the HUD exists.
+- **The seated member's own standing in free roam.** No contract surface
+  carries it outside a fight (`Participant.standing` exists only on the turn
+  clock), so the panel offers `Wait` unconditionally and shows the engine's
+  refusal when it refuses. A surface for it belongs to rpg-api.
+- **Verbs without an interaction.** The engine affords Activate, Speak, Open
+  and the rest; the panel shows a button only for a verb the client can
+  execute, and each of those becomes a button when its targeting has a slice.
