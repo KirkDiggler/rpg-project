@@ -6,6 +6,12 @@
 **Goal:** Populate an editable copy of the accepted courtyard with shipped props,
 keeping its routes, walls and encounter readable and intact.
 
+**Current checkpoint:** Tasks1/2 complete; operator early look pending at
+<http://localhost:3198/_job_1306_courtyard.html>.22 props/11 pinned models, exact
+old-document preservation, zero engine refusals, real renderer bounds/resource
+checks and move/Undo/Redo/native download pass.159 focused tests pass. No Play/
+movement or composition-acceptance claim yet; Task3 waits for the early look.
+
 **Architecture:** Existing catalog identities → `addProp` / `reconcileRoomDraft`
 and explicit `seedDeclarations` → normal native YAML codec → real Studio import
 and authoring validation. The renderer and engine retain their existing ownership.
@@ -54,14 +60,14 @@ transform, id)`; `reconcileRoomDraft(draft, scene)`; `seedDeclarations(ids,bound
 **Produces:** one native document with stable `courtyard-1306-*` placement IDs,
 explicit per-item movement footprints and unchanged prior document facts.
 
-- [ ] Specify three small zones: southwest water/seating, northeast tables,
+- [x] Specify three small zones: southwest water/seating, northeast tables,
   northwest/southeast supplies. Exact refs/transforms live in the private recipe.
-- [ ] Check recipe refs are in the served pin and compare all new rotated bounds
+- [x] Check recipe refs are in the served pin and compare all new rotated bounds
   against corridor/yard limits, each other, existing props and door approaches.
-- [ ] Author via existing helpers, not a second YAML parser. Validate the native
+- [x] Author via existing helpers, not a second YAML parser. Validate the native
   document and round-trip; strip only newly added IDs/declarations plus title and
   require equality with the decoded input, including scope and prior wall values.
-- [ ] Compile with normal `PutDungeon(validate_only)` under a new preview key;
+- [x] Compile with normal `PutDungeon(validate_only)` under a new preview key;
   require zero errors. Preserve full output and exact native/source hashes.
 
 **Verification:** `node .../_job_prepare_courtyard.mjs`; assertions refuse missing
@@ -75,14 +81,14 @@ round-trip. This is content verification, not a new application implementation.
 **Consumes:** Task1 native file. **Produces:** reproducible import entry, actual
 renderer measurements, source/consumer identities and operator Try-it steps.
 
-- [ ] Reuse the existing explicit-import launcher pattern at the same origin.
+- [x] Reuse the existing explicit-import launcher pattern at the same origin.
   Do not reset browser storage or replace the accepted wall entry.
-- [ ] Import in a fresh browser through the real Studio and wait for all named
+- [x] Import in a fresh browser through the real Studio and wait for all named
   loaded prop groups. Assert no missing-model fallbacks, measured rotated bounds
   match expectations, ground contact, correct pinned resources and zero refusals.
-- [ ] Exercise one ordinary prop move with Undo/Redo and native download, showing
+- [x] Exercise one ordinary prop move with Undo/Redo and native download, showing
   the result remains authorable, not a baked scene or substitute renderer.
-- [ ] Show courtyard-scale screenshots and the live entry. Do not claim an image
+- [x] Show courtyard-scale screenshots and the live entry. Do not claim an image
   was inspected if the image tool omits it. Commit private evidence and public
   tracking only, keeping source binaries out of public repos.
 
