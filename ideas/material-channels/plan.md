@@ -427,13 +427,14 @@ T2/T8; code gates do not approve source installation or merging.
 
 **Delivers:** integrated R1–R10 finish line. **Owner:** lead across existing owners.
 **Prerequisites:** T1–T7, genuine dependency pins, isolated environment.
-**Current operator priority:** populate the courtyard, with walls as a major part
-of that work. Channel controls serve the walls and eligible props; a separate
-lantern promotion is parked, not a prerequisite for courtyard progress. The next
-early view uses existing verified wall assets and approved props. Preserve the
-lantern evidence and capability-based emissive support without adding a new asset
-campaign or preview infrastructure. Full S7 acceptance and release gates remain;
-this priority correction does not imply publication, merge or deployment permission.
+**Current operator priority:** assets available to place, not courtyard layout.
+The wall preview/delivery checks are accepted. Kirk now requests the remaining
+three asset groups:18 market stall/dressing models,2 tree-base/paving models and
+the prepared lantern, and approved catch-up → preparation → integrated verification/
+independent review → dependency-order merge. Follow [the integration plan](integration-assets.md).
+Exact source approval/custody, checks and review remain gates; no deployment or
+layout work. The earlier decision to park the lantern is superseded by this
+explicit asset request, not by a general claim that all source inputs are approved.
 
 **Wall early view (2026-11-28):** isolated `local/material-channels`, Web3198/API8138,
 Web7c822c5b/API f8369513. Open <http://localhost:3198/_job_1192_courtyard.html>.
