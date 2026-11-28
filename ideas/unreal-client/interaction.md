@@ -12,7 +12,7 @@ numbering of [design.md](design.md#rulings) from R12. The story is
 ```mermaid
 flowchart LR
   subgraph hands["ARpgPlayerController — bindings, nothing else"]
-    K["LMB cell / figure<br/>RMB-drag pan · MMB-drag orbit + tilt<br/>wheel: levels · WASD pan<br/>E · F · Esc"]
+    K["LMB cell / figure<br/>RMB-drag pan · MMB-drag orbit + tilt<br/>wheel: levels · WASD pan · Q/E rotate<br/>F · Esc"]
   end
   subgraph play["URpgPlay — intent → declaration"]
     I["ClickCell → Move(path)<br/>ClickFigure → Attack<br/>EndTurn(declaration)<br/>reads Afforded.clock"]
@@ -48,8 +48,11 @@ flowchart LR
   HUD owns display only and never calls the engine, so the table shows what
   happened and cannot make anything happen.
 - A left click on a known floor cell is `Move` along the path `Afford` gave;
-  a left click on a seen figure is `Attack` on it; `End Turn` is the E key and
-  a button, offered only while the engine affords it.
+  a left click on a seen figure is `Attack` on it; `End Turn` is the HUD's
+  button alone, offered only while the engine affords it — no key ends a turn
+  (R17).
+- Q and E rotate the camera about the focus, one step of azimuth per press
+  held; they move the camera and nothing else.
 - The client draws what the player's observer has seen: a figure joins on
   `gained`, becomes a shadow on `lost`, returns on `gained`, and vanishes when
   its cell is re-seen empty; nothing is drawn the observer has never seen.
@@ -67,11 +70,12 @@ flowchart LR
 
 | ID | ruling | status | scope | ruled by | date |
 |----|--------|--------|-------|----------|------|
-| R12 | The control scheme: left click walks or swings; right-drag pans; middle-drag orbits about the focus (azimuth, and tilt within −20° to −80°); the wheel steps zoom levels; WASD pans; E and an HUD button end the turn; F toggles follow; Escape leaves. The web's scheme is a reference, not law: a scheme is chosen because it makes sense. | settled | unreal-client | KirkDiggler | 2026-11-28 |
+| R12 | The control scheme: left click walks or swings; right-drag pans; middle-drag orbits about the focus (azimuth, and tilt within −20° to −80°); the wheel steps zoom levels; WASD pans; F toggles follow; Escape leaves. (Its E binding for End Turn is superseded by R17.) The web's scheme is a reference, not law: a scheme is chosen because it makes sense. | settled — E binding superseded by R17 | unreal-client | KirkDiggler | 2026-11-28 |
 | R13 | The HUD and control panel show whose turn and which clock; the verbs the engine affords, as buttons — a targeted verb arms a selection, an unafforded one is greyed with its reason; the standing of the figures and the ring on whoever acts; the beats and refusals in the engine's words as a developer-only log. No hit points: the session contract carries none. | settled | unreal-client | KirkDiggler | 2026-11-28 |
 | R14 | The view is the player's knowledge: each player sees what their observer has seen and still sees, and nothing shared the engine did not share. A figure lost from sight stays as a shadow of what it was until it is seen again or its cell is re-seen empty. | settled | unreal-client | KirkDiggler | 2026-11-28 |
 | R15 | The camera: follow the player's figure by default. Four levels on the wheel — A 760 cm / −35° / FOV 50, B 3,300 cm / −60° / 42, C 4,500 cm / −65° / 42, D 7,500 cm / −72° / 42 — eased over about half a second with the pitch riding the distance; B is the default. The yaw is the player's (north-up until orbited) and is never forced behind a figure. Follow-the-turn: from B, ease to C when the acting figure leaves the central 40 % of the frame, return to B with the turn. The over-the-shoulder view is a key held to look, not a mode. Numbers from the operator's own run on the camera spike. | settled | unreal-client | KirkDiggler | 2026-11-28 |
 | R16 | Beats become motion as the game loop built it, from the record only. Sound and animation wait for their own story. | settled | unreal-client | KirkDiggler | 2026-11-28 |
+| R17 | Q and E rotate the camera about the focus. End Turn is the HUD's button alone: a key that ends a turn is a key someone presses by accident. | settled | unreal-client | KirkDiggler | 2026-11-29 |
 
 ## Open
 

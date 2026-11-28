@@ -33,7 +33,7 @@ flowchart LR
 
 | Component | Owns | Input → output |
 |---|---|---|
-| `ARpgPlayerController` | bindings | a key or pointer event → one call on `URpgPlay` (`ClickCell`, `ClickFigure`, `EndTurn`, `SetLevel`, `Orbit`, `Pan`, `ToggleFollow`) |
+| `ARpgPlayerController` | bindings | a key or pointer event → one call on `URpgPlay` (`ClickCell`, `ClickFigure`, `SetLevel`, `Rotate`, `Orbit`, `Pan`, `ToggleFollow`); End Turn has no binding — the HUD's button calls `URpgPlay::EndTurn` (R17) |
 | `URpgPlay` | intent and the clock | `ClickCell(Cell)` → `Session::Move(path)` with the path `Afforded` gave; `ClickFigure(Member)` → `Session::Attack`; `EndTurn()` → `Session::EndTurn(declaration_id)`; every call first reads `Afforded.clock` and `Afforded`'s verbs |
 | `rpgwire::Session` (`RpgWire`) | the engine's door | the gRPC verbs; back come `Afforded`, the record's beats, the sightings (`Session::View`) and the roster (`Member` with `kind`, `class_ref`, `monster_ref`, `appearance_ref`) |
 | `ARpgBoard` | what is drawn | `PlaceFigure(member, side, cell)`, `SetFigureSide`, `SetFigureDowned`, `Shadow(member)`, `ClearShadow(member)`; the camera rig's focus and level |
@@ -92,6 +92,7 @@ client's intent* shows a move that was refused as if it had been made.
 | Decision | Benefit | Cost / boundary | Not taken |
 |---|---|---|---|
 | bindings only in the controller (R12) | a scheme change touches one file | the play module's API must name every gesture | a controller that decides |
+| End Turn on the button alone (R17) | a turn cannot be given away by a slip of the finger | ending a turn takes a click | an End Turn key |
 | the yaw is the player's (R15) | the figure can be looked at from any side; turning never moves the camera | the player can lose the figure behind a wall — Open | a follow that swings behind the figure |
 | four fixed levels with the pitch riding the distance (R15) | every player sees the same framings; the transition is a thing to see | no continuous zoom about the cursor | a continuous band |
 | follow-the-turn with a dead zone (R15) | a round is watchable without a lurch | the camera moves on someone else's turn | a fixed camera; BG3's unconditional follow |
