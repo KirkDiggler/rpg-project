@@ -72,10 +72,10 @@ into motion, sound and animation is its own design and is not this document's
 
 ## Open
 
-- **O1 The interaction model.** How a first- or third-person controller
-  commits movement and ends turns against the engine's two clocks: on the
-  world clock, free-roam walking takes no declaration; on the turn clock,
-  every verb is declared. And how a beat becomes motion, sound and animation.
-  It is the client's own design, and it starts now: the story is
-  [rpg-project#1237](https://github.com/KirkDiggler/rpg-project/issues/1237). O2 is ruling R9; O3 is
-  settled by R5 to R8, by R10 and by the slice that mounts the content.
+- **O1 The interaction model — settled by [interaction.md](interaction.md),
+  rulings R12 to R16.** Hands, camera and table: bindings only in the
+  controller, intent in the play module, the view as the player's knowledge
+  with shadows for what is lost, four camera levels with the player's yaw,
+  motion from the record. Its open items live there (camera and walls; the
+  join flow). O2 is ruling R9; O3 is settled by R5 to R8, by R10 and by the
+  slice that mounts the content.
