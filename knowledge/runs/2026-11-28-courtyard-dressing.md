@@ -17,5 +17,6 @@
 
 ## Mistaken
 
+- I interpreted courtyard population as layout authoring; Kirk corrected the deliverable to assets being available to place. The favorable comment on the demo is not a request to continue composition work: layout refinement/walk/fold is parked and this pass ingested zero new models — [operator correction](https://github.com/KirkDiggler/rpg-project/issues/1306#issuecomment-7246499218).
 - Preparation initially skipped room normalization, then selected the smaller standalone scene validator; using the existing complete room validator fixed the probe without widening limits or weakening equality — [private record](https://github.com/KirkDiggler/rpg-game-assets/blob/feat/courtyard-dressing/evidence/courtyard-dressing/README.md).
 - A missing local-launcher favicon caused the first browser error check to fail; the exact console URL identified it and the launcher now declares a data favicon, leaving asset checks intact — [private record](https://github.com/KirkDiggler/rpg-game-assets/blob/feat/courtyard-dressing/evidence/courtyard-dressing/README.md).

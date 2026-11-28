@@ -6,11 +6,17 @@
 **Goal:** Populate an editable copy of the accepted courtyard with shipped props,
 keeping its routes, walls and encounter readable and intact.
 
-**Current checkpoint:** Tasks1/2 complete; operator early look pending at
-<http://localhost:3198/_job_1306_courtyard.html>.22 props/11 pinned models, exact
-old-document preservation, zero engine refusals, real renderer bounds/resource
-checks and move/Undo/Redo/native download pass.159 focused tests pass. No Play/
-movement or composition-acceptance claim yet; Task3 waits for the early look.
+**Operator correction:** assets must be available to place; authoring a courtyard
+layout was not requested. Kirk says the demo looks good, but explicitly says
+"we do not need to do the layout, we just want the assets placeable". Retain the
+preview as an example only. Do not continue its layout/movement/fold-back work.
+This pass ingested zero new models; it reused11 of the314 published world entries
+(215 props,99 environment pieces). Focus returns to asset availability and missing
+courtyard candidates, not composition approval.
+
+Tasks1/2 produced a checked example at <http://localhost:3198/_job_1306_courtyard.html>:
+22 placements, preserved prior facts,159 focused tests and browser checks. Those
+facts remain evidence, not justification for continuing an unwanted deliverable.
 
 **Architecture:** Existing catalog identities → `addProp` / `reconcileRoomDraft`
 and explicit `seedDeclarations` → normal native YAML codec → real Studio import
@@ -95,12 +101,12 @@ renderer measurements, source/consumer identities and operator Try-it steps.
 **Verification:** `node .../_job_verify_courtyard.mjs`; fresh real UI import,
 model/bounds/round-trip assertions and named history transition.
 
-## Task 3: After the look
+## Task 3: Parked after the operator's correction
 
-- [ ] Record the operator's composition feedback and make bounded changes.
-- [ ] Verify native Save/Play/reload and changed movement routes with the engine;
-  keep the standing castle checks and source-composition boundary explicit.
-- [ ] Hand off remaining review/release or canonical-fold decisions separately.
+Layout refinement, its movement walk and canonical fold are not requested. Keep
+the example and evidence; do not delete worktrees or alter the operator's draft.
+Continue the owning courtyard asset-availability work on867/870. No new ingestion
+or publication approval is inferred from the favorable comment about the demo.
 
 ## Review focus and plan check
 
