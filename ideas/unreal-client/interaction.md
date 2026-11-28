@@ -47,6 +47,13 @@ flowchart LR
 - The board owns the figures, the floor, the shadows and the camera rig; the
   HUD owns display only and never calls the engine, so the table shows what
   happened and cannot make anything happen.
+- Two streams reach the client: the **event stream**, the engine's account of
+  what happened in words a player follows, and the **record**, the developer's
+  evidence. The panel shows the event stream always and the record only in
+  developer mode; they are tabs of one panel, never two panels.
+- The panel is a bar along the bottom of the screen — the figure's sheet on the
+  left, the verbs in the centre, the commit button on the right — with the
+  event stream listed above it. Placement is the ruling; the skin is content.
 - A left click on a known floor cell is `Move` along the path `Afford` gave;
   a left click on a seen figure is `Attack` on it. The panel's one commit
   button is `Wait` on the world clock and `End Turn` on the turn clock,
@@ -77,6 +84,8 @@ flowchart LR
 | R16 | Beats become motion as the game loop built it, from the record only. Sound and animation wait for their own story. | settled | unreal-client | KirkDiggler | 2026-11-28 |
 | R17 | Q and E rotate the camera about the focus. End Turn is the HUD's button alone: a key that ends a turn is a key someone presses by accident. | settled | unreal-client | KirkDiggler | 2026-11-29 |
 | R18 | The commit button is `Wait` in free roam and `End Turn` in a fight — the same slot, chosen by the clock the engine is on, as the contract itself describes `Wait`: the button a player outside a fight presses where End Turn sits in one. | settled | unreal-client | KirkDiggler | 2026-11-29 |
+| R19 | Two streams: the event stream, the engine's account of what happened in words a player follows (speech, answers, checks, state), shown always; and the record, the developer's evidence, shown only in developer mode. Tabs of one panel, as the web has them. | settled | unreal-client | KirkDiggler | 2026-11-29 |
+| R20 | The panel sits at the bottom of the screen — sheet left, verbs centre, the commit button right — with the event stream above it. Placement over polish: placeholders are right until the look is content. | settled | unreal-client | KirkDiggler | 2026-11-29 |
 
 ## Open
 
@@ -95,6 +104,7 @@ flowchart LR
   carries it outside a fight (`Participant.standing` exists only on the turn
   clock), so the panel offers `Wait` unconditionally and shows the engine's
   refusal when it refuses. A surface for it belongs to rpg-api.
+- **The event stream's source.** Which wire surface carries the engine's account for the client — the record's beats rendered as sentences, or a dedicated events surface — is settled by the first slice that shows it, from the contract as it stands.
 - **Verbs without an interaction.** The engine affords Activate, Speak, Open
   and the rest; the panel shows a button only for a verb the client can
   execute, and each of those becomes a button when its targeting has a slice.
