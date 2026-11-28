@@ -48,9 +48,9 @@ flowchart LR
   HUD owns display only and never calls the engine, so the table shows what
   happened and cannot make anything happen.
 - A left click on a known floor cell is `Move` along the path `Afford` gave;
-  a left click on a seen figure is `Attack` on it; `End Turn` is the HUD's
-  button alone, offered only while the engine affords it — no key ends a turn
-  (R17).
+  a left click on a seen figure is `Attack` on it. The panel's one commit
+  button is `Wait` on the world clock and `End Turn` on the turn clock,
+  offered only while the engine affords it — no key ends a turn (R17, R18).
 - Q and E rotate the camera about the focus, one step of azimuth per press
   held; they move the camera and nothing else.
 - The client draws what the player's observer has seen: a figure joins on
@@ -76,6 +76,7 @@ flowchart LR
 | R15 | The camera: follow the player's figure by default. Four levels on the wheel — A 760 cm / −35° / FOV 50, B 3,300 cm / −60° / 42, C 4,500 cm / −65° / 42, D 7,500 cm / −72° / 42 — eased over about half a second with the pitch riding the distance; B is the default. The yaw is the player's (north-up until orbited) and is never forced behind a figure. Follow-the-turn: from B, ease to C when the acting figure leaves the central 40 % of the frame, return to B with the turn. The over-the-shoulder view is a key held to look, not a mode. Numbers from the operator's own run on the camera spike. | settled | unreal-client | KirkDiggler | 2026-11-28 |
 | R16 | Beats become motion as the game loop built it, from the record only. Sound and animation wait for their own story. | settled | unreal-client | KirkDiggler | 2026-11-28 |
 | R17 | Q and E rotate the camera about the focus. End Turn is the HUD's button alone: a key that ends a turn is a key someone presses by accident. | settled | unreal-client | KirkDiggler | 2026-11-29 |
+| R18 | The commit button is `Wait` in free roam and `End Turn` in a fight — the same slot, chosen by the clock the engine is on, as the contract itself describes `Wait`: the button a player outside a fight presses where End Turn sits in one. | settled | unreal-client | KirkDiggler | 2026-11-29 |
 
 ## Open
 

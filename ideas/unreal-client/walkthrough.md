@@ -34,7 +34,7 @@ flowchart LR
 | Component | Owns | Input → output |
 |---|---|---|
 | `ARpgPlayerController` | bindings | a key or pointer event → one call on `URpgPlay` (`ClickCell`, `ClickFigure`, `SetLevel`, `Rotate`, `Orbit`, `Pan`, `ToggleFollow`); End Turn has no binding — the HUD's button calls `URpgPlay::EndTurn` (R17) |
-| `URpgPlay` | intent and the clock | `ClickCell(Cell)` → `Session::Move(path)` with the path `Afforded` gave; `ClickFigure(Member)` → `Session::Attack`; `EndTurn()` → `Session::EndTurn(declaration_id)`; every call first reads `Afforded.clock` and `Afforded`'s verbs |
+| `URpgPlay` | intent and the clock | `ClickCell(Cell)` → `Session::Move(path)` with the path `Afford` gave; `ClickFigure(Member)` → `Session::Attack`; the commit button → `Session::Wait` on the world clock or `Session::EndTurn(declaration_id)` on the turn clock (R18); every call first reads `Afforded.clock` and `Afforded`'s rows |
 | `rpgwire::Session` (`RpgWire`) | the engine's door | the gRPC verbs; back come `Afforded`, the record's beats, the sightings (`Session::View`) and the roster (`Member` with `kind`, `class_ref`, `monster_ref`, `appearance_ref`) |
 | `ARpgBoard` | what is drawn | `PlaceFigure(member, side, cell)`, `SetFigureSide`, `SetFigureDowned`, `Shadow(member)`, `ClearShadow(member)`; the camera rig's focus and level |
 | the camera rig (in `ARpgBoard`) | where the camera is | the focus figure's position, the level (A–D), the player's yaw and pitch, the acting figure → the camera's transform each tick |
