@@ -4,7 +4,8 @@ Slice [rpg-project#1297](https://github.com/KirkDiggler/rpg-project/issues/1297)
 
 ## Shipped
 
-- Opened the client PR with the four-level eased camera, player-controlled yaw, engine-owned shadows, Slate panel, and frame gates both with and without the store — [client PR #9](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/9).
+- The client PR — the four-level eased camera with the player's yaw, engine-owned shadows, the Slate panel with the Wait/End Turn slot, the controls, and frame gates both with and without the store — merged to rpg-dnd5e-unreal main `5e7a8ce` after one review round (merge-ready at the first head; three Minors and the operator's legibility finding fixed before merge: the dead `move` arm, keys bound instead of polled so the no-key-ends-a-turn test sees them, the shadow fixture given its cell, the panel at the viewport's scale) — [client PR #9](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/9), [the closure](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/9#pullrequestreview-6100141612).
+- Played by the operator twice: *"functional although it looks really tiny and hard to interact with"*, then on the scaled panel *"so better. we have proven the functionality of running from the same backend as the web uses"* — his runs' logs under `~/Pictures/rpg-unreal-s6/play*/` (local, licensed) — [the first turn](https://github.com/KirkDiggler/rpg-project/issues/1297#issuecomment-7245429115).
 
 ## Decided
 
@@ -19,5 +20,6 @@ Slice [rpg-project#1297](https://github.com/KirkDiggler/rpg-project/issues/1297)
 
 ## Mistaken
 
+- The panel's grey buttons were Slate's defaults — a stand-in that unlocked the seam (model → buttons → `PressVerb`) and should not be polished; the look is content, the Fantasy Warrior HUD the web's came from, and the pipeline that brings it is the next story — [the operator's direction](https://github.com/KirkDiggler/rpg-project/issues/1237).
 - The first panel log used Slate layout coordinates rather than screenshot pixels, and the fixed frame's floor samples fell outside follow framing. Log window-pixel geometry and sample onscreen floor — [camera/frame commit](https://github.com/KirkDiggler/rpg-dnd5e-unreal/commit/35b9ce1).
 - The fallback shadow nearly matched the floor when the swatch was passed as linear colour. Convert the display swatch to linear before setting the material parameter; compare the corrected picture with the logged footprint — [fallback shot fix](https://github.com/KirkDiggler/rpg-dnd5e-unreal/commit/31d4f67).
