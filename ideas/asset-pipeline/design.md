@@ -3,7 +3,7 @@
 How a licensed pack becomes content in both clients with no hand work per pack.
 Cross-repo law: game-dev's ingest, rpg-game-assets' recipes and catalog, and the
 two consumers. Rulings are this design's own (R1–R6). The story is
-[rpg-project#<story>](); the Unreal client's own laws —
+[rpg-project#1331](https://github.com/KirkDiggler/rpg-project/issues/1331); the Unreal client's own laws —
 [design.md](../unreal-client/design.md) R6, R10, R11 — stand beneath it.
 
 ## Shape
