@@ -80,14 +80,27 @@ repins remain before merge; no layout or deployment.
 
 ## Task 3: Integrated verification, independent review and inside-out merge
 
-**Current blocker:** the authorized native async reviewer failed before startup
-because the Pi host package lacks required background-runner dependencies. All5
-review worktrees were verified clean; the same launch was retried once and failed
-identically. No reviewer ran or verdict was published. Keep the frozen packet and
-review trees; no CLI/self-review fallback, harness repair or merge without the
-appropriate authorization. The native runner needs repair/restart, or the operator
-must authorize another independent-review method. Implementation/gates above are
-not a replacement for that review.
+**Current state:** one bounded independent review and focused closure completed;
+no Critical/Important findings remain. Assets352 merged as `ee53b7b`, Encounter2618
+as `d10e3611` (real tag `v0.274.0`), and Session2623 as `ee122d6b` (real tag
+`v0.233.0`). The runner issue is resolved without agent-configuration changes.
+
+[Toolkit2664](https://github.com/KirkDiggler/rpg-toolkit/issues/2664) is closed:
+consumer tests now adopt the already-ruled immediate-sighting timing. The old
+group fixture triggered separate givings; a genuinely simultaneous fixture passes
+with unchanged production code and stronger ordering/clock assertions. Old-timing
+and per-recipient mutants fail. Full Session tests/race/lint and remote CI pass.
+At Kirk's request, the five owned Toolkit worktrees and two local feature branches
+were archived/verified and removed; other worktrees and remote branches remain.
+
+Web `deca299f` consumes merged provider pins and SDK295; full local CI passes
+11945 tests /31 skipped and remote checks are green. API1299 and Web1503 remain
+unmerged: normal API adoption of Session `v0.233.0` currently fails at the official
+Go proxy/checksum services, whose lookup reports a backend GitHub connection
+failure. Direct VCS metadata verifies the tag; checksum verification is not bypassed.
+Resume the ordinary pin and API gate once that service can resolve the release.
+No operator deployment or environment teardown; no new review round is requested.
+[Release and cleanup record](https://github.com/KirkDiggler/rpg-project/issues/1192#issuecomment-7263134221).
 
 - Complete the relevant normal/emissive and new-asset early views and actual
   native/Play/reload/recipient checks; reuse unchanged wall evidence by exact head.
