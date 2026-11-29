@@ -4,3 +4,4 @@ Use the [Unreal player contract story](https://github.com/KirkDiggler/rpg-projec
 
 - [Can I recover the Commoner’s reply after the world takes its turn?](2026-11-29-can-i-recover-the-commoners-reply.md)
 - [When does a walked hex reveal the room?](2026-11-29-when-does-a-walk-reveal-the-room.md)
+- [Where does the patrol ghost stand?](2026-11-29-where-does-the-patrol-ghost-stand.md)
