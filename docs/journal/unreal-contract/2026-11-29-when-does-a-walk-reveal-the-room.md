@@ -1,6 +1,6 @@
 # 2026-11-29 — When does a walked hex reveal the room?
 
-[Unreal client story](https://github.com/KirkDiggler/rpg-project/issues/1237)
+[Unreal player contract story](https://github.com/KirkDiggler/rpg-project/issues/1351)
 
 ## Question
 
