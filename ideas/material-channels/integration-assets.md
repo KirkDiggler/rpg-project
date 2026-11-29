@@ -44,16 +44,26 @@ linked owners; source selection starts from870/351, not a new layout milestone.
 
 ## Task 2: Resolve exact inputs and prepare the selected assets
 
-Current checkpoint: original24-row Ready export is preserved unchanged; the Lab
+Input checkpoint: original24-row Ready export is preserved unchanged; the Lab
 produced a fresh22-row new-only export with exact approved fields. A bounded world-
 owner candidate contains337 refs (314 unchanged +23 new); old314 GLBs/thumbnails
-and15 receipts are exact, new-source/metadata/custody checks pass, no install.
+and15 receipts are exact, new-source/metadata/custody checks pass. That initial
+candidate preceded the verified feature-worktree installation described below.
 The coordinator's obsolete board/shared-worktree requirement is tracked in
-Assets355; no journal/board guard was bypassed. New Kingdom sources retain4096px
-atlases at64MiB decoded each (1408MiB total before mips), and8 dressing models have
-advisory triangle warnings (maximum23714). The pending recommendation is existing
-512px runtime derivation for the22 new Kingdom entries, preserving original source,
-geometry and calibration. This quality/cost choice is not silently applied.
+Assets355; no journal/board guard was bypassed. Kirk approved512px runtime copies
+(870#issuecomment-7248378860). The22 Kingdom atlases now total22MiB decoded versus
+1408MiB before mips, with source-bound pixel/non-image/semantic verification;
+geometry/calibration/original sources are unchanged.8 geometry advisories remain,
+maximum23714 triangles, with no silent simplification.
+
+The exact world delta is installed only in the Assets feature worktree (bba2b38),
+then the normal material publication checks install the verified2 channel bindings
+(4e5c24a). Web0c414f7c consumes genuine clean-provider pins; full CI11922passed/31skipped
+and actual23 palette placements pass. Independent lanterns2/Off survive native save,
+Play/reload, changed-source cold host and two-player delivery. The final3200/8140
+stack uses normal pins with the candidate override disabled; three clients resume/
+reload without candidate/source requests. One independent review and release/tag
+repins remain before merge; no layout or deployment.
 
 - Read the world-asset quickstart/runbook/Lab contracts, then inspect existing
   source cache and genuine review/provider exports. Do not fabricate a human
