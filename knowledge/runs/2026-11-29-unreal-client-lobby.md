@@ -1,0 +1,41 @@
+# Run — 2026-11-29 — Unreal client S8, the lobby
+
+Slice [rpg-project#1324](https://github.com/KirkDiggler/rpg-project/issues/1324) of [rpg-project#1237](https://github.com/KirkDiggler/rpg-project/issues/1237). Client base [`e623b52`](https://github.com/KirkDiggler/rpg-dnd5e-unreal/commit/e623b52).
+
+## Shipped
+
+- R21 and R22 landed as law at `a81c6c4`: a copyable join code instead of a session browser, a dungeon dropdown, and three placeholder screens in the web's order with engine-driven creation — [rpg-project#1323](https://github.com/KirkDiggler/rpg-project/pull/1323).
+- PR A exposed Lobby and Character beside Record, Session and Story in the Unreal fixture; the TCP regression finalized and listed a character, made a lobby, listed dungeons, started the castle and checked its seat. [Independent review](https://github.com/KirkDiggler/rpg-api/pull/1306#pullrequestreview-6100996838) found no blockers and proved both registrations necessary; the rebased PR passed CI and merged to dev `1ec36d9` — [rpg-api#1306](https://github.com/KirkDiggler/rpg-api/pull/1306).
+- The separate baseline gofmt aligned `TradeResponse` without changing behavior; `make fmt-check` passed and the PR merged to dev `f1976c24` — [rpg-api#1305](https://github.com/KirkDiggler/rpg-api/pull/1305).
+- PR B merged to main `584bccb`: pinned wire readers for character, lobby member and dungeon; `URpgLobby`; character select, lobby entry and streamed party screens; the five-field engine-named create form with nested choices; the handoff with `member = character id`; and the no-switch `lobby` scenario. The repo tracks `v0.1.296` in `protos.ref` and `1ec36d9` in the README fixture recipe — [rpg-dnd5e-unreal#12](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12).
+- With setup in place, the reviewer passed the build, per-file check and serverless suite at `927e81f` (70/0, no automation errors); the review did not complete its source audit or independently run the live or mutation gates — [serverless review](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12#pullrequestreview-6101143946).
+- At clean head `927e81f`, the builder attested 78/0 live, no automation errors, `PASS lobby seat` and `PASS lobby screens`; all four unchanged switch scenarios (`tomb`, `range`, `walk`, `castle`) logged `PASS exit logged`. The receipt records kills for hard-coded requirements, no-op Copy, missing host guard, missing encounter ID and empty dungeon picker — [builder attestation](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12#issuecomment-7249771582).
+- Kirk created a character, made a lobby and started a game against the real engine, not the fixture: he “was able to load into the game in unreal” and ruled “we can just move on.” The turn does not attest a second client joining by code — [operator turn](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7250671471).
+
+## Decided
+
+- The member ID is the character ID, as `JoinRequest.member` says. `StartEncounter` places the lobby members, so the client never calls the session `Join` RPC; it seats play with `session = encounter_id, member = character_id`. `GetSeat(character)` finds an existing session for REJOIN — [seat ruling](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7249140852).
+- Read `FinalizeDraft`'s own `missing:` words on each attempt, in engine order, never from a hard-coded required list. The five fields are name, race, class, background and ability scores (editable standard array); nested race and class choices appear inside the fields when the engine asks — [create-form ruling and implementation](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12).
+- Take the scenario's seat frame from the game mode's successful play-ready callback, after it adopts the board, not when START returns — [seat callback](https://github.com/KirkDiggler/rpg-dnd5e-unreal/blob/584bccb/Source/RpgDnd5eUnreal/RpgGameMode.cpp#L147-L165).
+- Script a Human Fighter with explicit choices for the scenario because the promoted store's stand-in is Fighter-only; the client does not guess the player's choices — [lobby scenario](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12).
+- Re-pin in two steps: land the API fixture first, then record its merged commit in the client [README recipe](https://github.com/KirkDiggler/rpg-dnd5e-unreal/blob/584bccb/README.md#L188-L199) and the matching generated contract tag in root [protos.ref](https://github.com/KirkDiggler/rpg-dnd5e-unreal/blob/584bccb/protos.ref).
+- Keep PR A fixture-only: use the existing handlers without changing production registration, and put the baseline gofmt in [its own PR](https://github.com/KirkDiggler/rpg-api/pull/1305) so the fixture diff stays focused — [PR A review](https://github.com/KirkDiggler/rpg-api/pull/1306#pullrequestreview-6100996838).
+
+## Found
+
+- The old fixture already builds the castle lobby orchestrators but serves only Record, Session and Story; it never serves Lobby or Character — [fixture preflight](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7248806936).
+- `ValidateDraft` is a stub on dev; the live Dev RPC returns `UNIMPLEMENTED`, and the gap is filed — [validation gap](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7248851685).
+- The promoted store manifest has only a Fighter stand-in; broader stand-in coverage is filed, not inferred from the native frame — [lobby's native figure evidence](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12).
+- The protos pin moves twice under the slice, `v0.1.294` to `v0.1.296`, without changing the lobby, character or seat definitions used here — [PR B pin readback](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12).
+- The client needs a documented route to the ordinary `envs/local` stack (reachable gRPC port and lobby default address), rather than ad hoc forwards; filed from the operator's turn — [local-stack follow-up](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7250671471).
+- The web's local asset sync is incomplete: the same stack fails on `/models/synty/textures/Dungeons_Texture_FloorTiles_01.png`; filed on the web side, not an Unreal lobby defect — [texture follow-up](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7250671471).
+- A sibling squash-merge leaves the fixture PR `BEHIND` even though its change is independent; rebase onto dev and run CI again — [fixture PR timeline](https://github.com/KirkDiggler/rpg-api/pull/1306).
+
+## Mistaken
+
+- The lead's F4 said `GetSeat` returns the member ID; it confirms the session for the supplied character, and that character's own ID is the member — [F4 preflight](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7248807143).
+- The lead's F7 gave `ClipboardCopy(const FString&)`; the UE 5.9 Linux header takes `const TCHAR*` — [F7 preflight](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7248811892).
+- The lead specified four create fields from `ValidateDraft` without checking the serving handler. It is a stub, and finalization also requires ability scores and nested choices; make the live refusal, not the brief, drive the form — [create-form correction](https://github.com/KirkDiggler/rpg-project/issues/1324#issuecomment-7249430701).
+- The lead omitted the client's setup from a review brief for the second time: without `scripts/bootstrap.sh` and a promoted store, the clean worktree had no compiled contract and verified none of the mandatory gates — [setup-blocked review](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12#pullrequestreview-6101117927).
+- The lead expected the reviewer to run mutants after the serverless gates; the round stopped before mutants. Put the five kills up front with the builder, restored clean and attested to the head, and keep the reviewer read-only — [head attestation](https://github.com/KirkDiggler/rpg-dnd5e-unreal/pull/12#issuecomment-7249771582).
+- The lead put rpg-api's full `ci-check` inside a 30-minute builder run; the local non-short Docker phase did not finish within its timeout. Start the long check in the background and let required CI cover the non-short run — [PR A gate limits](https://github.com/KirkDiggler/rpg-api/pull/1306).
