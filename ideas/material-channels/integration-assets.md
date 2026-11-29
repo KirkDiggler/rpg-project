@@ -80,6 +80,15 @@ repins remain before merge; no layout or deployment.
 
 ## Task 3: Integrated verification, independent review and inside-out merge
 
+**Current blocker:** the authorized native async reviewer failed before startup
+because the Pi host package lacks required background-runner dependencies. All5
+review worktrees were verified clean; the same launch was retried once and failed
+identically. No reviewer ran or verdict was published. Keep the frozen packet and
+review trees; no CLI/self-review fallback, harness repair or merge without the
+appropriate authorization. The native runner needs repair/restart, or the operator
+must authorize another independent-review method. Implementation/gates above are
+not a replacement for that review.
+
 - Complete the relevant normal/emissive and new-asset early views and actual
   native/Play/reload/recipient checks; reuse unchanged wall evidence by exact head.
 - One fresh independent review across the changed owners; publish findings and
