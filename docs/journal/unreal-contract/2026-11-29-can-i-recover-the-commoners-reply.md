@@ -18,6 +18,8 @@ On `local/ue-play`, Mira chose **Say → Commoner → “What’s all the bustle
 
 The first preview showed the last three described acts. After the speech, the same story page included ten moves and sixteen `time` table answers. Selecting the newest cue opened the turnkey’s table result, not the conversation. With patrol traffic excluded from shortcuts, selecting **Commoner · Speech** opened the reply; expanding the persuasion row showed `19` and `−1`. Esc restored the cue list with no new verb in the client log. A second run without the private cue widget showed the fresh total `17`, not the prior seat’s `18`. These were driven client checks, not Kirk’s playtest. Licensed frames stay local.
 
+In his own playtest, Kirk [talked his way through the gate](https://github.com/KirkDiggler/rpg-project/issues/1355#issuecomment-7261569392) and found [**Just happened** useful](https://github.com/KirkDiggler/rpg-project/issues/1355#issuecomment-7261642536). The rough part he identified was overall sizing on his high-resolution monitor. He wants to settle the interaction structure before the visual pass.
+
 ## Interpretation
 
 For this exchange the shipped contract was sufficient. The first loss was at the Unreal adapter: it turned a roll into a headline. The second was a presentation choice: “last three deliveries” did not mean “three outcomes worth recovering.” Fixing the shortcuts did not require deleting the later deliveries, inferring visibility, changing the schema or combining the two dice.
@@ -26,4 +28,4 @@ This says nothing yet about when movement should reveal a hex or when a fall sho
 
 ## Next
 
-Have Kirk miss the reply on purpose and recover it without instructions about which row contains the roll. Does the cue identify the speaker, and can he tell the persuasion check from the table pick? [Operator checklist](https://github.com/KirkDiggler/rpg-project/issues/1352)
+Keep the compact cue that opens into history. Kirk’s report supports that interaction; it does not say whether he distinguished the persuasion check from the table pick. That narrower question stays on the [operator checklist](https://github.com/KirkDiggler/rpg-project/issues/1352), not on a list of sizing fixes.
