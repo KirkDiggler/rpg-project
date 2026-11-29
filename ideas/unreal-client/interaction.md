@@ -93,8 +93,9 @@ flowchart LR
   low near the gatehouse can put a wall between the camera and the figure.
   Collision and occlusion handling are a later ruling, with the first frame
   that shows the need.
-- **The join flow.** Seating stays on command-line switches until the control
-  panel has a join panel; whether the panel also chooses a character is open.
+- **The join flow — settled by [lobby.md](lobby.md), rulings R21 and R22:**
+  character select (with CREATE as a validated draft), lobby entry by join code,
+  the party with the dungeon dropdown, the play seated by `encounter_id`.
 - **Follow-the-turn's feel.** The dead zone (40 %) and the ease (half a
   second) are the spike's numbers; the HUD slice tunes them from frames and
   re-pins them here.
