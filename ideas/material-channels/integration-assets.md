@@ -10,8 +10,12 @@ finish integrated verification/review and merge in dependency order” with
 not permission to bypass source approval, checks or review. No layout, deployment,
 cleanup, manual tags, rebases, force pushes or unrelated changes.
 
-Scope:18 Kingdom market stall/dressing sources (01–09),2 Kingdom big-tree-base/
-paving sources, and the previously prepared Dark Fantasy Lantern01. Reuse existing
+Initial scope:18 Kingdom market stall/dressing sources (01–09),2 Kingdom big-tree-base/
+paving sources, and the previously prepared Dark Fantasy Lantern01. The supplied
+Ready export additionally selects Tree Round02/04, so the current new selection
+is22 Kingdom models plus the lantern (23 new refs). Tree Round01/03 in that export
+exactly match their published human-selected fields and retain their existing
+ownership/runtime texture policy; no duplicate promotion. Reuse existing
 source caches and source-bound lantern evidence; no duplicate ingestion of the314
 published world refs. Preserve the operator's preview/server/drafts. Keep the1306
 layout example parked. Parent867 and current material-channel slice1192 remain
@@ -38,7 +42,18 @@ linked owners; source selection starts from870/351, not a new layout milestone.
 - Record merge parents, pins, gates and any failed attempt without changing test
   assertions/timeouts. Tests run in the foreground; logs are bounded artifacts.
 
-## Task 2: Resolve exact inputs and prepare the21 assets
+## Task 2: Resolve exact inputs and prepare the selected assets
+
+Current checkpoint: original24-row Ready export is preserved unchanged; the Lab
+produced a fresh22-row new-only export with exact approved fields. A bounded world-
+owner candidate contains337 refs (314 unchanged +23 new); old314 GLBs/thumbnails
+and15 receipts are exact, new-source/metadata/custody checks pass, no install.
+The coordinator's obsolete board/shared-worktree requirement is tracked in
+Assets355; no journal/board guard was bypassed. New Kingdom sources retain4096px
+atlases at64MiB decoded each (1408MiB total before mips), and8 dressing models have
+advisory triangle warnings (maximum23714). The pending recommendation is existing
+512px runtime derivation for the22 new Kingdom entries, preserving original source,
+geometry and calibration. This quality/cost choice is not silently applied.
 
 - Read the world-asset quickstart/runbook/Lab contracts, then inspect existing
   source cache and genuine review/provider exports. Do not fabricate a human
