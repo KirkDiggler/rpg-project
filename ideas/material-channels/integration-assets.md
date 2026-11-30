@@ -56,14 +56,14 @@ Assets355; no journal/board guard was bypassed. Kirk approved512px runtime copie
 geometry/calibration/original sources are unchanged.8 geometry advisories remain,
 maximum23714 triangles, with no silent simplification.
 
-The exact world delta is installed only in the Assets feature worktree (bba2b38),
-then the normal material publication checks install the verified2 channel bindings
-(4e5c24a). Web0c414f7c consumes genuine clean-provider pins; full CI11922passed/31skipped
+The initial world delta was installed in the Assets feature worktree (bba2b38),
+then normal material publication checks installed the verified2 channel bindings
+(4e5c24a); Task3 below records the completed merged-provider adoption. Web0c414f7c consumes genuine clean-provider pins; full CI11922passed/31skipped
 and actual23 palette placements pass. Independent lanterns2/Off survive native save,
 Play/reload, changed-source cold host and two-player delivery. The final3200/8140
 stack uses normal pins with the candidate override disabled; three clients resume/
-reload without candidate/source requests. One independent review and release/tag
-repins remain before merge; no layout or deployment.
+reload without candidate/source requests. That checkpoint preceded the independent
+review and release/tag repins completed in Task3; no layout or deployment.
 
 - Read the world-asset quickstart/runbook/Lab contracts, then inspect existing
   source cache and genuine review/provider exports. Do not fabricate a human
@@ -80,10 +80,11 @@ repins remain before merge; no layout or deployment.
 
 ## Task 3: Integrated verification, independent review and inside-out merge
 
-**Current state:** one bounded independent review and focused closure completed;
+**Delivered:** one bounded independent review and focused closure completed;
 no Critical/Important findings remain. Assets352 merged as `ee53b7b`, Encounter2618
-as `d10e3611` (real tag `v0.274.0`), and Session2623 as `ee122d6b` (real tag
-`v0.233.0`). The runner issue is resolved without agent-configuration changes.
+as `d10e3611` (real tag `v0.274.0`), Session2623 as `ee122d6b` (real tag
+`v0.233.0`), API1299 into dev as `b5752ff5`, and Web1503 into dev as `82642a4e`.
+The runner issue is resolved without agent-configuration changes.
 
 [Toolkit2664](https://github.com/KirkDiggler/rpg-toolkit/issues/2664) is closed:
 consumer tests now adopt the already-ruled immediate-sighting timing. The old
@@ -93,14 +94,16 @@ and per-recipient mutants fail. Full Session tests/race/lint and remote CI pass.
 At Kirk's request, the five owned Toolkit worktrees and two local feature branches
 were archived/verified and removed; other worktrees and remote branches remain.
 
-Web `deca299f` consumes merged provider pins and SDK295; full local CI passes
-11945 tests /31 skipped and remote checks are green. API1299 and Web1503 remain
-unmerged: normal API adoption of Session `v0.233.0` currently fails at the official
-Go proxy/checksum services, whose lookup reports a backend GitHub connection
-failure. Direct VCS metadata verifies the tag; checksum verification is not bypassed.
-Resume the ordinary pin and API gate once that service can resolve the release.
+Web release head `deca299f` consumes merged provider pins and SDK295; full local
+CI passed 11945 tests /31 skipped and remote checks passed. API release head
+`00e60e7a` uses the actual Toolkit tags above, preserves newer upstream dependencies
+and test-cost improvements, and passed its complete local and exact-head remote
+gates. The public Go cache failure recovered; ordinary go get/tidy retained
+checksum verification. Its remaining old-timing acceptance fixture was updated to
+the already-ruled Move boundary while preserving wire order/catch-up checks.
 No operator deployment or environment teardown; no new review round is requested.
-[Release and cleanup record](https://github.com/KirkDiggler/rpg-project/issues/1192#issuecomment-7263134221).
+Later operator playtesting remains on Project1193; unrun steps are not claimed as
+passed. [Release history](https://github.com/KirkDiggler/rpg-project/issues/1192).
 
 - Complete the relevant normal/emissive and new-asset early views and actual
   native/Play/reload/recipient checks; reuse unchanged wall evidence by exact head.

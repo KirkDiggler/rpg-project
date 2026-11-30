@@ -133,3 +133,15 @@ client's intent* shows a move that was refused as if it had been made.
 | the HUD | `Plugins/RpgWire/Source/RpgBoard/Private/RpgHud.cpp` |
 | the look and the levels' constants | `Plugins/RpgWire/Source/RpgBoard/Public/RpgLook.h` |
 | the scenarios that gate it | `scripts/play.sh`, `scripts/lookcheck.py` |
+
+## The lobby
+
+The join flow is [lobby.md](lobby.md)'s (R21, R22); its pieces sit beside the
+interaction model's. `URpgLobby` (in `RpgBoard`) owns the three screens' state
+and calls `rpgwire` for `CharacterService` (list, the draft's create, updates,
+validate, finalize) and `LobbyService` (create, join, set ready, start, stream,
+leave, list dungeons); `ARpgHud` draws each screen from a model the same way it
+draws the panel; `URpgPlay` is created only when `StartEncounter` answers, with
+the `encounter_id` as its session. The refusals: the lobby module never draws,
+the HUD never calls the engine, and the play module never learns where its
+session came from.
