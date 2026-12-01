@@ -1,6 +1,7 @@
 # Idea: the Unreal client
 
 - **Law:** [design.md](design.md) — R1 to R11 settled — [interaction.md](interaction.md) for hands, camera and table (R12 to R20) and [lobby.md](lobby.md) for the join flow (R21, R22); understanding in [walkthrough.md](walkthrough.md). What remains open is named in each.
+- **Player UI overview:** [From an offered action to a remembered outcome](player-ui.md) — the board, action bar, target focus, explanation, commit and history in one encounter.
 - **Spike:** [spike/README.md](spike/README.md). What ran, what it showed, and how to run it again.
 - **Run record:** [knowledge/runs/2026-11-24-unreal-client-design.md](../../knowledge/runs/2026-11-24-unreal-client-design.md).
 - **Paper trail:** idea [rpg-project#1154](https://github.com/KirkDiggler/rpg-project/issues/1154); design PR [rpg-project#1155](https://github.com/KirkDiggler/rpg-project/pull/1155); contract gap [rpg-api-protos#453](https://github.com/KirkDiggler/rpg-api-protos/issues/453).
