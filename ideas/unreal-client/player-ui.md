@@ -39,6 +39,8 @@ flowchart LR
 
 The UI need not put all of that on screen at once. Keep **the decision** readable near play: action, target, availability or refusal, and the effect that matters. Let the player expand the breakdown without losing focus. Font, row size, wrapping and click area need to work together on a small window and a large display. A compact HUD and a larger inspector can present the same answer; configuring how much to show must not change what is true. Neither client needs the other's widget tree.
 
+The [inspection system sketch](inspection.md) follows one offer through transient hover, full details and invalidation. It separates this read path from playback timing.
+
 ## Walk the castle gate
 
 1. **Arm the dagger.** Its base damage, grip and reach belong to the offer. They stay put when focus moves. The global action gate answers whether the rogue can act; the candidate gate answers whether this declaration can reach this guard. An out-of-reach guard can still be inspected. Neither gate is an effect modifier.

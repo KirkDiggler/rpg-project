@@ -33,6 +33,16 @@ not a refactor. Folds: platform charter; the toolkit/api/protos/
 deployment/game-dev members; the api/toolkit/web fixer lenses (the
 pre-member dispatch model, kept as compatibility inputs).
 
+### Unreal
+
+**Owns: the native player client, `rpg-dnd5e-unreal`.** Inspection, input,
+board presentation and playback belong here. Engine rules and seat disclosure
+stay with Platform. See the [Unreal charter](roles/unreal/prompt.md).
+
+For new GitHub issues, use `team:<team-name>` for the team that owns the
+answer. An Unreal request for an engine fact is `team:platform`; link it
+from the `team:unreal` consumer issue rather than assigning both ownerships.
+
 ### UI programming
 
 **Owns: web craft — render and call, never compute.** rpg-dnd5e-web:
