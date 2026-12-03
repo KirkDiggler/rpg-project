@@ -10,6 +10,7 @@ the keep's mini game pass (https://github.com/KirkDiggler/rpg-project/issues/851
 - `leaf-contract.md`: a copy of the contract of the rulebook-free table,
   `play/tablegame` in rpg-toolkit.
 
-The design doc (shape, law, rulings, open) and the walkthrough are not written
-yet. Rulings R1 to R11 are recorded on rpg-project#851; calls taken on the way
-to build are listed on rpg-project#1458.
+- `design.md`: the design doc: shape, law, rulings (R1 to R11, and the lead's
+  calls the operator can overturn), open.
+- `walkthrough.md`: one hand of Lady's Favor played end to end, showing what
+  each player sees and where the coins go.
