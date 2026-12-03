@@ -14,3 +14,6 @@ the keep's mini game pass (https://github.com/KirkDiggler/rpg-project/issues/851
   calls the operator can overturn), open.
 - `walkthrough.md`: one hand of Lady's Favor played end to end, showing what
   each player sees and where the coins go.
+- `overview.html`: the architecture field note (number 03): one move from a click
+  to every seat, one hand's coins, the laws, the stack and the numbers.
+  Published to Pages when it reaches main.
