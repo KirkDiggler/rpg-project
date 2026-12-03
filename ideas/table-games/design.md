@@ -134,61 +134,17 @@ The same game can sit at many tables.
 
 | ID | status | scope | ruled by | date |
 |---|---|---|---|---|
-| R1 | settled | Each hand, the player chooses their move: play straight, watch (a Perception roll in place of passive Perception), cheat (Deception against whoever is watching), or both. Passive Perception is always on. Guards have the same moves and are caught the same way | KirkDiggler | 2026-12-03 |
-| R2 | settled | Doing both in one hand puts both rolls at disadvantage | KirkDiggler | 2026-12-03 |
-| R3 | settled | What a caught player faces is the author's setting | KirkDiggler | 2026-12-03 |
-| R4 | settled | A catch can be called out, or held quiet and spent later, including when the guards catch that player | KirkDiggler | 2026-12-03 |
-| R5 | settled, as a starting place | Caught with nothing in hand: Persuasion against the guards; pass and it is laughed off, fail and the author's consequence lands. Caught while holding a catch on that guard: no roll, the catch is spent | KirkDiggler | 2026-12-03 |
-| R6 | settled | There are many kinds of cheat, and a table lists the ones it allows. The first: once per hand, turn one of your own dice to the face you want | KirkDiggler | 2026-12-03 |
-| R7 | settled | Who rolls at the table is the author's setting, seat by seat, player or guard | KirkDiggler | 2026-12-03 |
-| R8 | settled | Two pay rules: against the house, and the pot. In a pot game players play against each other, and each guard has their own bankroll | KirkDiggler | 2026-12-03 |
-| R9 | settled | Seats roll in turn around the table and the button moves each hand. With it, the four calls under R8 stand: the pot is built first; a catch reads the same whoever catches whom; a tied pot splits and a coin that cannot split stays in; a seat that cannot cover the stake sits out | KirkDiggler | 2026-12-03 |
-| R10 | settled | A caught seat, player or guard, is watched for the rest of the sitting (every check to catch it again is at advantage), and the author sets whether the table remembers a catch this way | KirkDiggler | 2026-12-03 |
-| R11 | settled | The author sets a fixed stake. The button may propose a raise within limits the author sets, or the author turns raising off. Players answer for themselves (yes pays, no sits the hand out). Guards answer by a Persuasion roll from the proposing seat against a number the author sets per guard | KirkDiggler | 2026-12-03 |
-
-### The operator's words, and where each ruling is recorded
-
-- **R1.** "I think the player chooses to use one of the moves. they can be a
-  watcher or a cheater or both but it is up to them"
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085
-- **R2.** The first thought was cheat or watch, not both. The operator's words
-  that moved it: "I like that if you wanna do both you are at disadvantage. …
-  I like the choice though."
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085
-- **R3.** "I think turning into trouble or not is an author choice."
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085
-- **R4.** "I love catching to spend it later if they catch me"
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085
-- **R5.** "i think this sounds great and at min is a good starting place."
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358193020
-- **R6.** "i think we will have many ways to cheat but yeah turning a face to
-  your chosen value is a great first one"
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358335532
-- **R7.** "this should be author-able. it is up to the author how slow or who
-  is rolling. I can see a high stakes game where multiple guards are in play"
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358384469
-- **R8.** "i see it now. yeah in a pot game players are playing against each
-  other, each guard has their own bankroll and if we are being honest, I know
-  this is the game mode my friends are most interested in. against the house
-  could be our starting point if we want"
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358521481
-- **R9.** "your calls match mine. I like the button moving around the table
-  gives people a reason to stay in. I also like the strategy from cheating
-  early in the rotation or at the end"
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358881672
-- **R10.** "I agree and think that should be author-able"
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7359099355
-- **R11.** "I think the author can set limits to what a raise can be or not,
-  otherwise i think you have a solid plan."
-  https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7360817697
-
-Where the pass starts, in the operator's words
-(https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085):
-"this month my goal is to have the keep play testable. mini games are the
-biggest things missing." and "i think opening up a game builder that could hold
-lady's favor would be the simpler item that would have the biggest payoff. I
-think starting there would be good. remember though we have deception,
-perception, persuasion skills that should be usable in the game."
+| R1 | settled | Each hand, the player chooses their move: play straight, watch (a Perception roll in place of passive Perception), cheat (Deception against whoever is watching), or both. Passive Perception is always on. Guards have the same moves and are caught the same way (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085) | KirkDiggler | 2026-12-03 |
+| R2 | settled | Doing both in one hand puts both rolls at disadvantage; the first cut was cheat or watch, not both (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085) | KirkDiggler | 2026-12-03 |
+| R3 | settled | What a caught player faces is the author's setting (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085) | KirkDiggler | 2026-12-03 |
+| R4 | settled | A catch can be called out, or held quiet and spent later, including when the guards catch that player (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085) | KirkDiggler | 2026-12-03 |
+| R5 | settled, as a starting place | Caught with nothing in hand: Persuasion against the guards; pass and it is laughed off, fail and the author's consequence lands. Caught while holding a catch on that guard: no roll, the catch is spent (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358193020) | KirkDiggler | 2026-12-03 |
+| R6 | settled | There are many kinds of cheat, and a table lists the ones it allows. The first: once per hand, turn one of your own dice to the face you want (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358335532) | KirkDiggler | 2026-12-03 |
+| R7 | settled | Who rolls at the table is the author's setting, seat by seat, player or guard (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358384469) | KirkDiggler | 2026-12-03 |
+| R8 | settled | Two pay rules: against the house, and the pot. In a pot game players play against each other, and each guard has their own bankroll (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358521481) | KirkDiggler | 2026-12-03 |
+| R9 | settled | Seats roll in turn around the table and the button moves each hand. With it, the four calls under R8 stand: the pot is built first; a catch reads the same whoever catches whom; a tied pot splits and a coin that cannot split stays in; a seat that cannot cover the stake sits out (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358881672) | KirkDiggler | 2026-12-03 |
+| R10 | settled | A caught seat, player or guard, is watched for the rest of the sitting (every check to catch it again is at advantage), and the author sets whether the table remembers a catch this way (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7359099355) | KirkDiggler | 2026-12-03 |
+| R11 | settled | The author sets a fixed stake. The button may propose a raise within limits the author sets, or the author turns raising off. Players answer for themselves (yes pays, no sits the hand out). Guards answer by a Persuasion roll from the proposing seat against a number the author sets per guard (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7360817697) | KirkDiggler | 2026-12-03 |
 
 ### Calls the lead took, which the operator can overturn
 
@@ -239,19 +195,16 @@ recommendation and listed for the operator, who can overturn any of them.
 - **Against the house (R8).** Ruled as the second pay rule; not built. All
   seats rolling at once (R9) stays a possible later table setting.
 - **Where games are stored long term.** The operator's thought, not a ruling:
-  "where are these stored? we can start on the site for now but I could also
-  see us making [table games] their own repository that is used in sites. if
-  lady's favor was in a bunch of sites, we could create a new version of it and
-  if the site has latest as the version they would auto pick it up."
+  table games could become their own versioned repository that sites use, so a
+  new version of a game reaches every site that asks for the latest one
   (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7358193020).
   Games are written in the site for now. A site file today shares pieces only
   inside itself; nothing is shared across site files.
 - **Live sync, for the timed games later.** Lady's Favor is turns and dice and
-  does not need it. The operator's words on the shortcut: "right now we run on
-  a single server instance, later we can make sticky sessions but an in memory
-  spot like we have for our cache i think would unlock that and keep it server
-  authoritative. we will never trust the client. that means we took a shortcut
-  and we will need to do it properly before it ever hits the released version."
+  does not need it. The operator's view: the game runs on one server today, and
+  an in-memory store like the cache's would keep a live game server
+  authoritative, but that is a shortcut that must be done properly before a
+  released version
   (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085).
   How it is done properly is not decided.
 - **The builder's scope.** Proposed, not ruled: the builder holds table games
