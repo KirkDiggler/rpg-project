@@ -4,13 +4,15 @@
 
 **Goal:** From the 3D overview, draw two joined walls, fit a static window and an attached door, and ship the verified slice to web `dev`.
 
-**Now:** The castle reproduced a camera jump on inspector resize. Web `da2a984e` fixes that path and all 47 viewport tests pass. The preview is playable, not merge-ready; joined height and six failures from the prior full gate are still open. No web PR yet.
+**Now:** Web `7289d125` continues a corner-snapped start at the existing wall’s authored height; a free start uses catalog height. Red/green checks cover ghost, committed geometry, unchanged neighbor and explicit corner opt-out. All six previous gate failures pass in a focused run: four assumed the old toggle state or no-op value; two free-coordinate cases now explicitly disable the interfering guides. No web PR yet.
 
 **Camera check:** On the populated castle, six wheel inputs zoomed the orbit distance from 222.55 to 163.59. Opening Wall and selecting a body preserved it. Narrowing the canvas from 752 to 639 px by dragging the inspector sent the distance to 257.19. The fit effect treated an aspect change as a new workspace. A regression test failed before the fix and passed after. The earlier workshop-floor trace found no reset on either wall commit.
 
-**Next:** Inspect the managed-preview camera check on web da2a984e; confirm the dock really resized without changing zoom or orbit target.
+**Verified on :3048:** On `da2a984e`, the same 752 → 639 px inspector drag kept distance 163.59 and target `[0, 0.6, 0]`. After zooming again, adding a wall (24 → 25) kept distance 120.26 and the same target.
 
-**Then:** Check joined-height preview against the committed wall. Triage the six failures, preserving free-draw coverage for users who uncheck the aids; rerun the gate before review.
+**Next:** Inspect the full web ci-check for 7289d125; resolve any remaining failures before review.
+
+**Then:** Verify joined and freestanding heights in an isolated browser on the refreshed managed preview. Open the web PR, obtain independent review and green CI before merge.
 
 **Needed:** none
 
