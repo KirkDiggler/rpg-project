@@ -4,11 +4,11 @@
 
 **Goal:** From the 3D overview, draw two joined walls, fit a static window and an attached door, and ship the verified slice to web `dev`.
 
-**Now:** Drawing works in the operator’s hands. The operator reports having to zoom back in twice and wants new walls to match the surrounding height. The preview is playable, not merge-ready: the latest full gate built successfully but had six failing tests (12,050 passed) on wall defaults and editing. No PR yet.
+**Now:** The castle reproduced a camera jump on inspector resize. Web `da2a984e` fixes that path and all 47 viewport tests pass. The preview is playable, not merge-ready; joined height and six failures from the prior full gate are still open. No web PR yet.
 
-**Camera check:** In an isolated Chromium session on the small workshop floor, camera position and orbit target were identical before drawing and after both releases. This rules out a reset on every wall commit in that fixture; it does not explain the operator’s jump.
+**Camera check:** On the populated castle, six wheel inputs zoomed the orbit distance from 222.55 to 163.59. Opening Wall and selecting a body preserved it. Narrowing the canvas from 752 to 639 px by dragging the inspector sent the distance to 257.19. The fit effect treated an aspect change as a new workspace. A regression test failed before the fix and passed after. The earlier workshop-floor trace found no reset on either wall commit.
 
-**Next:** Trace camera distance on 3D entry, palette/inspector resize and selection in a populated site.
+**Next:** Inspect the managed-preview camera check on web da2a984e; confirm the dock really resized without changing zoom or orbit target.
 
 **Then:** Check joined-height preview against the committed wall. Triage the six failures, preserving free-draw coverage for users who uncheck the aids; rerun the gate before review.
 
