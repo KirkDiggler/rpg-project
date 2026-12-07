@@ -6,9 +6,10 @@ and may pick a row, and the row's answer goes back to the sender. It reuses the
 machine (`mind/machine`), the composer and weighted pick (`mind/behavior`), the
 existing telling and noting, and the world's own acts as they are. It does not
 introduce a second machine, a game-shaped word in the generic module, or a
-side door per sender. [The design](design.md) states R1–R24; the rulings
+side door per sender. [The design](design.md) states R1–R27; the rulings
 behind it are on [rpg-project#851](https://github.com/KirkDiggler/rpg-project/issues/851).
-The names of a table's moments, notices and answers here are placeholders.
+The table's moments, notices and answers are named in the design's "The table
+as a sender".
 
 ## Component shape
 
@@ -16,7 +17,7 @@ The names of a table's moments, notices and answers here are placeholders.
 flowchart TB
   subgraph Senders[Senders]
     W[The world: encounter]
-    T[A game table: the table's own module]
+    T[A game table: tableplay's words, through the session's adapter]
   end
   subgraph Enc[Encounter]
     V[The creature's one view: facts he knows and notices]
@@ -53,12 +54,13 @@ reader asks the list's sender what its rows say.
 
 | Component | Owns | Input → output |
 |---|---|---|
-| A sender (the world today; a game table next) | Its moments, its notices, its answer set and which answers are legal, the words for each answer, the die, who is told, the time a pick costs, what no answer means, carrying the answer out | A happening in its own rules → a moment landed on one creature; an answer or no answer → its own effects and tellings |
+| A sender (the world, and a game table) | Its moments, its notices, its answer set and which answers are legal, the words for each answer, the die, who is told, the time a pick costs, what no answer means, carrying the answer out | A happening in its own rules → a moment landed on one creature; an answer or no answer → its own effects and tellings |
 | `mind/machine` | His state, which transitions fire | A moment and his view → a step: state changes, and at most one named list |
 | `mind/behavior` (composer and pick) | The weighted pick of one row from the named list | The list's rows, his view, the sender's die, the sender's two answers per row → one row, or none |
 | The creature's view (encounter) | What he knows and notices, one projection for every sender | His holdings and the moment's notices → the facts his guards and rows read |
 | A list of rows | Which sender's answers it holds | Authored rows → rows the site check judges by that sender's rules |
-| Readers: site check, read-back, editor, run view | Showing and judging rows | A list and its sender → each row's words, full and folded, and its refusals |
+| Readers: site check, read-back, editor, run view | Showing and judging rows | A list and its sender → each row's words, full and folded, and its refusals. The studio editor's row words are still a hand copy (Open 7) |
+| The session | Building the table's sender from the site's compiled game tables, at load, launch and restore; a words-only sender for serving vocabulary with no site | Compiled game tables → senders; a table's telling → a landing on each NPC seat |
 
 **The refusals:**
 
@@ -80,37 +82,29 @@ reader asks the list's sender what its rows say.
 ## Walk one thing through: the caught cheater
 
 A player turns a die at a dice table. A guard in another seat is watching.
-Each link is marked against today's code (pinned in the source map):
-**exists**, **changes** or **new**.
 
 1. **The table sees a die turned, and a seat catches it.** How the table
    decides a catch is the table's own rule and is not part of the machine.
-   *New: the table as a sender.*
-2. **The table lands "he caught her" on the watching guard, naming her.**
-   The moment carries who it is about. Naming a subject on a moment exists for
-   the world's beats, where a step's guard can test `noted:` about the one a
-   beat names. *Changes: any sender's moment names its subject; the caught
-   moment is new.*
-3. **His machine steps.** His state may change (from calm to wary, say), and
-   the firing step may pick a row from one of his lists. Stepping and the
-   weighted pick exist. *Changes: a step may pick on a moment from any sender,
-   and the list is judged by that sender's rules, not as `time`.*
-4. **The row's answer, a table word, goes back to the table.** The machine
-   carries it unread. On main no path hands a picked row back to the one who
-   asked; a picked row is executed inside the world's turn. *New.*
-5. **The table carries it out and tells each seat what it could see.** The
-   table rolls with its own die and decides its own telling. Each NPC seat's
-   telling is a moment on that NPC. *New.*
-6. **Next deal.** "A hand is dealt" lands on the guard. His rows watch because
-   of his state, or because of what he has noted about her. Picking a list by
-   state exists. A row testing what he has noted about the one a moment names
-   does not: today only a step's guard can. *New for rows (R11).*
+2. **The table lands `caught` on the watching guard, naming her.** The moment
+   carries who it is about. `caught` only steps him: what a seat can answer to
+   a catch is not named (Open 8), so a step that picks on it is refused when
+   the site is checked.
+3. **His machine steps.** His state changes (from calm to wary, say) on the
+   `caught` moment itself.
+4. **The table tells each seat what it could see.** Each NPC seat's telling is
+   a moment on that NPC. The table's landings have no audience, so his state
+   change is written to the record only.
+5. **Next deal.** `dealt` lands on the guard. The step that fires picks his
+   list that states the table, and a row that holds because of his state
+   answers `watch`. `dealt` names nobody; a row tests what he noted about the
+   one a moment names on a moment that names someone and picks.
+6. **The answer, a table word, goes back to the table.** The machine carries
+   it unread. The table carries it out by its own rules, with its own die.
 7. **Someone who saw it tells someone.** A creature who saw the catch tells
-   another, and the listener notes it about her. Telling and noting exist.
-   *Exists.*
-8. **She sits down at another table.** "She sat down" lands on that table's
-   guard, naming her. His guard or row tests what he has noted about her: a
-   cheat. *New moment; the noting it reads exists.*
+   another, and the listener notes it about her.
+8. **She sits down at another table.** `sat` lands on that table's guard,
+   naming her. His step tests what he has noted about her, a cheat, and his
+   state changes; at that table's next `dealt` his rows watch.
 
 The thread that survives every hop is her identity: the table names her on
 the moment, the creature's view holds what he noted about her, and his rows
@@ -153,12 +147,13 @@ things; the receipts store is out of scope (R15).
 
 ## Edges
 
-- The design does not name the table's words; the ones here are placeholders.
+- It does not settle how a row names its cheat (Open 9; R26 rules that it
+  does).
 - It does not decide whether a line said to a creature is a sender (Open 1),
   whether a hand takes world time (Open 3), or what a seat answers to a catch
   (Open 8).
-- It does not move the world's acts (Open 2). `play` is not one of them; it
-  leaves the generic row with the table's side door (R24).
+- It does not move the world's acts (Open 2). `play` is not one of them and
+  not a field of the generic row (R24).
 - It does not design sorting (R14) or carry anything across worlds (R15).
 - It does not change the effect machine (Open 5).
 - It leaves the two condition vocabularies as they are until one language is
@@ -171,7 +166,10 @@ things; the receipts store is out of scope (R15).
   each saying who it is about; what it hands him to notice; its answer set and
   which answers are legal; each answer's words, full and folded; the two row
   questions (open now, kind for mood); its die; who is told; what a pick costs
-  in time; what no answer means; and carrying the answer out. Lists that hold
+  in time; what no answer means; for each moment, whether it picks, whether it
+  names who it is about, and whether his step stands with no answer; and
+  carrying the answer out. Its moment words must not collide with another
+  sender's. The session builds it from what the site compiled. Lists that hold
   its answers say so. Nothing changes in `mind/*`, and the readers gain no code
   of their own for it.
 - **A new table answer (a new way to keep).** The table's module alone: the
@@ -183,29 +181,27 @@ things; the receipts store is out of scope (R15).
 
 ## Source map
 
-Today's code, as read by the pinned probe. Toolkit main `ff6d270b`;
-`enc/` is `rulebooks/dnd5e/encounter/`.
+Where each piece lives. Toolkit paths are on rpg-toolkit `main`; `enc/` is
+`rulebooks/dnd5e/encounter/`.
 
 | Concern | Path |
 |---|---|
-| The machine: host supplies the vocabulary, Step returns a value | `mind/machine/doc.go:34-42 @ ff6d270b` |
-| Row words carried as data, per-key legality left to the caller | `mind/behavior/answer.go:11-19, 31-34 @ ff6d270b` |
-| The row (`behavior.Answer`), including `Play` and `Move` | `mind/behavior/answer.go:35-217 @ ff6d270b`; `mind/behavior/move.go:28-51 @ ff6d270b` |
-| Decide: preview, first firing step wins, rolled under `time` | `mind/behavior/composer.go:265-321 @ ff6d270b` |
-| Observe refuses a firing pick | `mind/behavior/composer.go:212-215 @ ff6d270b` |
-| Selection is not execution | `docs/adr/0049-behavior-is-a-composer.md:108-130, 186-188 @ ff6d270b` |
-| Selecting a decision, then executing it in the world | `enc/behavior.go:296-346 @ ff6d270b`; `enc/clocks.go:619-797 @ ff6d270b` |
-| Which world beats may pick | `enc/machinewords.go:423-480 @ ff6d270b`; bind refusal `enc/behavior.go:117-141 @ ff6d270b` |
-| Reacting to a beat; only `seen` upgraded to act | `enc/wakebeats.go:518-591 @ ff6d270b` |
-| A completion beat steps the machine after execution | `enc/behavior_work.go:165-203 @ ff6d270b` |
-| A conversation line's verdict rows | `enc/option.go:725-917 @ ff6d270b`; `enc/answer.go:198-267 @ ff6d270b` |
-| The table's side door and the state-named list | `enc/answernow.go:63-191 @ ff6d270b` |
-| Word legality keyed by list names | `enc/answer.go:708-845 @ ff6d270b`; list keys `enc/table.go:273-309 @ ff6d270b` |
-| Two fact doors | `enc/facts.go:123-197` (`factsFor`) and `enc/facts.go:255-345` (`factsFromView`) `@ ff6d270b` |
-| A guard testing `noted:` about the one a beat names | `enc/machine.go:157-192 @ ff6d270b` |
-| Row conditions (`behavior.When`) | `mind/behavior/table.go:444-617 @ ff6d270b` |
-| Read-back of row words, by hand | `enc/readback/routinewords.go:251-455 @ ff6d270b`; `enc/readback/shortwords.go:52-140 @ ff6d270b` |
-| Machine words served to the studio; no row vocabulary | `dnd5e/api/authoring/v1alpha1/service.proto:127-134 @ c5a0ec6` (rpg-api-protos); `internal/handlers/dnd5e/authoring/v1alpha1/get_machine_words.go:31-110 @ a86782c5` (rpg-api) |
-| The studio's hand copy of row words | `src/author/answerVocabulary.ts @ 0bd22547` (rpg-dnd5e-web) |
-| Draft table door (evidence) | `enc/tableturn.go:73-160 @ c361ae61` (rpg-toolkit#2832) |
-| Draft table mover (evidence) | `rulebooks/dnd5e/tableplay/mover.go @ b7e3bfa9` (rpg-toolkit#2833) |
+| The machine: host supplies the vocabulary, Step returns a value | `mind/machine/doc.go` |
+| The generic row; a sender's answer carried unread (`Host`) | `mind/behavior/answer.go` |
+| The sender's row judge (open now, kind for mood) | `mind/behavior/judge.go` |
+| Decide and Observe; no-row meaning switch | `mind/behavior/composer.go` |
+| The sender contract, the world as a sender, registration | `enc/sender.go`; words checked at bind `enc/sender_words.go` |
+| The door every moment goes through | `enc/moment.go` (`landMoment`) |
+| `Land`: a sender's moment, its refusals, its trace | `enc/land.go` |
+| The world's moments, which pick | `enc/machinewords.go` |
+| One view of what he knows | `enc/facts.go` (`viewFacts`) |
+| A list's rows written to the record once | `enc/tablebeat.go` |
+| Retired words and their sentences | `enc/retired.go`; dialect `enc/dungeonspec/retired_words.go`; row refusal `enc/answer.go` (`validateRowFor`) |
+| Lists stating their sender in the dialect | `enc/dungeonspec/rowlist.go` |
+| Read-back of row words | `enc/dungeonspec/readback/routinewords.go`, `shortwords.go` |
+| The table's words: moments, notices, answers, legality | `rulebooks/dnd5e/tableplay/moments.go`, `answer.go`, `words.go` |
+| The table as a sender; words-only sender for serving | `rulebooks/dnd5e/session/senders.go` |
+| The table telling NPC seats | `rulebooks/dnd5e/session/table_teller.go`, `table_move.go` |
+| The API's one place for senders (load, read-back, served words) | rpg-api `internal/sessionworld/senders.go` |
+| The studio's hand copy of row words | rpg-dnd5e-web `src/concepts/world-building/answerVocabulary.ts` |
+| The run view: landings, the whole list with the picked row marked | rpg-dnd5e-web `src/concepts/encounter-studio/MachinePicks.tsx`, `ListRows.tsx`, `answeredRow.ts` |

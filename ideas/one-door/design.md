@@ -45,8 +45,8 @@ machine never reads the answer and knows no rule of any game. The creature
 has one view of what he knows and notices, whichever sender lands the moment.
 The dashed boxes are the doors and copies this design retires.
 
-The names of a table's moments, notices and answers in this doc are
-placeholders. The table names its words when it is built.
+The table's moments, notices and answers named below are its own words;
+renaming one is a change to the table alone.
 
 ## Law
 
@@ -57,9 +57,21 @@ placeholders. The table names its words when it is built.
   lists.
 - The picked row's answer goes back to the sender that landed the moment, and
   to no other.
-- One landing yields at most one answer, to one sender.
+- One landing yields at most one answer, to one sender. When two of his
+  routines listen for the moment, the first bound answers and the other's
+  progress is kept.
+- A creature who is down, or in a fight and off the world's clock, is not
+  stepped by any sender's moment. The landing is refused before anything is
+  rolled or written, and the sender is told he cannot act.
+- A landing opens no act, spends no clock and rolls only the die its sender
+  hands it.
 - A moment says who it is about. A creature's steps and rows can both test
   what he has noted about that one.
+- Every landing on a creature with a routine writes a record-only trace of
+  how it went: answered, no open row or no step picked for a moment that can
+  pick; stepped or no step for one that cannot. A creature with no routine
+  has nothing to explain and gets no trace. The sender learns only whether
+  there was an answer.
 
 ### The sender
 
@@ -68,12 +80,23 @@ placeholders. The table names its words when it is built.
   an answer is legal, and how each reads in words.
 - A sender owns the die it rolls with, who is told of a pick, what a pick
   costs in time, what "no answer" means, and carrying the answer out.
+- What "no answer" means is declared on each moment: whether his step stands
+  when the list it picks has no open row. The world's moments keep his state
+  and retry; the table's moments let the step stand.
+- A sender's moment words are its own. A word another sender already declares
+  is refused at registration, so a sender whose moment shares a name with the
+  world's declares it under its own spelling. A sender's moments are never
+  timed: only the world's clock raises a timed moment.
+- A sender hands only the numbers it declares, by exact name; a landing with
+  any other is refused.
 - Who is told of anything a landing writes, a state change included, is the
-  sender's.
+  sender's. A landing with no audience writes to the record only.
 - A sender never knows how the creature chose. It receives an answer, or no
   answer.
 - A sender answers two questions about a candidate row when the machine asks:
-  is this row open now, and what kind is it for mood weighting.
+  is this row open now, and what kind is it for mood weighting. Openness reads
+  only the row and his facts, so anything the sender knows that decides
+  openness reaches him as a notice.
 - Any moment may pick. Whether a pick is carried out is the sender's call, by
   its own rules. Selection is not execution (toolkit ADR-0049).
 - A pick on a moment whose sender will not carry it out is refused when the
@@ -85,10 +108,12 @@ placeholders. The table names its words when it is built.
   the weighted pick of one row.
 - The machine reads no answer and knows no rule of any game. It carries an
   answer as data; only the module that writes an answer reads it.
-- No sender's word enters the generic module. A dice-shaped answer typed into
-  the generic row is replaced by an answer the machine does not read.
-- `play` is not one of the world's acts. It leaves the generic row with the
-  table's side door.
+- No sender's word enters the generic module. A sender's answer rides in the
+  generic row as one opaque value; no game's answer is a typed field there.
+- `play` is not one of the world's acts and not a field of the generic row,
+  and no state names a list. A site, a behaviour definition or a stored run
+  that still writes `play` on a row, a list on a state, or `ways` on a game is
+  refused by name, with what to write instead; it is never dropped.
 
 ### The creature's view
 
@@ -97,21 +122,43 @@ placeholders. The table names its words when it is built.
   and a table hand alike (encounter-answers R1).
 - What a sender hands him to notice is added to the moment; it does not
   replace or narrow his own view.
+- Budget gating is the world's: a world turn reads his view gated by what he
+  can afford, and every other door reads the same view with its budget raised,
+  because a verdict or a sender's answer spends nothing.
 
 ### Lists and words
 
-- A list of rows states which sender's answers it holds. A list that states
-  none is the world's.
-- The words on a stated list's rows are that sender's own; a row's weight and
-  its conditions stay shared by every sender.
+- A list of rows states which sender's answers it holds
+  (`<list>: { from: <sender>, rows: [ … ] }`). A list that states none is the
+  world's. A list that states a sender nobody registered is refused, so a list
+  that states the table does not load on a site with no game table.
+- The words on a stated list's rows are that sender's own; a row's weight,
+  its conditions and the bundle it uses stay shared by every sender. A line
+  (`say`, `loudness`) or an activity on a row is the sender's to own or
+  refuse.
 - A step that picks a list on a moment of another sender than the one the
-  list states is refused when the site is checked.
+  list states, or picks on a moment whose sender does not carry an answer out,
+  is refused when the site is checked.
 - A bundle of rows may state whose words it holds on its own, so a style can
   be checked and read before it is placed.
 - Validation, the full and folded read-back, the studio editor and the run
   view take a row's words from that list's sender, never from the list's name.
-- A sender supplies the words for its answers in full and folded form. The
-  machine cannot explain an answer, so a sender without wording is incomplete.
+- A sender supplies the words for its answers in full and folded form, as a
+  clause that follows the creature: lower case, a verb phrase, no subject, no
+  trailing stop. Every row a sender other than the world accepts is said at
+  bind, and a row it cannot say is refused by that reason. The machine cannot
+  explain an answer, so a sender without wording is incomplete.
+- A sender's row is judged at two levels: from the row alone, for a list or
+  bundle judged unplaced, and against the creature's own seat, where the check
+  knows whose rows they are. The site check and a run judge alike.
+- A reader that serves words with no site in hand (the studio's word list) is
+  given each sender's moments and the numbers that depend on no site; that
+  sender judges no row, and refuses any it is asked to judge.
+- A list's rows are written to the record once, before his first answer from
+  it, and again only when the list changes; an answered entry names its row
+  by place in that list. An answered entry and the landing's trace share no
+  id, so a reader shows the whole list with the picked row marked and never
+  pairs entries by their order.
 
 ### The table as a sender
 
@@ -119,18 +166,38 @@ placeholders. The table names its words when it is built.
   person what they could see.
 - An NPC in a seat is told what a player in that seat would be told. Each
   telling to an NPC is a moment that lands on him.
+- The table's sender is built from the games it referees: its per-face
+  numbers are the faces of the dice the site has, and a row is legal only if
+  the game at his seat can carry it out.
+- A seat whose creature cannot act is not dealt in: no stake, no dice, and
+  every seat is told he sits the hand out. One who cannot act mid-hand folds
+  for the hand. He keeps his seat and purse either way and is dealt in again
+  at the first deal where he can act.
 - A style of play is a bundle of rows placed on the NPC, as fighting
   behaviours are. The game holds rules only; it carries no ways of playing.
 - His machine is his style: how he plays is his state, and each NPC's machine
   is his own.
 - A hand moment wakes his machine, and the step that fires picks the list. No
   state names a list for a sender.
-- Moments named so far (placeholders): a hand is dealt; his roll is shown to
-  him; he caught someone; someone sat down.
-- Notices named so far (placeholders): the count showing of each face, dice
-  left, turns left, which roll, kept, the pot, the stake.
-- Answers named so far (placeholders): keep (his best N, every die at the best
-  K scores, or these faces), turn a die, watch.
+- The table's moments: `dealing` (a hand is being dealt, before his stake is
+  taken), `dealt` (he is dealt a hand), `rolled` (he sees the roll under the
+  cup), `table-turn` (the turn passes to him, before each roll), `caught` (he
+  sees someone turn a die, and is told who) and `sat` (someone sat down).
+  `dealt` and `rolled` pick; the rest only step him. `caught` and `sat` name
+  the one they are about. The one thing a guard answers to `dealing` or
+  `table-turn` is that he cannot act.
+- The table's notices: `showing.<face>` (how many of his dice show that face),
+  `best_showing`, `kept`, `dice_left`, `turns_left`, `roll` (which roll of his
+  hand), `pot` and `stake`.
+- The table's answers: one keep form (`best: N` dice, every die at the
+  `best_scores: K` scores, or these `faces`), an optional `turn: worst` (the
+  worst die turned to the best face, within the cheat's uses), and an optional
+  `watch`. A turn is open only while `turns_left` is above zero; a keep and a
+  watch are always open. The table names no mood kind: every answer loads at
+  the default.
+- A row that uses a cheat names the cheat by the game's declared name, and the
+  count of uses left is that cheat's own (R26). Today's rows tie a turn to the
+  game's cheat by its kind; rpg-project#1599 brings them to R26.
 
 ### What stays
 
@@ -139,8 +206,8 @@ placeholders. The table names its words when it is built.
   as the world's set, so every reader treats them as it treats any sender's
   words.
 - The world keeps its own rule about which of its moments make him act: time,
-  turn, seen, barred and approached may act; heard, topic and fact only step
-  him.
+  turn, seen, barred and approached may act; heard, deed, fact, topic and the
+  clock rounds only step him.
 
 ## Rulings
 
@@ -169,8 +236,10 @@ placeholders. The table names its words when it is built.
 | R21 | open | One condition language for steps and rows (Open 6) | — | — |
 | R22 | open | The engine serving row words to the studio (Open 7) | — | — |
 | R23 | open | What a seat can answer to a catch (Open 8) | — | — |
+| R27 | open | How a row names its cheat and the cheat's count of uses left (Open 9) | — | — |
 | R24 | settled | The `play` row word is not one of the world's acts; it leaves the generic row with the table's side door (rpg-project#851 ruling 24) | KirkDiggler | 2026-12-06 |
 | R25 | settled | A list states its sender; a plain list is the world's; a mismatch between a list's stated sender and the moment of a step that picks it is refused; a bundle may state whose words it holds. The opening position ("explicit is the best way to open"), spellings placeholders. Not taken: the engine working out a list's sender from the steps that pick it (rpg-project#851 ruling 25) | KirkDiggler | 2026-12-07 |
+| R26 | settled | A table row that uses a cheat names it by the game's declared name; the count of uses left is read by the cheat's name; the row's words name the cheat. The spelling of the row and the number is not settled (Open 9) (rpg-project#851 ruling 26) | KirkDiggler | 2026-12-07 |
 
 ## Open
 
@@ -193,9 +262,13 @@ placeholders. The table names its words when it is built.
 6. **One condition language (R21).** A step's guard and a row's condition
    read what he knows in two vocabularies. The direction, one language for
    both, is agreed; the language is not designed.
-7. **Row words served to the studio (R22).** No call serves the row
-   vocabulary to the studio, and the studio's copy is kept by hand
-   (rpg-dnd5e-web#1557). The direction, the engine serves the words, is
-   agreed; how is not designed.
+7. **Row words served to the studio (R22).** The studio is served each
+   sender's moments and numbers, but no call serves the row vocabulary, and
+   the studio's copy of a row's words is kept by hand (rpg-dnd5e-web#1557).
+   The direction, the engine serves the words, is agreed; how is not designed.
 8. **What a seat answers to a catch (R23).** The answers a seat can give when
    he catches someone are not named.
+9. **A row names its cheat (R27).** R26 rules that a cheating row names the
+   cheat it uses and reads that cheat's own count of uses left. The spelling
+   of both is not settled; an author sees it, so it is put to the operator
+   before rpg-project#1599 builds it.
