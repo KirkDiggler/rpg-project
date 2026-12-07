@@ -68,6 +68,8 @@ placeholders. The table names its words when it is built.
   an answer is legal, and how each reads in words.
 - A sender owns the die it rolls with, who is told of a pick, what a pick
   costs in time, what "no answer" means, and carrying the answer out.
+- Who is told of anything a landing writes, a state change included, is the
+  sender's.
 - A sender never knows how the creature chose. It receives an answer, or no
   answer.
 - A sender answers two questions about a candidate row when the machine asks:
@@ -138,7 +140,7 @@ placeholders. The table names its words when it is built.
 | ID | status | scope | ruled by | date |
 |---|---|---|---|---|
 | R1 | settled | One door: a sender lands a moment, his machine steps and the firing step may pick one row from one of his lists, the answer goes back to the sender, the sender carries it out by its own rules (rpg-project#851 rulings 22 and 23) | KirkDiggler | 2026-12-06 |
-| R2 | settled | Who owns what: the sender owns its words, die, telling, time, the meaning of no answer and carrying out; the machine owns state, steps, the list a step picks and the weighted pick, reads no answer, and asks the sender whether a row is open now and what kind it is for mood (rpg-project#851 ruling 23) | KirkDiggler | 2026-12-06 |
+| R2 | settled | Who owns what: the sender owns its words, die, telling, time, the meaning of no answer and carrying out; the machine owns state, steps, the list a step picks and the weighted pick, reads no answer, and asks the sender whether a row is open now and what kind it is for mood (rpg-project#851 ruling 23). Within this scope: who is told of anything a landing writes, a state change included, is the sender's (the lead's reading of R2 under ruling 24's agreement to the design, recorded on rpg-project#1584 for the operator to overturn) | KirkDiggler | 2026-12-06 |
 | R3 | settled | The creature has one view of what he knows and notices, the same whichever sender asks; this carries encounter-answers R1 onto every sender (rpg-project#851 ruling 23) | KirkDiggler | 2026-12-06 |
 | R4 | settled | A list says which sender's answers it holds; validation, read-back, the editor and the run view take a row's words from that sender (rpg-project#851 ruling 23) | KirkDiggler | 2026-12-06 |
 | R5 | settled | Picking is not acting: any moment may pick, the sender decides whether a pick is carried out, the world keeps its own rule for which of its moments act, and a pick no sender will carry out is refused when the site is checked (rpg-project#851 ruling 23; toolkit ADR-0049) | KirkDiggler | 2026-12-06 |

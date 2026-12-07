@@ -119,8 +119,8 @@ flowchart LR
 | 4 (parallel) | S5a | mind/behavior v0.34.0 | S | none | S5b |
 | 5 | S5b | encounter | S-M | mind/behavior v0.34.0 | S6b |
 | any time after S2 | S6a | rulebooks/dnd5e | L | none | S6c |
-| 6 (after G1, G4) | S6b | encounter | L | none | S6c, S6d |
-| 7 (after G2, G3) | S6c | session | M | encounter S6b, dnd5e S6a, mind/behavior v0.34.0, mind/machine v0.4.0 | S6d |
+| 6 (after G4) | S6b | encounter | L | none | S6c, S6d |
+| 7 | S6c | session | M | encounter S6b, dnd5e S6a, mind/behavior v0.34.0, mind/machine v0.4.0 | S6d |
 | 8 | S6d | rpg-api-protos then rpg-api | M | protos S6d, session S6c, encounter S6b, dnd5e S6a, mind/* as session | S8 (protos), stack |
 | 9 | S7 | mind/behavior v0.35.0, mind/machine v0.5.0, then encounter, session, api pin bumps | S | the two mind tags | session, api |
 | 9 (parallel) | S8 | rpg-dnd5e-web | M | protos S6d | — |
@@ -150,8 +150,15 @@ the reviewer reads them.
 
 ## Architectural gaps
 
-Each needs the operator's decision; each names what it blocks. None reopens
-a settled ruling.
+Each names what it blocks. None reopens a settled ruling. Dispositions
+recorded 2026-12-07 on the plan's acceptance:
+
+| Gap | Disposition | Unblocks |
+|---|---|---|
+| G1 | **Taken as recommended, the lead's call**, listed for the operator's review: internal signatures, easy to change, and it keeps the dependency direction the workspace law requires (the encounter never imports a rulebook's game). Changes no Law line. | S6b–S6d (G1 half) |
+| G2 | **Answered by the design**, taken as recommended. Law, "The door": "His machine steps: transitions fire and his state may change"; Law, "The sender": a sender owns "what 'no answer' means". | S6c |
+| G3 | **Answered by the design**, taken as recommended. Law, "The sender": a sender owns "who is told of a pick"; the lead reads the state change a landing causes as part of what that landing writes, now stated in design.md under "The sender" ("Who is told of anything a landing writes, a state change included, is the sender's"), inside R2's scope, for the operator to overturn. | S3b |
+| G4 | **Open for the operator**: it is what an author sees. Recommendation and examples below. | blocks S6b, and so S6c–S6d |
 
 **G1. Where a non-world sender's words reach the site check, the read-back
 and the served machine words.** *Evidence:* the encounter module cannot
@@ -213,6 +220,47 @@ non-world list, every key that is not one of the shared row keys (`weight`,
 handed to that sender's `Decode`, which returns the canonical payload or a
 refusal sentence. So a table row reads `- { keep: { best: 2 }, weight: 3 }`.
 *Blocks:* S6b's dialect half, and so S6c and S6d.
+
+*What an author would write, before and after (the recommendation).* A
+world list, today and after, is unchanged:
+
+```yaml
+table:
+  time:
+    - { attack: enemy, weight: 3 }
+    - { hold: {} }
+```
+
+A gambler's table list. Before (the side door, retired by R24): a state names
+a list and its rows say `play:` a way the game defines:
+
+```yaml
+states:
+  sober: { play: steady, transitions: [ ... ] }
+table:
+  steady: [ { play: careful } ]
+```
+
+After: the list says it holds the table's answers, a step picks it on a
+table moment, and each row says the table's answer in the table's words:
+
+```yaml
+states:
+  sober:
+    transitions:
+      - on: rolled
+        do: [ { pick: keep-hand } ]
+table:
+  keep-hand:
+    from: table
+    rows:
+      - { when: [ { number: { name: showing.3, at_least: 2 } } ], keep: { faces: [3] }, weight: 3 }
+      - { keep: { best: 2 } }
+```
+
+The words `rolled`, `keep`, `faces`, `best` and `showing.3` are the table's
+placeholders (design "The table as a sender"); the question is only the shape:
+`from:` on the list, and the table's own keys on the row.
 
 **Open, not blocking (listed so nobody resolves them inside a slice).**
 - Open 3 (R18): a hand spends no world time, as today. No slice changes it.
@@ -489,7 +537,7 @@ lines 1 to 6; "Lists and words" line 3 (a sender without wording is
 incomplete); R1, R2, R5, R11 (first half); obstacles 1, 2, 4, 8, 9, 10, 11,
 12. Supersedes rpg-toolkit#2832.
 **Owner:** rpg-toolkit, `rulebooks/dnd5e/encounter`.
-**Prerequisites:** S3a; **G3** ruled.
+**Prerequisites:** S3a; G3 (answered by the design).
 **Files:** create `enc/land.go` (public `Land`), test `enc/land_test.go` with
 an in-test `cards` sender; modify `enc/encounter.go` (`SetupInput.Senders`,
 `NewEncounter :865`), `enc/data.go` (`LoadEncounterInput.Senders`,
@@ -755,7 +803,7 @@ and 5 (no ways on the game; no state names a list), "Lists and words" lines
 1 and 2 for non-world senders; R13, R24; obstacles 3, 6 (the 15 `table`
 sites).
 **Owner:** rpg-toolkit, `rulebooks/dnd5e/encounter` (+ `dungeonspec`, `readback`).
-**Prerequisites:** S5b; **G1** and **G4** ruled.
+**Prerequisites:** S5b; G1 (taken, the lead's call); **G4 ruled by the operator**.
 **Files:**
 - delete `enc/answernow.go` and its tests; `enc/table.go`: remove
   `AnswerTable`, `TableKeys = []AnswerKey{AnswerTime}`; `enc/answer.go`
@@ -803,7 +851,7 @@ and reads back in that sender's words.
 **Delivers:** Law "The table as a sender" lines 2, 4 and 5 end to end;
 scenarios 1 and 2 in the session; R8, R9, R11.
 **Owner:** rpg-toolkit, `rulebooks/dnd5e/session`.
-**Prerequisites:** S6a and S6b tagged; **G2** ruled (G3 ruled in S3b).
+**Prerequisites:** S6a and S6b tagged; G2 (answered by the design: `CommitWithoutRow: true` for the table).
 **Files:**
 - `session/go.mod`: encounter → S6b tag; `rulebooks/dnd5e` → S6a tag;
   `mind/behavior v0.34.0`; `mind/machine v0.4.0`.
@@ -814,7 +862,7 @@ scenarios 1 and 2 in the session; R8, R9, R11.
   `tableplay.Teller` by `enc.Land(&encounter.LandInput{Creature, Sender:
   "table", Moment, About, Notices: Numbers, Die: the verb's dice seam,
   Audience: the step's told members (record only when the step is record
-  only), Open, CommitWithoutRow: per G2})`.
+  only), Open, CommitWithoutRow: true})` (G2).
 - delete `session/table_decider.go`, `table_decider_test.go`,
   `table_guard_ways_test.go`.
 - modify `session/launch.go` (`:476` `NewEncounter`; the restore path's
@@ -1075,7 +1123,7 @@ skill's order. "Plan" means this file's section of the same name.
 1. Story: #1583, S3a. 2. Outcome: validation and both read-back wordings take a row's words from its list's sender, and the castle reads back word for word. 3. Rests on: F1 `validateEntry` `enc/answer.go:756-817`; F2 `rowWords` `readback/routinewords.go:346`, `shortRow` `readback/shortwords.go:52-140`; F3 `BoundBehavior` `enc/behavior.go`; F4 mind/behavior v0.33.0 tagged. 4. Path: plan, "S3a". 5. Tests: plan, "S3a". 6. Done means: encounter tests pass; readback testdata and castletest diffs empty; hash moved with `Old:`. 7. Leave alone: `success`/`failure` keys (Open 1); `table` key (S6b). 8–10 as S1.
 
 ### one-door S3b: any sender lands a moment and gets its answer back
-1. Story: #1583, S3b. 2. Outcome: `Encounter.Land` lets any registered sender land a moment and returns the picked row's answer unread. 3. Rests on: F1 S3a's `Sender`; F2 `Picks`/`Names`/`Timed` on `BeatWord` `enc/machinewords.go:420-480`; F3 the bind pick rule `enc/behavior.go:117-141`; F4 timed skip `mind/behavior/composer.go:359`; F5 `wakeEv` `enc/wakebeats.go:168`; F6 G3 ruled. 4. Path: plan, "S3b". 5. Tests: plan, "S3b". 6. Done means: as S3a. 7. Leave alone: the world's executor; the table (in-test `cards` sender only). 8–10 as S1.
+1. Story: #1583, S3b. 2. Outcome: `Encounter.Land` lets any registered sender land a moment and returns the picked row's answer unread. 3. Rests on: F1 S3a's `Sender`; F2 `Picks`/`Names`/`Timed` on `BeatWord` `enc/machinewords.go:420-480`; F3 the bind pick rule `enc/behavior.go:117-141`; F4 timed skip `mind/behavior/composer.go:359`; F5 `wakeEv` `enc/wakebeats.go:168`; F6 G3 answered: the sender's audience governs every entry a landing writes. 4. Path: plan, "S3b". 5. Tests: plan, "S3b". 6. Done means: as S3a. 7. Leave alone: the world's executor; the table (in-test `cards` sender only). 8–10 as S1.
 
 ### one-door S4: one view of what he knows, for every door
 1. Story: #1583, S4. 2. Outcome: every door reads his facts from one projection. 3. Rests on: F1 `factsFor` `enc/facts.go:123-197`; F2 `factsFromView` `:255`; F3 `buildMonsterView` `enc/clocks.go:2384`; F4 `when` refused under a verdict `enc/answer.go:790-793`. 4. Path: plan, "S4". 5. Tests: plan, "S4". 6. Done means: as S1. 7. Leave alone: Speak's rows and die. 8–10 as S1.
@@ -1090,10 +1138,10 @@ skill's order. "Plan" means this file's section of the same name.
 1. Story: #1583, S6a. 2. Outcome: the table tells each guard what a player in his seat would be told and carries out his answer; no ways on the game. 3. Rests on: F1 `playOn` `tableplay/guard.go:105-187` (`decider.Way` `:125`, watch `:143`); F2 `guardWatches`/`guardTurns` `tableplay/watch.go:370,410`; F3 `Step.Told`, `StepNote` `tableplay/steps.go:94-120`; F4 the draft's notices `tableplay/mover.go:85-100 @ b7e3bfa9`. 4. Path: plan, "S6a". 5. Tests: plan. 6. Done means: tableplay tests pass with the default golden unedited; tag `rulebooks/dnd5e`. 7. Leave alone: `play/tablegame`; any import of `mind/*` or the encounter. 8–10 as S1.
 
 ### one-door S6b: the side door leaves; a non-world list in the author's file
-1. Story: #1583, S6b. 2. Outcome: `AnswerNow`, `table`, `play`, ways and state-named lists are refused by name; a `from:` list compiles and reads back in its sender's words. 3. Rests on: the 15 `table` sites and the `play` sites listed in the plan; F-G1 and F-G4 ruled. 4. Path: plan, "S6b". 5. Tests: plan. 6. Done means: as S3a plus the side-door grep. 7. Leave alone: `success`/`failure`. 8–10 as S1.
+1. Story: #1583, S6b. 2. Outcome: `AnswerNow`, `table`, `play`, ways and state-named lists are refused by name; a `from:` list compiles and reads back in its sender's words. 3. Rests on: the 15 `table` sites and the `play` sites listed in the plan; F-G1 taken (lead's call); F-G4 ruled by the operator. 4. Path: plan, "S6b". 5. Tests: plan. 6. Done means: as S3a plus the side-door grep. 7. Leave alone: `success`/`failure`. 8–10 as S1.
 
 ### one-door S6c: the table tells NPC seats through the door
-1. Story: #1583, S6c. 2. Outcome: guards at tables play from their own machines; the caught cheater is watched for at both tables. 3. Rests on: F1 `table_decider.go` and its callers `session/table_move.go:268,286`; F2 `NewEncounter` `session/launch.go:476`; F3 S6a and S6b tags; F4 G2 ruled. 4. Path: plan, "S6c". 5. Tests: plan. 6. Done means: session tests pass; the audience suites unedited. 7. Leave alone: the cup and sight rules. 8–10 as S1.
+1. Story: #1583, S6c. 2. Outcome: guards at tables play from their own machines; the caught cheater is watched for at both tables. 3. Rests on: F1 `table_decider.go` and its callers `session/table_move.go:268,286`; F2 `NewEncounter` `session/launch.go:476`; F3 S6a and S6b tags; F4 G2 answered: the table sets `CommitWithoutRow: true`. 4. Path: plan, "S6c". 5. Tests: plan. 6. Done means: session tests pass; the audience suites unedited. 7. Leave alone: the cup and sight rules. 8–10 as S1.
 
 ### one-door S6d: senders served and walked (protos, rpg-api)
 1. Story: #1583, S6d. 2. Outcome: on the stack, the gambler and the caught cheater play, and the studio reads the table's rows in its words. 3. Rests on: F1 `sessionworld.go:78`, `registry.go:603`, `get_machine_words.go:31-110`; F2 the S6c tag; F3 the encounter tags since v0.320.0. 4. Path: plan, "S6d". 5. Tests: plan. 6. Done means: `make pre-commit` and `make test-integration` pass; :3030 walk. 7. Leave alone: any game logic in the API. 8–10 as S1.
