@@ -240,12 +240,21 @@ refusal in `encounter.ErrCannotStep` beside `ErrBadLanding`. The session's
 teller answers `Told{CannotAct: true}`, and the table folds his seat for the
 hand through the path `FoldSeat` uses (`w.table.Fold`, `w.record`; the cup on
 his seat cleared). Nothing is rolled for him; the turn passes; the fold is
-told to the table as any fold is (`StepFolded`). *What the existing rules
-would also allow:* `Unseat` takes a seat off the table for good, with its
-purse kept. Folding is per hand, so a guard still down at the next deal is
-dealt in, pays his stake, and folds again at his `turn`. A dead guard
-staking every hand is what folding alone does; this is reported to the lead,
-not settled here.
+told to the table as any fold is (`StepFolded`). *At the deal (the lead's
+call, also for the operator's review):* a seat whose creature cannot act is
+not dealt in. Before his stake is taken, the table tells each guard seat
+`dealing` ("a hand is being dealt to you"); a `Told{CannotAct: true}` keeps
+him out of that hand: no stake, no dice, and a new `not_dealt` step told to
+every seat. The table's `sat_out` step is not reused: it is a player's
+standing ask, ended only by `sat_in` (`tableplay/sitting.go:258-294`), so a
+reader would keep him out until a `sat_in` that never comes. He keeps his seat
+and his purse either way, and is dealt in again at the first deal where he
+can act. The pot is the stakes of those dealt in plus the carry. Not taken:
+`Unseat` for good (a downed creature may get up; removing him for good is a
+consequence an author may want later, among what could happen, not a
+default); dealing him in to fold each hand (he would pay a stake every hand
+while down). Today a guard is already left out silently when his purse does
+not cover the stake (`tableplay/moves.go:84-87`); that stays as it is.
 
 **D3. The completion step goes through the door (S7).** `completeBehaviorWork`
 (`enc/behavior_work.go:165-215`) observes one instance on its completion beat
@@ -847,7 +856,7 @@ and of the encounter).
 **Interfaces (produced; consumed by S6c):**
 ```go
 type Moment string // placeholders: the table names its words here
-const (MomentDealt Moment = "dealt"; MomentTurn Moment = "turn"; MomentRolled Moment = "rolled"; MomentCaught Moment = "caught"; MomentSat Moment = "sat")
+const (MomentDealing Moment = "dealing"; MomentDealt Moment = "dealt"; MomentTurn Moment = "turn"; MomentRolled Moment = "rolled"; MomentCaught Moment = "caught"; MomentSat Moment = "sat")
 
 type Telling struct {
     Member  string          // the guard seat told
@@ -859,7 +868,7 @@ type Telling struct {
 }
 type Told struct {
     Answer    json.RawMessage // nil: no answer
-    CannotAct bool            // D2: the seat's creature cannot act (down, or in a fight): the table folds the seat for the hand
+    CannotAct bool            // D2: the seat's creature cannot act (down, or in a fight): at `dealing` he is not dealt in; at `dealt` or `turn` he folds for the hand
 }
 type Teller interface{ Tell(ctx context.Context, in *Telling) (*Told, error) }
 
@@ -883,12 +892,19 @@ func (w *Words) CheckRow(raw json.RawMessage, member string) error   // level 1 
 Notices (from the draft `tableplay/mover.go:85-100 @ b7e3bfa9`): `pot`,
 `stake`, `kept`, `dice_left`, `turns_left`, `roll`, `best_showing`, and
 `showing.<face>` declared face by face from each game's `sides` (D1). Moments:
-`turn` is told to a guard before every roll he makes, as a player is told the
-turn passing to him (D2); it does not pick.
+`dealing` is told to each guard seat before his stake is taken, and `turn`
+before every roll he makes, as a player is told the turn passing to him (D2);
+neither picks.
+**D2 at the deal:** `Deal` (`tableplay/moves.go:59-123`) tells each guard seat
+`dealing` before the stakes are taken (`:101-108`); a `Told{CannotAct: true}`
+leaves him out of `in2` (no purse change, no dice) and records a new
+`StepNotDealt` (`not_dealt`, `Seat` set, told to every seat). If fewer than
+two seats are then dealt in, the deal is refused as today (`ErrNotEnoughSeats`).
 **D2 in the play loop:** a `Told{CannotAct: true}` at `dealt` or `turn` folds
 his seat for the hand through `FoldSeat`'s path (`w.table.Fold`, `w.record`,
 his cup cleared; `tableplay/tools.go:84-118`); nothing is rolled for him and
-the turn passes.
+the turn passes. Either way he keeps his seat and purse and is dealt in again
+at the next deal where he can act.
 **As built that binds it:** B2 and B3 (no per-landing openness: the table
 decides openness from the answer and the numbers it handed, so the uses of a
 turn cheat left this hand travel as the `turns_left` notice and `AnswerOpen`
@@ -920,10 +936,18 @@ before any die rolls. A nil `Teller` means no seat answers
 - `TestACatchIsToldToTheGuardWhoCaughtNamingTheTurner`: positive (a guard
   in `Holders` is told `caught` about her); a guard not in `Holders` is not.
 - `TestSomeoneSatDownIsToldToEveryGuardSeated`.
+- `TestASeatThatCannotActIsNotDealtIn` (D2): positive first (an able guard
+  told `dealing` is dealt in: his purse falls by the stake, the pot holds it);
+  a teller answering `CannotAct` at `dealing`: he is not in the hand, his
+  purse is unchanged, no die is rolled for him, a `not_dealt` step is told to
+  every seat, and the pot equals the stakes of those dealt in plus the carry;
+  at the next deal, able again, he is dealt in.
 - `TestASeatThatCannotActFoldsAndNothingRolls` (D2): positive first (an able
   guard told `turn` rolls and keeps); a teller answering `CannotAct` at
   `turn`: a `folded` step told to the whole table, roller call count
-  unchanged, the turn passes; at `dealt`: the same.
+  unchanged, the turn passes, his stake stays in the pot; at `dealt`: the same.
+- `conservation_test.go` gains a seat not dealt in and a seat folded at its
+  turn: coins over purses, wallets, pot and carry are unchanged.
 - `TestTheNoticesAreTheGamesOwnFaces` (D1): a 6-sided and a 4-sided game:
   `showing.6` declared, `showing.7` not; `CheckRow` of `keep: {faces: [6]}`
   passes for a member at the 6-sided table, is refused for one at the
@@ -1084,10 +1108,14 @@ scenarios 1 and 2 in the session; R8, R9, R11.
   the `dealt` landing; reload: guard `calm`.
 - `TestTheSameSaveReplaysTheSameHand`: two replays of one save with the same
   dice give byte-identical records (die order).
-- `TestAGuardWhoCannotActFoldsHisSeat` (D2, the bug this closes): positive
-  first (an able guard plays his roll); he is down when his turn comes: a
-  `folded` step every seat is told, no die rolled for him (dice stream
-  position unchanged), the hand goes on; he is in a fight: the same.
+- `TestAGuardWhoCannotActSitsOutTheDeal` (D2, the bug this closes): positive
+  first (an able guard is dealt in and plays); down at the deal: every seat is
+  told `not_dealt`, his purse is unchanged, no die rolled for him (dice stream
+  position unchanged), the pot is the others' stakes plus the carry; in a
+  fight: the same; up again at the next deal: dealt in.
+- `TestAGuardWhoCannotActFoldsHisSeat` (D2): dealt in, then down when his
+  turn comes: a `folded` step every seat is told, no die rolled for him, the
+  hand goes on, coins conserved; in a fight: the same.
 - `TestAStateEnteredAtTheTableIsToldOnlyToTheTablesAudience` (widening, B7):
   a state with an outcome entered on `dealt`: the seats told the deal hold it,
   a player across the room does not.
