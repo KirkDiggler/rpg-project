@@ -763,7 +763,7 @@ and of the encounter).
 **Files:**
 - create `tableplay/teller.go` (`Teller`, `Telling`, `Told`),
   `tableplay/answer.go` (the table's answer type, `DecodeAnswer`, canonical
-  encoding, `AnswerWords`, `OpenFor`), `tableplay/moments.go` (moment and
+  encoding, `AnswerWords`, `AnswerOpen`), `tableplay/moments.go` (moment and
   notice words with full and folded text).
 - modify `tableplay/guard.go` `playOn` (`:105-187`): `dealt` told before his
   first roll of a hand (replaces the `kept == 0` watch decision at `:143`);
