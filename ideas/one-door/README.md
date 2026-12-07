@@ -90,7 +90,9 @@ A player turns a die at a dice table. A guard in another seat is watching.
    a catch is not named (Open 8), so a step that picks on it is refused when
    the site is checked.
 3. **His machine steps.** His state changes (from calm to wary, say) on the
-   `caught` moment itself.
+   `caught` moment itself, not on a note. The guard who beat the cheat also
+   holds the table's caught topic about her, by sight; a state entered on
+   `caught` may note her as a cheat for him too (`give` about the one named).
 4. **The table tells each seat what it could see.** Each NPC seat's telling is
    a moment on that NPC. The table's landings have no audience, so his state
    change is written to the record only.
@@ -100,11 +102,13 @@ A player turns a die at a dice table. A guard in another seat is watching.
    one a moment names on a moment that names someone and picks.
 6. **The answer, a table word, goes back to the table.** The machine carries
    it unread. The table carries it out by its own rules, with its own die.
-7. **Someone who saw it tells someone.** A creature who saw the catch tells
-   another, and the listener notes it about her.
-8. **She sits down at another table.** `sat` lands on that table's guard,
-   naming her. His step tests what he has noted about her, a cheat, and his
-   state changes; at that table's next `dealt` his rows watch.
+7. **Someone tells another guard.** Any carrier that gives a topic can tell
+   him: a creature who knows it, or a line said to him that gives the topic
+   about her (even her own). The listener notes it about her.
+8. **She sits down at another table.** `sat` lands on the guards of the
+   table she sits at, naming her, and on no other table's. A step guarded by
+   `noted:` about the one named moves him to wary; at that table's next
+   `dealt` his rows watch. A guard who was told nothing is not moved.
 
 The thread that survives every hop is her identity: the table names her on
 the moment, the creature's view holds what he noted about her, and his rows
