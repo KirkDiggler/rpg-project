@@ -158,7 +158,7 @@ S4 is open as rpg-toolkit#2841. Closure notes: rpg-project#1585 to #1590.
 
 | # | As built (encounter v0.327.0 unless named) | Planned as | Slices it binds |
 |---|---|---|---|
-| B1 | The door function is `landMoment(m, mo moment, *landWith{facts, temper, die, judge, answer})` (`enc/door.go`); a `moment` carries `picks` and `stepStands` from its `BeatWord`. The completion step (`enc/behavior_work.go:198`) still observes outside it | `land(m, mo, facts, die, picks)` | S4, S5b |
+| B1 | The door function is `landMoment(m, mo moment, *landWith{facts, temper, die, judge, answer})` (`enc/moment.go:72-127`); a `moment` carries `picks` and `stepStands` from its `BeatWord`. The completion step (`enc/behavior_work.go:198`) still observes outside it | `land(m, mo, facts, die, picks)` | S4, S5b |
 | B2 | `LandInput` is `{Creature, Sender, Moment, About, Notices, Die, Audience}` (`enc/land.go:27-47`); `LandOutput` is `{Answered, Answer}`. There is **no `Open`** and **no `CommitWithoutRow`** on it | both per landing | S6a, S6c |
 | B3 | "Is this row open now" and "kind for mood" are methods of the `Sender` (`Open(row, facts)`, `Kind(row)`), which is the `behavior.RowJudge` of its lists. Openness can read only the row and his facts, so anything the table knows that decides openness reaches it as a notice in `facts.Numbers` | a per-landing `Open` closure | S6a, S6c |
 | B4 | "No answer means his step stands" is declared on the moment: `BeatWord.StepStands` (and `BeatWord.Sender`); every world moment declares false; the encounter passes it to `DecideInput.CommitWithoutRow` (mind/behavior v0.33.0) | `LandInput.CommitWithoutRow` | S6a, S6c, S6d |
@@ -171,21 +171,87 @@ S4 is open as rpg-toolkit#2841. Closure notes: rpg-project#1585 to #1590.
 | B11 | `When.Noted` and `Facts.NotedAbout` are in mind/behavior v0.34.0; pinning it moves the castle content hash from the pin alone (aca6cca… → a4878fa…), and read-back must word `noted` | as planned | S5b |
 | B12 | Carried forward by the S3b closure: the session must take due statuses after a landing and pass the senders to both setup and load; the API must serve `StepStands` and give the public behaviour check the senders' naming moments | not stated | S6c, S6d |
 
-**Not settled by the as-built facts (for the lead; no slice decides them alone):**
-- *Per-face notices.* `Land` refuses a notice the sender does not declare by
-  exact name (B8), and a sender's `Notices()` is one fixed list, but the
-  table's `showing.<face>` names depend on the game's die, whose sides
-  `play/tablegame` does not bound (`play/tablegame/data.go:131`). Either the
-  table sender is built per site from its games (and `session.Senders()`
-  takes them), or the face counts travel under fixed names. Blocks S6a's
-  notice list and S6c's scenario 1 fixture.
-- *A refused landing at the table.* A guard who is down or in a fight is
-  refused by `Land` (B8). The table must either end the verb with that error
-  or read it as "no answer" (best-two). It is the table's meaning, but it is
-  user-visible. Blocks S6c's tests for that case only.
-- *The completion step.* `enc/behavior_work.go:198` still observes outside
-  `landMoment` (B1). The plan did not give it a slice; it is a world-only path
-  and changes no scenario.
+**Decided after the as-built read (2026-12-07).** The lead decided D1 and D2
+in principle; the mechanisms below are this plan's, read from the code.
+
+**D1. The table's sender is built from the games it referees.** Not a
+singleton: `tableplay` exposes a constructor taking the games (each game's
+rules, plain data), and the sender declares its notices exactly from those
+dice (`showing.1` to `showing.<sides>` of each game) and can judge a face or
+a count against a real die. Two levels of legality:
+1. *From a row alone*, for a list or bundle judged unplaced: shape, and
+   possible on SOME game the site has.
+2. *Per seat*, where the creature's game is known.
+
+*How the site check and the studio's check reach level 2 without the
+encounter importing the dice rules (recommended, option (a) refined).* The
+check already knows, as authored data and with no `tableplay` import, which
+game each creature sits at (`seatedAt` in `gameTableValues`,
+`dungeonspec/game_tables.go:272-327`) and which definitions each creature
+uses (`behaviorSourceOf`, as `playWordsOf` reads them, `game_tables.go:499-535`).
+And the sender, being built from the compiled tables, already knows each
+seat's member and game (`CompiledGameTable.Seats[].Member`, `.Game`,
+`game_tables.go:242-265`). So the reader needs to tell the sender only *whose*
+rows these are, a generic fact every reader has, never an opaque "where":
+- `encounter.CheckRowInput` gains `Creature MemberID`: the member these rows
+  belong to; empty when a list or bundle is judged unplaced (level 1). The
+  table sender looks the creature's seat up itself; a creature seated at no
+  table is judged at level 1.
+- `encounter.CheckBehaviorsInput` gains `Senders []Sender` and `Creature
+  MemberID` (B12 already owes it the senders). `dungeonspec` passes both at
+  its per-creature check (`dungeonspec/behaviors.go:478`, reached from
+  `roomBehaviorInput` per placement, `single_room_compile.go:253`) and passes
+  no creature at its per-definition check (`behaviors.go:358`). The
+  encounter's member setup passes `in.ID` (`enc/field.go:1266`), so a run
+  judges as the site check did.
+- Option (b), the session refusing the launch, is not taken: the studio's
+  check would not see the refusal, and the studio loads what runs.
+
+*The chicken and egg (recommended: a factory, not a second parse).*
+`dungeonspec.LoadInput` and `readback.OfInput` take `SendersFor func(tables
+[]CompiledGameTable) ([]encounter.Sender, error)` (the existing `OfInput.Senders`
+set stays for a fixed set and tests). `CompileSingleRoom` calls it once, after
+the tables are compiled and before behaviours are lowered: `gameTablesOf`
+(`game_tables.go:573`) moves ahead of the per-placement behaviour lowering
+(`single_room_compile.go:253`, today after `mintMemberIDs` at `:361` and
+`gameTablesOf` at `:394`). The move is safe because a seat must name a
+placement by its authored id (`game_tables.go:304`), and an authored id is
+the member id (`members.go:44-47`). The same compiled tables then go into
+`Compiled.GameTables`, which the session reads at launch and restore
+(`session/launch.go:543`) to build the runtime senders with the same function,
+`session.SendersFor`. A second parse is not taken: there is no cheap
+games-only reader today (`Decode`/`DecodeSingleRoom` decode the whole site),
+and a host building senders from authored seats would repeat member-id
+minting outside the compiler. `MachineWordsWith` takes `SendersFor(nil)`:
+moments do not depend on the games.
+
+**D2. A seat whose creature cannot act folds (the lead's call, listed for the
+operator's review: it is what a player sees).** *Today, a bug this closes:*
+the table plays a seated guard whatever his creature's state. `playOn`
+(`tableplay/guard.go:105-187`) never asks, `tableDecider` asks `AnswerNow`,
+which checks neither down nor the clock (`enc/answernow.go:63-124`), and the
+session never calls the table's own `FoldSeat` (`tableplay/tools.go:84`) or
+`Unseat` (`tools.go:148`), which exist for exactly this. So a guard who is down
+or in a fight keeps rolling and keeping best-two, told to the table as if he
+were there. *Contract:* before every guard roll the table tells him `turn`, as
+a player is told the turn passing to him (`StepTurn`, `tableplay/steps.go:29`).
+`Land` refuses a down or in-fight creature (B8) and, from S6b, wraps that
+refusal in `encounter.ErrCannotStep` beside `ErrBadLanding`. The session's
+teller answers `Told{CannotAct: true}`, and the table folds his seat for the
+hand through the path `FoldSeat` uses (`w.table.Fold`, `w.record`; the cup on
+his seat cleared). Nothing is rolled for him; the turn passes; the fold is
+told to the table as any fold is (`StepFolded`). *What the existing rules
+would also allow:* `Unseat` takes a seat off the table for good, with its
+purse kept. Folding is per hand, so a guard still down at the next deal is
+dealt in, pays his stake, and folds again at his `turn`. A dead guard
+staking every hand is what folding alone does; this is reported to the lead,
+not settled here.
+
+**D3. The completion step goes through the door (S7).** `completeBehaviorWork`
+(`enc/behavior_work.go:165-215`) observes one instance on its completion beat
+outside `landMoment`. S7 routes it through `landMoment` as an observe-only
+world moment addressed to that instance (`landWith` gains `instance string`,
+because `landMoment` today steps every instance), with the behaviour unchanged.
 
 ## Architectural gaps
 
@@ -781,7 +847,7 @@ and of the encounter).
 **Interfaces (produced; consumed by S6c):**
 ```go
 type Moment string // placeholders: the table names its words here
-const (MomentDealt Moment = "dealt"; MomentRolled Moment = "rolled"; MomentCaught Moment = "caught"; MomentSat Moment = "sat")
+const (MomentDealt Moment = "dealt"; MomentTurn Moment = "turn"; MomentRolled Moment = "rolled"; MomentCaught Moment = "caught"; MomentSat Moment = "sat")
 
 type Telling struct {
     Member  string          // the guard seat told
@@ -791,7 +857,10 @@ type Telling struct {
     Numbers map[string]int  // a fresh map per telling: HandedNumbers()
     Asks    bool            // the table will carry out an answer to this telling
 }
-type Told struct{ Answer json.RawMessage } // nil Answer: no answer
+type Told struct {
+    Answer    json.RawMessage // nil: no answer
+    CannotAct bool            // D2: the seat's creature cannot act (down, or in a fight): the table folds the seat for the hand
+}
 type Teller interface{ Tell(ctx context.Context, in *Telling) (*Told, error) }
 
 // Answer is the table's answer (placeholders): exactly one keep form, an optional turn, an optional watch.
@@ -803,11 +872,23 @@ type Answer struct {
 func DecodeAnswer(raw []byte) (json.RawMessage, error) // canonical bytes; refusal sentence wraps ErrBadAnswer
 func AnswerWords(raw json.RawMessage) (full, folded string, err error) // B6: clauses, lower case, no subject, no stop
 func AnswerOpen(raw json.RawMessage, numbers map[string]int) bool    // B3: openness from the answer and the handed numbers only
-func Moments() []MomentWord; func HandedNumbers() []string
+func Moments() []MomentWord
+
+// D1: the sender's words are built from the games the table referees.
+type Words struct{ /* the games by id, and each seat's game by member */ }
+func NewWords(in *NewWordsInput) (*Words, error) // NewWordsInput{Games: map[string]GameRules; Seats: map[string]string /* member → game id */}
+func (w *Words) Notices() []string                                   // exact: pot, stake, kept, dice_left, turns_left, roll, best_showing, showing.1..showing.<sides> of every game
+func (w *Words) CheckRow(raw json.RawMessage, member string) error   // level 1 when member is "" or seated nowhere (shape; possible on SOME game); level 2 against his seat's game
 ```
 Notices (from the draft `tableplay/mover.go:85-100 @ b7e3bfa9`): `pot`,
-`stake`, `kept`, `dice_left`, `turns_left`, `roll`, `best_showing`,
-`showing.<face>`.
+`stake`, `kept`, `dice_left`, `turns_left`, `roll`, `best_showing`, and
+`showing.<face>` declared face by face from each game's `sides` (D1). Moments:
+`turn` is told to a guard before every roll he makes, as a player is told the
+turn passing to him (D2); it does not pick.
+**D2 in the play loop:** a `Told{CannotAct: true}` at `dealt` or `turn` folds
+his seat for the hand through `FoldSeat`'s path (`w.table.Fold`, `w.record`,
+his cup cleared; `tableplay/tools.go:84-118`); nothing is rolled for him and
+the turn passes.
 **As built that binds it:** B2 and B3 (no per-landing openness: the table
 decides openness from the answer and the numbers it handed, so the uses of a
 turn cheat left this hand travel as the `turns_left` notice and `AnswerOpen`
@@ -839,6 +920,14 @@ before any die rolls. A nil `Teller` means no seat answers
 - `TestACatchIsToldToTheGuardWhoCaughtNamingTheTurner`: positive (a guard
   in `Holders` is told `caught` about her); a guard not in `Holders` is not.
 - `TestSomeoneSatDownIsToldToEveryGuardSeated`.
+- `TestASeatThatCannotActFoldsAndNothingRolls` (D2): positive first (an able
+  guard told `turn` rolls and keeps); a teller answering `CannotAct` at
+  `turn`: a `folded` step told to the whole table, roller call count
+  unchanged, the turn passes; at `dealt`: the same.
+- `TestTheNoticesAreTheGamesOwnFaces` (D1): a 6-sided and a 4-sided game:
+  `showing.6` declared, `showing.7` not; `CheckRow` of `keep: {faces: [6]}`
+  passes for a member at the 6-sided table, is refused for one at the
+  4-sided table naming the die, and passes at level 1 (some game has a 6).
 - `TestEveryAnswerFormHasWordsFullAndFolded`; `TestDecodeIsCanonical`
   (reordered keys give identical bytes).
 
@@ -860,6 +949,13 @@ sites).
 `GroupChecker` becomes the world's private call here unless something else
 implements it), B10 (`readback.OfWith` and its `SenderSet` already exist;
 this slice adds `dungeonspec.LoadWith` and `MachineWordsWith` only).
+**D1 here:** `CheckRowInput.Creature`; `CheckBehaviorsInput.Senders` and
+`.Creature`, passed by `dungeonspec/behaviors.go:478` (per creature) and not
+by `:358` (per definition); `enc/field.go:1266` passes `in.ID`;
+`LoadInput.SendersFor` and `OfInput.SendersFor`; `gameTablesOf` moved ahead
+of behaviour lowering in `CompileSingleRoom` (`single_room_compile.go:253,
+:394`). **D2 here:** `Land`'s down and off-clock refusals
+(`enc/land.go` `checkLanding`) also wrap a new `ErrCannotStep`.
 **R25 in the dialect:** a list states its sender (`<name>: { from: <sender>,
 rows: [...] }`), a plain list is the world's; a bundle may state its own
 sender, and a bundle that states one is checked and read back before it is
@@ -899,6 +995,16 @@ picks a stated list on another sender's moment is refused at the site check
 - `TestASiteWithASendersListLoadsOnlyWithThatSenderGiven`: `Load(raw)`
   refused naming the list and the sender; `LoadWith` with it: loads.
 - `TestReadBackSaysASendersRowInItsWords` (full and folded).
+- `TestASeatedCreaturesRowsAreJudgedAgainstHisSeat` (D1, test sender built
+  from tables): positive (his seat's game allows the row: compiles); the same
+  definition on a creature at another table whose game does not: refused at
+  his `behaviors` path, by the sender's reason; unplaced definition: level 1.
+- `TestTheSendersAreBuiltFromTheSitesTables`: `SendersFor` is called once,
+  with the compiled tables equal to `Compiled.GameTables`.
+- `TestLandSaysWhenTheCreatureCannotStep` (D2): positive (an able guard
+  lands); down: `errors.Is(err, ErrCannotStep)` and `ErrBadLanding`, the
+  sentence names "down"; in a fight: the same, naming the fight; an undeclared
+  moment is `ErrBadLanding` and not `ErrCannotStep`.
 - `TestABundleStatesWhoseWordsItHolds`: positive (a `from: <test sender>`
   bundle reads back unplaced in that sender's words); used in a world list:
   refused by its reason.
@@ -926,20 +1032,26 @@ scenarios 1 and 2 in the session; R8, R9, R11.
   over `tableplay.Moments`, `HandedNumbers`, `DecodeAnswer`, `AnswerWords`;
   `Open(row, facts)` = `tableplay.AnswerOpen(row.Host, facts.Numbers)`;
   `CheckRow` judges a leaf row's `Host` only; `Kind` returns `""`),
-  `func Senders() []encounter.Sender` (G1).
+  built per site (D1, below).
 - create `session/table_teller.go`: `tableTeller` implements
   `tableplay.Teller` by `enc.Land(&encounter.LandInput{Creature, Sender:
   "table", Moment, About, Notices: Numbers, Die: the verb's dice seam,
   Audience: the step's told members (record only when the step is record
   only)})`. No openness or no-row field is passed: openness is the sender's
-  `Open` (B3) and "his step stands" is declared on the moment (B4, G2).
+  `Open` (B3) and "his step stands" is declared on the moment (B4, G2). A
+  refusal that `errors.Is(err, encounter.ErrCannotStep)` returns
+  `Told{CannotAct: true}`; any other refusal ends the verb (D2).
+- `session.SendersFor(tables []dungeonspec.CompiledGameTable)
+  ([]encounter.Sender, error)` builds `tableSender` from `tableplay.NewWords`
+  (D1); launch and restore call it with `dungeon.GameTables`
+  (`session/launch.go:543`).
 - after every landing the session takes the creature's due statuses, as it
   does after a world step (B12); a state entered through a landing has its
   outcomes told to the landing's audience (B7).
 - delete `session/table_decider.go`, `table_decider_test.go`,
   `table_guard_ways_test.go`.
 - modify `session/launch.go` (`:476` `NewEncounter`; the restore path's
-  `LoadEncounter`): pass `Senders()`; drop the ways mapping.
+  `LoadEncounter`): pass `SendersFor(dungeon.GameTables)`; drop the ways mapping.
 - modify `session/table_move.go` (`:268, :286`, and the other verbs passing a
   `Decider`): pass `Teller: tableTeller{…}`.
 - migrate `session/testdata/table-games-site.yaml` and the ways fixtures to
@@ -972,6 +1084,10 @@ scenarios 1 and 2 in the session; R8, R9, R11.
   the `dealt` landing; reload: guard `calm`.
 - `TestTheSameSaveReplaysTheSameHand`: two replays of one save with the same
   dice give byte-identical records (die order).
+- `TestAGuardWhoCannotActFoldsHisSeat` (D2, the bug this closes): positive
+  first (an able guard plays his roll); he is down when his turn comes: a
+  `folded` step every seat is told, no die rolled for him (dice stream
+  position unchanged), the hand goes on; he is in a fight: the same.
 - `TestAStateEnteredAtTheTableIsToldOnlyToTheTablesAudience` (widening, B7):
   a state with an outcome entered on `dealt`: the seats told the deal hold it,
   a player across the room does not.
@@ -998,9 +1114,9 @@ rpg-api.
   and `.StepStands` (B4, B12); merge so CI publishes bindings.
 - rpg-api: `go.mod` pins (session S6c, encounter S6b, `rulebooks/dnd5e` S6a,
   `mind/behavior v0.34.0`, protos); `internal/sessionworld/sessionworld.go:78`
-  → `LoadWith(… session.Senders())`; `internal/dungeons/registry.go:603` →
-  `readback.OfWith(…)` (exists since S3a, B10); `get_machine_words.go:31-110` →
-  `MachineWordsWith(session.Senders())` and map `Sender` and `StepStands`;
+  → `LoadWith(&LoadInput{Raw, SendersFor: session.SendersFor})`; `internal/dungeons/registry.go:603` →
+  `readback.OfWith(&OfInput{Raw, SendersFor: session.SendersFor})` (exists since S3a, B10; `SendersFor` from S6b); `get_machine_words.go:31-110` →
+  `MachineWordsWith(session.SendersFor(nil))` and map `Sender` and `StepStands`;
   the public behaviour check is given the senders' naming moments (B12).
 - rpg-api tests: migrate
   `internal/integration/session/table_guard_machine_acceptance_test.go` and
@@ -1023,7 +1139,7 @@ shows the guards' table rows in the table's words.
 ### S7: `play` and `State.Answers` leave the generic modules; repins
 
 **Delivers:** Law "The machine" lines 3 and 4 fully (no sender's word in
-`mind/*`); R24 complete.
+`mind/*`); R24 complete; D3 (no path into his machine bypasses the door).
 **Owner:** rpg-toolkit `mind/behavior`, `mind/machine`; then pin bumps.
 **Prerequisites:** S6b merged (the encounter no longer writes `Play` or reads
 `State.Answers`).
@@ -1031,8 +1147,14 @@ shows the guards' table rows in the table's words.
 note `:1044-1045`; `mind/machine/recipe.go:43-51` (`State.Answers`),
 `compile.go:114-120`, `answers_test.go` (delete). Then `enc/go.mod`
 (both pins; hash moves, `Old:` recorded), `session/go.mod`, rpg-api `go.mod`.
+D3: `enc/moment.go` `landWith` gains `instance string` (step only that
+instance); `completeBehaviorWork` (`enc/behavior_work.go:198`) calls
+`landMoment` with the completion beat as an observe-only world moment for
+`work.Instance`, in place of its direct `composer.Observe`; behaviour unchanged.
 **Tests:** module tests; encounter castle unedited; `git grep -n -E
-'\bPlay\b|Answers' -- mind/` prints nothing.
+'\bPlay\b|Answers' -- mind/` prints nothing. D3: every `behavior_work*_test.go`
+and the recorded-roller replays pass unedited; `git grep -n 'composer.Observe('`
+in `enc/*.go` (not tests) prints only `enc/moment.go`.
 **Done means:** the generic modules hold no table word and no list named for
 a sender. Pin bumps skip the review round (rpg-project CLAUDE.md).
 
