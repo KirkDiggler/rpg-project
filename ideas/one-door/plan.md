@@ -119,7 +119,7 @@ flowchart LR
 | 4 (parallel) | S5a | mind/behavior v0.34.0 | S | none | S5b |
 | 5 | S5b | encounter | S-M | mind/behavior v0.34.0 | S6b |
 | any time after S2 | S6a | rulebooks/dnd5e | L | none | S6c |
-| 6 (after G4) | S6b | encounter | L | none | S6c, S6d |
+| 6 | S6b | encounter | L | none | S6c, S6d |
 | 7 | S6c | session | M | encounter S6b, dnd5e S6a, mind/behavior v0.34.0, mind/machine v0.4.0 | S6d |
 | 8 | S6d | rpg-api-protos then rpg-api | M | protos S6d, session S6c, encounter S6b, dnd5e S6a, mind/* as session | S8 (protos), stack |
 | 9 | S7 | mind/behavior v0.35.0, mind/machine v0.5.0, then encounter, session, api pin bumps | S | the two mind tags | session, api |
@@ -148,6 +148,45 @@ v0.320.0; S6d adopts every encounter tag since (v0.321.0 to the S6b tag), not
 only this story's. The S6d brief lists the intermediate tags' run records so
 the reviewer reads them.
 
+## As built: what the merged slices changed against this plan
+
+The contracts below S4 are written against these facts; where an earlier
+section of this plan says otherwise, this section wins. Tags so far:
+`mind/behavior` v0.33.0 (S2, rpg-toolkit#2834), v0.34.0 (S5a, #2839);
+`encounter` v0.325.1 (S1, #2835), v0.326.0 (S3a, #2836), v0.327.0 (S3b, #2837).
+S4 is open as rpg-toolkit#2841. Closure notes: rpg-project#1585 to #1590.
+
+| # | As built (encounter v0.327.0 unless named) | Planned as | Slices it binds |
+|---|---|---|---|
+| B1 | The door function is `landMoment(m, mo moment, *landWith{facts, temper, die, judge, answer})` (`enc/door.go`); a `moment` carries `picks` and `stepStands` from its `BeatWord`. The completion step (`enc/behavior_work.go:198`) still observes outside it | `land(m, mo, facts, die, picks)` | S4, S5b |
+| B2 | `LandInput` is `{Creature, Sender, Moment, About, Notices, Die, Audience}` (`enc/land.go:27-47`); `LandOutput` is `{Answered, Answer}`. There is **no `Open`** and **no `CommitWithoutRow`** on it | both per landing | S6a, S6c |
+| B3 | "Is this row open now" and "kind for mood" are methods of the `Sender` (`Open(row, facts)`, `Kind(row)`), which is the `behavior.RowJudge` of its lists. Openness can read only the row and his facts, so anything the table knows that decides openness reaches it as a notice in `facts.Numbers` | a per-landing `Open` closure | S6a, S6c |
+| B4 | "No answer means his step stands" is declared on the moment: `BeatWord.StepStands` (and `BeatWord.Sender`); every world moment declares false; the encounter passes it to `DecideInput.CommitWithoutRow` (mind/behavior v0.33.0) | `LandInput.CommitWithoutRow` | S6a, S6c, S6d |
+| B5 | `Sender.CheckRow(*CheckRowInput{Key, Index, Row})` is asked about LEAF rows only; the encounter checks groups (weight, nesting, shape) and asks the sender about each leaf inside. The world's group check is an exported optional `GroupChecker` with one implementor, to be made private in S6b if nothing else implements it | `CheckRow(row)` | S6a, S6b |
+| B6 | `Sender.Words(*RowWordsInput{Row, Who, Actor})` returns a clause that follows the creature: lower case, a verb phrase, no subject, no trailing stop, in full and folded. A non-world sender's words are checked for every real row at bind (`checkSenderWords`); a row it cannot say, says empty or says in another shape is refused by that reason. The world is exempt | `Words(row, who)` any sentence | S6a |
+| B7 | A state entered through a landing has its outcomes, as when the world moves him, told only to the landing's audience (the lead's reading, recorded on rpg-toolkit#2837 for the operator to overturn) | not stated | S6c |
+| B8 | `Land` refuses (`ErrBadLanding`, nothing rolled or written): the world as sender, an undeclared moment, a non-member creature or `About`, a notice the sender does not declare by exact name, a landing inside a landing, a creature **down** or **off the world's clock** (in a fight) | fewer refusals | S6a, S6c |
+| B9 | Every landing writes a record-only decide trace naming how it went (answered, no open row, no step picked, no routine); the sender is told only whether there was an answer | not stated | S6c, S8 |
+| B10 | Senders reach the encounter as `SetupInput.Senders []Sender` and `LoadEncounterInput.Senders []Sender`; a `SenderSet` (`NewSenderSet`, `WorldSender()`) is what readers take; `readback.OfWith(&OfInput{Raw, Senders SenderSet})` **already exists** (S3a). Not yet built: `dungeonspec.LoadWith`, `MachineWordsWith` | all three in S6b | S6b, S6c, S6d |
+| B11 | `When.Noted` and `Facts.NotedAbout` are in mind/behavior v0.34.0; pinning it moves the castle content hash from the pin alone (aca6cca… → a4878fa…), and read-back must word `noted` | as planned | S5b |
+| B12 | Carried forward by the S3b closure: the session must take due statuses after a landing and pass the senders to both setup and load; the API must serve `StepStands` and give the public behaviour check the senders' naming moments | not stated | S6c, S6d |
+
+**Not settled by the as-built facts (for the lead; no slice decides them alone):**
+- *Per-face notices.* `Land` refuses a notice the sender does not declare by
+  exact name (B8), and a sender's `Notices()` is one fixed list, but the
+  table's `showing.<face>` names depend on the game's die, whose sides
+  `play/tablegame` does not bound (`play/tablegame/data.go:131`). Either the
+  table sender is built per site from its games (and `session.Senders()`
+  takes them), or the face counts travel under fixed names. Blocks S6a's
+  notice list and S6c's scenario 1 fixture.
+- *A refused landing at the table.* A guard who is down or in a fight is
+  refused by `Land` (B8). The table must either end the verb with that error
+  or read it as "no answer" (best-two). It is the table's meaning, but it is
+  user-visible. Blocks S6c's tests for that case only.
+- *The completion step.* `enc/behavior_work.go:198` still observes outside
+  `landMoment` (B1). The plan did not give it a slice; it is a world-only path
+  and changes no scenario.
+
 ## Architectural gaps
 
 Each names what it blocks. None reopens a settled ruling. Dispositions
@@ -158,7 +197,7 @@ recorded 2026-12-07 on the plan's acceptance:
 | G1 | **Taken as recommended, the lead's call**, listed for the operator's review: internal signatures, easy to change, and it keeps the dependency direction the workspace law requires (the encounter never imports a rulebook's game). Changes no Law line. | S6b–S6d (G1 half) |
 | G2 | **Answered by the design**, taken as recommended. Law, "The door": "His machine steps: transitions fire and his state may change"; Law, "The sender": a sender owns "what 'no answer' means". | S6c |
 | G3 | **Answered by the design**, taken as recommended. Law, "The sender": a sender owns "who is told of a pick"; the lead reads the state change a landing causes as part of what that landing writes, now stated in design.md under "The sender" ("Who is told of anything a landing writes, a state change included, is the sender's"), inside R2's scope, for the operator to overturn. | S3b |
-| G4 | **Open for the operator**: it is what an author sees. Recommendation and examples below. | blocks S6b, and so S6c–S6d |
+| G4 | **Ruled 2026-12-07 as recommended** (rpg-project#851 ruling 25, https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7475875046): a list states its sender, `<name>: { from: <sender>, rows: [...] }`; a plain list is the world's; a mismatch between a list's stated sender and the moment of a step that picks it is refused; a bundle may state whose words it holds. The opening position; spellings stay placeholders. Design R25. | S6b, S6c, S6d |
 
 **G1. Where a non-world sender's words reach the site check, the read-back
 and the served machine words.** *Evidence:* the encounter module cannot
@@ -208,6 +247,7 @@ the world's own landings keep today's audiences. *Blocks:* S3b's audience
 contract and test.
 
 **G4. How an author writes a list's sender and a non-world answer in a row.**
+*Ruled (R25, rpg-project#851 ruling 25): as recommended below, plus a bundle may state its sender. Kept as the record of the ask.*
 *Evidence:* lists are written `table: { <name>: [rows] }` with typed world
 words per row (`dungeonspec/readback/testdata/fold-play-site.yaml:74-96`);
 the design says a list says its sender and the table names its own words
@@ -687,7 +727,10 @@ without knowing what any topic means.
 
 **Delivers:** R11 rows; walkthrough step 6.
 **Owner:** rpg-toolkit, `rulebooks/dnd5e/encounter` and `dungeonspec`.
-**Prerequisites:** S4, S5a tagged.
+**Prerequisites:** S4 (rpg-toolkit#2841), S5a tagged (`mind/behavior/v0.34.0`, B11).
+**As built that binds it:** B1 (the facts reach `landMoment` through
+`landWith.facts`, for world moments and `Land` alike), B11 (the pin alone
+moves the hash aca6cca… → a4878fa…; read-back owes `noted` its words).
 **Files:** `enc/go.mod` → `mind/behavior v0.34.0`; `enc/facts.go` (the one
 view fills `NotedAbout` from his own holdings about `moment.about`, the same
 holder query `recognizes` (`enc/recognition.go:613`) asks); `enc/answer.go`
@@ -747,7 +790,6 @@ type Telling struct {
     About   string          // who it is about; "" for nobody (dealt, rolled)
     Numbers map[string]int  // a fresh map per telling: HandedNumbers()
     Asks    bool            // the table will carry out an answer to this telling
-    Open    func(answer json.RawMessage) bool // nil unless Asks
 }
 type Told struct{ Answer json.RawMessage } // nil Answer: no answer
 type Teller interface{ Tell(ctx context.Context, in *Telling) (*Told, error) }
@@ -759,16 +801,26 @@ type Answer struct {
     Watch bool   `json:"watch,omitempty"`
 }
 func DecodeAnswer(raw []byte) (json.RawMessage, error) // canonical bytes; refusal sentence wraps ErrBadAnswer
-func AnswerWords(raw json.RawMessage) (full, folded string, err error)
+func AnswerWords(raw json.RawMessage) (full, folded string, err error) // B6: clauses, lower case, no subject, no stop
+func AnswerOpen(raw json.RawMessage, numbers map[string]int) bool    // B3: openness from the answer and the handed numbers only
 func Moments() []MomentWord; func HandedNumbers() []string
 ```
 Notices (from the draft `tableplay/mover.go:85-100 @ b7e3bfa9`): `pot`,
 `stake`, `kept`, `dice_left`, `turns_left`, `roll`, `best_showing`,
 `showing.<face>`.
-**Behavior:** `Open` at `rolled`: a `turn` answer is open only while the game
-has a turn cheat with uses left this hand; keep and watch are open. An
-answer that does not decode, or that `Open` rejects, ends the verb with
-`ErrBadAnswer` before any die rolls. A nil `Teller` means no seat answers
+**As built that binds it:** B2 and B3 (no per-landing openness: the table
+decides openness from the answer and the numbers it handed, so the uses of a
+turn cheat left this hand travel as the `turns_left` notice and `AnswerOpen`
+reads it); B4 (`dealt` and `rolled` declare `Picks: true, StepStands: true`;
+`caught` and `sat` declare `Names: true, Picks: false`; none is `Timed`);
+B5 (the answer legality is asked of leaf rows only); B6 (every answer form
+has a clause in full and folded, checked per row at bind); B8 (a notice is
+refused unless declared by exact name, and one telling is never made inside
+another).
+**Behavior:** `AnswerOpen` at `rolled`: a `turn` answer is open only while
+`turns_left` is above zero; keep and watch are open. An answer that does not
+decode, or that `AnswerOpen` rejects, ends the verb with `ErrBadAnswer`
+before any die rolls. A nil `Teller` means no seat answers
 (best-two, as every guard has played since the table began).
 **Tests:**
 - `TestTheDefaultHandIsUnchanged`: existing `golden_hand_test.go` with
@@ -780,8 +832,8 @@ answer that does not decode, or that `Open` rejects, ends the verb with
   `showing.3 == 2`, `dice_left == 5`.
 - `TestHisRollIsToldToHimAlone` (widening): the `rolled` step's `Told` is
   `[guard]`; a player seat's view never holds the guard's unshown faces.
-- `TestATurnIsClosedWithNoUsesLeft`: positive (uses left: `Open` true); uses
-  spent: false; a fake teller answering `turn` anyway: `ErrBadAnswer`, roller
+- `TestATurnIsClosedWithNoUsesLeft`: positive (`turns_left` 1: `AnswerOpen`
+  true); `turns_left` 0: false; a fake teller answering `turn` anyway: `ErrBadAnswer`, roller
   call count unchanged.
 - `TestAnAnswerTheTableCannotReadEndsTheVerbBeforeAnyRoll`.
 - `TestACatchIsToldToTheGuardWhoCaughtNamingTheTurner`: positive (a guard
@@ -803,7 +855,17 @@ and 5 (no ways on the game; no state names a list), "Lists and words" lines
 1 and 2 for non-world senders; R13, R24; obstacles 3, 6 (the 15 `table`
 sites).
 **Owner:** rpg-toolkit, `rulebooks/dnd5e/encounter` (+ `dungeonspec`, `readback`).
-**Prerequisites:** S5b; G1 (taken, the lead's call); **G4 ruled by the operator**.
+**Prerequisites:** S5b; G1 (taken, the lead's call); G4 (ruled, R25).
+**As built that binds it:** B5 (groups are the encounter's; the exported
+`GroupChecker` becomes the world's private call here unless something else
+implements it), B10 (`readback.OfWith` and its `SenderSet` already exist;
+this slice adds `dungeonspec.LoadWith` and `MachineWordsWith` only).
+**R25 in the dialect:** a list states its sender (`<name>: { from: <sender>,
+rows: [...] }`), a plain list is the world's; a bundle may state its own
+sender, and a bundle that states one is checked and read back before it is
+placed and is refused when used in a list of another sender; a step that
+picks a stated list on another sender's moment is refused at the site check
+(the encounter's bind rule from S3b, now reached from the author's file).
 **Files:**
 - delete `enc/answernow.go` and its tests; `enc/table.go`: remove
   `AnswerTable`, `TableKeys = []AnswerKey{AnswerTime}`; `enc/answer.go`
@@ -820,8 +882,7 @@ sites).
   is a bundle of the table's rows on the NPC").
 - `dungeonspec`: list `from:` and a non-world row's keys → `Sender.Decode`
   (G4); `LoadWith` (G1).
-- `readback`: delete `game_ways.go`, `ways.go` and their tests; `routines.go:87`;
-  `OfWith` (G1).
+- `readback`: delete `game_ways.go`, `ways.go` and their tests; `routines.go:87`.
 - `enc/machinewords.go`: `MachineWordsWith(senders)` (G1).
 - delete fixtures/tests: `dungeonspec/play_test.go`, `state_play_test.go`,
   `readback/testdata/fold-play-site.yaml` (rewritten as a `from: <test
@@ -838,6 +899,12 @@ sites).
 - `TestASiteWithASendersListLoadsOnlyWithThatSenderGiven`: `Load(raw)`
   refused naming the list and the sender; `LoadWith` with it: loads.
 - `TestReadBackSaysASendersRowInItsWords` (full and folded).
+- `TestABundleStatesWhoseWordsItHolds`: positive (a `from: <test sender>`
+  bundle reads back unplaced in that sender's words); used in a world list:
+  refused by its reason.
+- `TestAStepPickingAStatedListOnAnotherSendersMomentIsRefused`: positive
+  (picked on the stated sender's moment: compiles); on `time`: refused,
+  naming the list, its sender and the moment.
 - `TestTheSideDoorIsGone`: `git grep -n -E 'AnswerNow|AnswerTable|BuiltInWays|playLists'`
   in the module prints only `retired_words.go` lines (run in verification).
 - castle unedited; hash may move if the compiled game loses its ways field:
@@ -851,18 +918,24 @@ and reads back in that sender's words.
 **Delivers:** Law "The table as a sender" lines 2, 4 and 5 end to end;
 scenarios 1 and 2 in the session; R8, R9, R11.
 **Owner:** rpg-toolkit, `rulebooks/dnd5e/session`.
-**Prerequisites:** S6a and S6b tagged; G2 (answered by the design: `CommitWithoutRow: true` for the table).
+**Prerequisites:** S6a and S6b tagged; G2 (answered by the design: the table declares `StepStands: true` on its picking moments, see "As built").
 **Files:**
 - `session/go.mod`: encounter → S6b tag; `rulebooks/dnd5e` → S6a tag;
   `mind/behavior v0.34.0`; `mind/machine v0.4.0`.
 - create `session/senders.go`: `tableSender` (implements `encounter.Sender`
   over `tableplay.Moments`, `HandedNumbers`, `DecodeAnswer`, `AnswerWords`;
-  `Kind` returns `""`), `func Senders() []encounter.Sender` (G1).
+  `Open(row, facts)` = `tableplay.AnswerOpen(row.Host, facts.Numbers)`;
+  `CheckRow` judges a leaf row's `Host` only; `Kind` returns `""`),
+  `func Senders() []encounter.Sender` (G1).
 - create `session/table_teller.go`: `tableTeller` implements
   `tableplay.Teller` by `enc.Land(&encounter.LandInput{Creature, Sender:
   "table", Moment, About, Notices: Numbers, Die: the verb's dice seam,
   Audience: the step's told members (record only when the step is record
-  only), Open, CommitWithoutRow: true})` (G2).
+  only)})`. No openness or no-row field is passed: openness is the sender's
+  `Open` (B3) and "his step stands" is declared on the moment (B4, G2).
+- after every landing the session takes the creature's due statuses, as it
+  does after a world step (B12); a state entered through a landing has its
+  outcomes told to the landing's audience (B7).
 - delete `session/table_decider.go`, `table_decider_test.go`,
   `table_guard_ways_test.go`.
 - modify `session/launch.go` (`:476` `NewEncounter`; the restore path's
@@ -899,6 +972,11 @@ scenarios 1 and 2 in the session; R8, R9, R11.
   the `dealt` landing; reload: guard `calm`.
 - `TestTheSameSaveReplaysTheSameHand`: two replays of one save with the same
   dice give byte-identical records (die order).
+- `TestAStateEnteredAtTheTableIsToldOnlyToTheTablesAudience` (widening, B7):
+  a state with an outcome entered on `dealt`: the seats told the deal hold it,
+  a player across the room does not.
+- `TestEveryLandingLeavesItsTrace` (B9): a landing with no routine and one
+  with no open row each leave a record-only trace; no player's story holds it.
 - Existing, unedited: `table_record_audience_test.go`,
   `table_step_audience_internal_test.go`, `table_sight_internal_test.go`,
   `table_note_test.go`, `table_cheat_test.go`.
@@ -916,13 +994,14 @@ rpg-api.
 **Prerequisites:** S6c tagged.
 **Files:**
 - protos: `BeatWord` (machine words message, `service.proto:697-750`) gains
-  `string sender = <next>;` mirroring `encounter.BeatWord.Sender`; merge so CI
-  publishes bindings.
+  `string sender` and `bool step_stands` mirroring `encounter.BeatWord.Sender`
+  and `.StepStands` (B4, B12); merge so CI publishes bindings.
 - rpg-api: `go.mod` pins (session S6c, encounter S6b, `rulebooks/dnd5e` S6a,
   `mind/behavior v0.34.0`, protos); `internal/sessionworld/sessionworld.go:78`
   → `LoadWith(… session.Senders())`; `internal/dungeons/registry.go:603` →
-  `readback.OfWith(…)`; `get_machine_words.go:31-110` →
-  `MachineWordsWith(session.Senders())` and map `Sender`.
+  `readback.OfWith(…)` (exists since S3a, B10); `get_machine_words.go:31-110` →
+  `MachineWordsWith(session.Senders())` and map `Sender` and `StepStands`;
+  the public behaviour check is given the senders' naming moments (B12).
 - rpg-api tests: migrate
   `internal/integration/session/table_guard_machine_acceptance_test.go` and
   `testdata/table-guard-machine-site.yaml` to a `from: table` list; create
@@ -1045,7 +1124,7 @@ The operator's checklist on :3030 (story #1583 scenarios):
 | S5a `When.Noted`, `Facts.NotedAbout` (v0.34.0) | S5b `enc/facts.go` (fills), `dungeonspec/grammar.go` (writes) | topic names; nil = names nobody | tag before S5b | S5b tests |
 | S6a `Teller`, `Telling`, `Told` (dnd5e) | S6a `tableplay/guard.go:125,143`, `tableplay/sitting.go:55` (calls); S6c `session/table_teller.go` (implements) | per telling; nil `Answer` = no answer | S6a tag | S6a fake-teller tests; S6c scenario tests |
 | S6a `DecodeAnswer`, `AnswerWords`, `Moments`, `HandedNumbers` | S6c `session/senders.go` (`tableSender`) | canonical bytes; full/folded | S6a tag | `TestDecodeIsCanonical`; S6d read-back test |
-| S6b `LoadWith`, `OfWith`, `MachineWordsWith` (G1) | S6d `rpg-api internal/sessionworld/sessionworld.go:78`, `internal/dungeons/registry.go:603`, `get_machine_words.go:31` | `Senders` given; one-arg forms = world | S6b tag | S6d handler and acceptance tests |
+| S6b `LoadWith`, `MachineWordsWith` (G1); S3a `OfWith` (B10) | S6d `rpg-api internal/sessionworld/sessionworld.go:78`, `internal/dungeons/registry.go:603`, `get_machine_words.go:31` | `Senders` given; one-arg forms = world | S6b tag | S6d handler and acceptance tests |
 | S6c `session.Senders()` (G1) | S6d the same three rpg-api sites | `[]encounter.Sender` | S6c tag | S6d tests |
 | S6d proto `BeatWord.sender` | S6d rpg-api `get_machine_words.go:64` region; S8 web (reads it when Open 7 builds the editor) | string, empty = world | protos merge first | `TestMachineWordsServeTheTablesMoments` |
 | S6b answered entry fields (`sender`, `moment`, folded words) | S8 `answeredRow.ts` | record JSON fields, read generically (`RecordRow` fields, as `tableAsk.ts` reads today) | stack after S6d | `answeredRow.test.ts` |
@@ -1138,10 +1217,10 @@ skill's order. "Plan" means this file's section of the same name.
 1. Story: #1583, S6a. 2. Outcome: the table tells each guard what a player in his seat would be told and carries out his answer; no ways on the game. 3. Rests on: F1 `playOn` `tableplay/guard.go:105-187` (`decider.Way` `:125`, watch `:143`); F2 `guardWatches`/`guardTurns` `tableplay/watch.go:370,410`; F3 `Step.Told`, `StepNote` `tableplay/steps.go:94-120`; F4 the draft's notices `tableplay/mover.go:85-100 @ b7e3bfa9`. 4. Path: plan, "S6a". 5. Tests: plan. 6. Done means: tableplay tests pass with the default golden unedited; tag `rulebooks/dnd5e`. 7. Leave alone: `play/tablegame`; any import of `mind/*` or the encounter. 8–10 as S1.
 
 ### one-door S6b: the side door leaves; a non-world list in the author's file
-1. Story: #1583, S6b. 2. Outcome: `AnswerNow`, `table`, `play`, ways and state-named lists are refused by name; a `from:` list compiles and reads back in its sender's words. 3. Rests on: the 15 `table` sites and the `play` sites listed in the plan; F-G1 taken (lead's call); F-G4 ruled by the operator. 4. Path: plan, "S6b". 5. Tests: plan. 6. Done means: as S3a plus the side-door grep. 7. Leave alone: `success`/`failure`. 8–10 as S1.
+1. Story: #1583, S6b. 2. Outcome: `AnswerNow`, `table`, `play`, ways and state-named lists are refused by name; a `from:` list compiles and reads back in its sender's words. 3. Rests on: the 15 `table` sites and the `play` sites listed in the plan; F-G1 taken (lead's call); F-G4 ruled (R25, rpg-project#851 ruling 25). 4. Path: plan, "S6b". 5. Tests: plan. 6. Done means: as S3a plus the side-door grep. 7. Leave alone: `success`/`failure`. 8–10 as S1.
 
 ### one-door S6c: the table tells NPC seats through the door
-1. Story: #1583, S6c. 2. Outcome: guards at tables play from their own machines; the caught cheater is watched for at both tables. 3. Rests on: F1 `table_decider.go` and its callers `session/table_move.go:268,286`; F2 `NewEncounter` `session/launch.go:476`; F3 S6a and S6b tags; F4 G2 answered: the table sets `CommitWithoutRow: true`. 4. Path: plan, "S6c". 5. Tests: plan. 6. Done means: session tests pass; the audience suites unedited. 7. Leave alone: the cup and sight rules. 8–10 as S1.
+1. Story: #1583, S6c. 2. Outcome: guards at tables play from their own machines; the caught cheater is watched for at both tables. 3. Rests on: F1 `table_decider.go` and its callers `session/table_move.go:268,286`; F2 `NewEncounter` `session/launch.go:476`; F3 S6a and S6b tags; F4 G2 answered: the table's picking moments declare `StepStands: true` (encounter v0.327.0 `BeatWord.StepStands`). 4. Path: plan, "S6c". 5. Tests: plan. 6. Done means: session tests pass; the audience suites unedited. 7. Leave alone: the cup and sight rules. 8–10 as S1.
 
 ### one-door S6d: senders served and walked (protos, rpg-api)
 1. Story: #1583, S6d. 2. Outcome: on the stack, the gambler and the caught cheater play, and the studio reads the table's rows in its words. 3. Rests on: F1 `sessionworld.go:78`, `registry.go:603`, `get_machine_words.go:31-110`; F2 the S6c tag; F3 the encounter tags since v0.320.0. 4. Path: plan, "S6d". 5. Tests: plan. 6. Done means: `make pre-commit` and `make test-integration` pass; :3030 walk. 7. Leave alone: any game logic in the API. 8–10 as S1.

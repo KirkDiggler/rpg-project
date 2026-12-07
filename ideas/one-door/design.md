@@ -100,7 +100,14 @@ placeholders. The table names its words when it is built.
 
 ### Lists and words
 
-- A list of rows says which sender's answers it holds.
+- A list of rows states which sender's answers it holds. A list that states
+  none is the world's.
+- The words on a stated list's rows are that sender's own; a row's weight and
+  its conditions stay shared by every sender.
+- A step that picks a list on a moment of another sender than the one the
+  list states is refused when the site is checked.
+- A bundle of rows may state whose words it holds on its own, so a style can
+  be checked and read before it is placed.
 - Validation, the full and folded read-back, the studio editor and the run
   view take a row's words from that list's sender, never from the list's name.
 - A sender supplies the words for its answers in full and folded form. The
@@ -163,6 +170,7 @@ placeholders. The table names its words when it is built.
 | R22 | open | The engine serving row words to the studio (Open 7) | — | — |
 | R23 | open | What a seat can answer to a catch (Open 8) | — | — |
 | R24 | settled | The `play` row word is not one of the world's acts; it leaves the generic row with the table's side door (rpg-project#851 ruling 24) | KirkDiggler | 2026-12-06 |
+| R25 | settled | A list states its sender; a plain list is the world's; a mismatch between a list's stated sender and the moment of a step that picks it is refused; a bundle may state whose words it holds. The opening position ("explicit is the best way to open"), spellings placeholders. Not taken: the engine working out a list's sender from the steps that pick it (rpg-project#851 ruling 25) | KirkDiggler | 2026-12-07 |
 
 ## Open
 
