@@ -85,6 +85,8 @@ placeholders. The table names its words when it is built.
   answer as data; only the module that writes an answer reads it.
 - No sender's word enters the generic module. A dice-shaped answer typed into
   the generic row is replaced by an answer the machine does not read.
+- `play` is not one of the world's acts. It leaves the generic row with the
+  table's side door.
 
 ### The creature's view
 
@@ -158,7 +160,7 @@ placeholders. The table names its words when it is built.
 | R21 | open | One condition language for steps and rows (Open 6) | — | — |
 | R22 | open | The engine serving row words to the studio (Open 7) | — | — |
 | R23 | open | What a seat can answer to a catch (Open 8) | — | — |
-| R24 | open | The `play` row word, a table word already in the generic row (Open 9) | — | — |
+| R24 | settled | The `play` row word is not one of the world's acts; it leaves the generic row with the table's side door (rpg-project#851 ruling 24) | KirkDiggler | 2026-12-06 |
 
 ## Open
 
@@ -187,6 +189,3 @@ placeholders. The table names its words when it is built.
    agreed; how is not designed.
 8. **What a seat answers to a catch (R23).** The answers a seat can give when
    he catches someone are not named.
-9. **The `play` row word (R24).** `play` is a table word already typed into
-   the generic row and read by the side door this design retires. Whether it
-   leaves with the side door, or is kept in the world's set, is not settled.

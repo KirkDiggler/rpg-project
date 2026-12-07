@@ -157,8 +157,8 @@ things; the receipts store is out of scope (R15).
 - It does not decide whether a line said to a creature is a sender (Open 1),
   whether a hand takes world time (Open 3), or what a seat answers to a catch
   (Open 8).
-- It does not move the world's acts (Open 2), and does not decide the fate of
-  `play` (Open 9).
+- It does not move the world's acts (Open 2). `play` is not one of them; it
+  leaves the generic row with the table's side door (R24).
 - It does not design sorting (R14) or carry anything across worlds (R15).
 - It does not change the effect machine (Open 5).
 - It leaves the two condition vocabularies as they are until one language is
