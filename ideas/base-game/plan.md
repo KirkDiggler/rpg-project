@@ -66,6 +66,16 @@ Merged on rpg-toolkit `main`:
 | S6 session pin | rpg-toolkit#2873 | `rulebooks/dnd5e/session/v0.275.2` | 15 test reads of the old table, one field rename, and one test made to play a real turn; no non-test code. |
 | S7a the Door and stakes | rpg-toolkit#2874 | `rulebooks/dnd5e/v0.283.5` | The `Door` gained `Holds` (each guard's coin, read once per verb, so step views show purses), and a Pay is provisional until the verb returns (the host applies it only on a nil error). A guard the Door refuses makes no turn. Guards' `Purses` left the table, and an old sitting with `purses` is refused by name. The differential ran 1000 seeds × 120 ops with 0 divergences. `session` does not compile against this tag (`DealInput.Wallets`); S8 catches it up. |
 
+| S7b offers | rpg-toolkit#2875 | `rulebooks/dnd5e/v0.283.6` | `OfferedMove` carries `NotBefore`, the server instant a show is taken from; an offered move is accepted and a move not offered is refused, tested over seeds. |
+| S7c guards and one record | rpg-toolkit#2876 | `rulebooks/dnd5e/v0.283.7` | A guard's move is the player's move. The game's scores are the only record (`<name>-made` for a cheat made). `WatchRolls` keeps only the working `Worsen` needs. "Watching" is read from the game in one helper. |
+
+**The toolkit side of the table is done** as far as it goes without the operator. What waits on him:
+- the ruling on paying a pool outside a fight (rpg-project#1612), which unblocks S4b and then S8;
+- S9, a change to an ownership boundary (the encounter holds a game's clock, and the one door lets that game's moments through), with its two questions;
+- the spelling of an author's words and a row's cheat words (R25, R26, [spelling.md](spelling.md)), which unblocks S14.
+
+S10 is deferred until a second game rule listens on a roll: a status would remove only one disadvantage source and keep the worsen path. S11a (which dice and faces a cheat may turn) and S11 (protos, with `as_of`) can go now. S12a (the server's now) can go now; S12b waits on S8. S13 waits on S12b to merge.
+
 Toolkit issues filed from the reviews: rpg-toolkit#2869 (`play/game` has no read of "is this player's go done", so `handplay` copies the Done tests), #2871 (a voided hand cannot be reached through any table verb; the void code is dead in real play), #2872 (`play/game` resets per-hand state only at the next hand, so `handplay` copies it for the save). rpg-api is being pinned to the rebuilt table now (`rulebooks/dnd5e` v0.283.4, `session` v0.275.2) as a playable checkpoint, ahead of S12.
 
 Found while building them:
