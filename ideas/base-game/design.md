@@ -158,7 +158,7 @@ The working sketch of the four games written in these headings is
 | R8 | settled | A fight is not a game: hit points live on the sheet; a fight and a game share the clock, the door, statuses and grants (rpg-project#851 rulings 27 and 28) | KirkDiggler | 2026-12-08 |
 | R9 | settled | The design is written against a lineup: Lady's Favor rebuilt on the base first; Hold'em configured on paper only, as the test that the shape could hold it; the drinking contest; the food fight. Betting rounds and pattern lists are named kit components, never spelled by an author (rpg-project#851 ruling 28) | KirkDiggler | 2026-12-08 |
 | R10 | settled | Order after this story: a saving-throw game, then the food fight or a puzzle, then cards (rpg-project#851 ruling 28) | KirkDiggler | 2026-12-08 |
-| R11 | settled | Standing constraints: server authoritative, never trust the client; the web renders protos and derives nothing; the API never builds game content; one instance holding state in memory is a shortcut to do properly before release (rpg-project#851; rpg-project CLAUDE.md) | KirkDiggler | 2026-12-08 |
+| R11 | settled | Standing constraints: server authoritative, never trust the client; the web renders protos and derives nothing; the API never builds game content; one instance holding state in memory is a shortcut to do properly before release (rpg-project#851; rpg-project CLAUDE.md) | KirkDiggler | standing, restated 2026-12-05 |
 | R12 | open — on the story | How much of a game an author writes (Open 1) | — | — |
 | R13 | open — on the story | A game's clock and the world's clock (Open 2) | — | — |
 | R14 | open — on the story | How a table row names its cheat and its uses left (Open 3) | — | — |
