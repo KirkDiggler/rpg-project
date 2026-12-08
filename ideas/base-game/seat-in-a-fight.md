@@ -1,5 +1,7 @@
 # A player's seat when his character is in a fight
 
+**Replaced by ruling 32 (design R32).** When a fight breaks out at a table, the hand is called off for everyone and every stake goes back. The four-part question below (fold only the fighter, when, how he comes back, his stake) is superseded. The slice is S17 in `plan.md`. The facts stand as the scout found them.
+
 A working document for the operator's ruling (story rpg-project#1605, seat
 rpg-project#1617; design Open 5). It is not a rule. It sets out what the code
 does today, then each question that is his, as before and after pairs he can

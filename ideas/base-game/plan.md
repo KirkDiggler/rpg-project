@@ -86,6 +86,8 @@ S8a and S8b are unseen; S8c is seen.
 
 **Since then (2026-12-08):** the resolution pin merged (rpg-toolkit#2879, `rulebooks/dnd5e/resolution/v0.99.2`), and S12a (rpg-api#1370, `dev` 2b8db8a9: protos v0.1.310 and `as_of`). S8a is in review (rpg-toolkit#2880). Ruling 31 (design R31) withdrew S9.
 
+**Ruling 32 (design R32):** a fight breaking out at a table calls the hand off for everyone, with refunds, and no hand is dealt while it lasts. It replaces the four-part question in `seat-in-a-fight.md`. S8a merged (rpg-toolkit#2880).
+
 **The toolkit side of the table is done** as far as it goes without the operator. What waits on him:
 - the ruling on paying a pool outside a fight (rpg-project#1612), which unblocks S4b and then S8;
 - the spelling of an author's words and a row's cheat words (R25, R26, [spelling.md](spelling.md)), which unblocks S14.
@@ -125,7 +127,7 @@ flowchart LR
   S3 --> S7
   S7 --> S8[S8 session: the table's door; guard coin on sheets]
   S6 --> S8
-  S8 --> S9[S9 withdrawn by ruling 31; a player's seat in a fight to be scoped]
+  S8b --> S17[S17 a fight calls the hand off]
   S8 --> S10[S10 watching is a status: scout first]
   S8 --> S11[S11 protos: moves offered] --> S12[S12 rpg-api] --> S13[S13 web renders offers]
   S12 --> S14[S14 an authored game in the site: waits on R25]
@@ -158,7 +160,8 @@ builder runs the module's whole suite locally and pastes the result.
 | S7b | toolkit `rulebooks/dnd5e` (`tableplay`) | unseen |
 | S7c | toolkit `rulebooks/dnd5e` (`tableplay`) | unseen |
 | S8 | toolkit `rulebooks/dnd5e/session` | unseen |
-| S9 | withdrawn (ruling 31); a possible small slice for a player's seat in a fight, scoped after rpg-project#1616's review | — |
+| S9 | withdrawn (ruling 31) | — |
+| S17 | toolkit `rulebooks/dnd5e/session` | **seen**: a fight at the table calls the hand off and refunds everyone |
 | S10 | toolkit `rulebooks/dnd5e`, `session` (scout first) | unseen |
 | S11 | rpg-api-protos | unseen |
 | S12 | rpg-api | unseen |
@@ -559,6 +562,13 @@ game's clock, the one door opened to a game's moments) is withdrawn; none of
 it was built. What may replace it is a small slice for a player's seat when
 his character is pulled into a fight (design Open 5), scoped after the review
 of rpg-project#1616 reports what it observed.
+
+### S17: a fight breaking out at a table calls the hand off (ruling 32)
+
+Re-scopes rpg-project#1617. It is built after S8b, and lives in `session` alone. No encounter read and no table change: `ClockOf` and `tableplay.CallOff` already exist.
+- **The call-off.** In `commitAt`, beside `settleCheckWindows`, every table with an open hand and a seated creature in a fight is called off: every stake back as credits, the `called_off` step carrying the sentence, the cup unseen, the carry left in the pot, seats kept.
+- **No deal during the fight.** A deal is refused, and `deal` is not offered, while a seated creature is in a fight. This is asked fresh, with nothing stored.
+- **Doors left open:** the carry, no unseating, one hook for a later steal or refund. Seen.
 
 ### S10: watching is a status (scout first)
 

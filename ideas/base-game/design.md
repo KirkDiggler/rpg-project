@@ -258,6 +258,7 @@ The working sketch of the four games written in these headings is
 | R28 | settled | A game in progress has hands: the next hand resets what is marked per hand, the once-per-hand marks and the folds, and keeps every other score (rpg-project#1610 review, finding B) | the lead, for the operator to overturn | 2026-12-08 |
 | R29 | settled | A character may pay from pools outside of combat; payments of an action or a bonus action are still refused there (rpg-project#851 ruling 30; built by rpg-toolkit#2878, `SpendProfile.namesOnlyPools`) | KirkDiggler | 2026-12-08 |
 | R30 | settled | Out of a fight a reaction, a turn's counted capacities, a grant and a requirement stay refused like an action, because each is a turn's price; only a cost that names pools and nothing else is paid with no turn (rpg-project#851 ruling 30, the lead's reading) | the lead, for the operator to overturn | 2026-12-08 |
+| R32 | settled | For now, when a fight breaks out at a table, everyone is kicked and refunded, with doors left open (a steal moment, other refunds, a player choosing to leave). The lead's reading, for the operator to overturn: the hand in progress is called off for the whole table and every stake goes back; seats are kept; while any creature seated at the table is in a fight no hand is dealt, and play resumes with the next deal after it; "breaks out" means a fight that includes a creature seated at that table (rpg-project#851 ruling 32) | KirkDiggler | 2026-12-08 |
 | R25 | open — on the story | The spelling of the words an author writes for a game (Open 1) | — | — |
 | R26 | open — on the story | The exact words a row writes to use a cheat and read its uses left (Open 2) | — | — |
 
@@ -281,10 +282,6 @@ The working sketch of the four games written in these headings is
    the catch, which today is a one-off comparison inside the table), and a
    wall-clock countdown. Each is built by the game that brings it; this is a
    list, not a question.
-5. **A player's seat when his character is pulled into a fight (R31).** A
-   fight takes a creature off the world's clock. An NPC seat is asked and
-   lets go; a player is not asked. Whether the table lets go of a player the
-   same way is watched in the review of rpg-project#1616 and scoped after it
-   reports.
-</content>
-</invoke>
+5. **A fight at a table (R32).** Settled for now as a call-off of the whole
+   hand. Open on purpose: a steal in the confusion, other refunds, and a
+   player choosing to leave rather than being pulled.
