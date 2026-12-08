@@ -69,7 +69,7 @@ NPC's answer comes back as the same move a player would send.
 
 | Component | Owns | Input → output |
 |---|---|---|
-| `play/game` | The base half of an authored game's definition (steps in the closed words, moves with their `when` tests, uses and ask keys, scores, winner and tie rules) and a game in progress (scores, who is still in, an open ask) | `Check(definition)` → refused by name outside the closed words; `Offered`, `Apply` → milestones, or a value that waits on an ask named by an opaque key; `Answer(key, plain result)`; `Settle` → winners and shares as values; `ToData`/`Load` |
+| `play/game` | The base half of an authored game's definition (steps in the closed words, each `turns` or `round` step's moves, `when` tests, uses and ask keys, scores, winner and tie rules) and a game in progress (the hand, where it is in the steps, scores, who is still in, whose go is over, an open ask) | `Check(definition)` → refused by name outside the closed words; `Next()` → what it waits on (a payment, a setup, moves, an ask, counts, totals, the next hand) as a value; `Offered`, `Apply`, `Answer(key, plain result)`, `Advance(counts)`, `Paid`, `SetUp`, `Settle(totals)`, `NextHand` → milestones and the next wait; `ToData`/`Load` (R27, R28) |
 | `play/pieces` | The kit half: pieces (face, value, marks), sources, places with a seeing rule and a shown-after time, the piece verbs, combining | `Roll`, `Move`, `Turn`, `Reveal` with faces and the time handed in → milestones; `ViewFor(viewer)` → only what that viewer's places show; `Sum(player, place)` → a total. Deal, draw, patterns and best subset wait for the game that brings them |
 | `play/clock` | Whose go, rounds, membership | `SetOrder`, `End`, `Transfer` → milestones (unchanged) |
 | The game composition (`tableplay`) | Holding one game in progress, its clock and its places together; joining each move's name to its piece verbs; turning an ask key into the rulebook's roll through its `Checker`; seat eligibility (who can pay the stake, who cannot act); building each step's audience and view; the moves each seat may make now | A seat's move or an NPC's answer → the door, then the leaves → `Steps`, the new data, payouts as values |
@@ -142,8 +142,9 @@ Ana and a guard sit at the mess hall table. It is Ana's go.
    the same `keep` move Ana made, through the same door, with the same piece
    verbs.
 9. **Settle.** When every seat still in holds five kept, the base game's end
-   test holds. The winner rule reads each seat's combined total, lowest wins;
-   a tie splits the pot and the remainder is the carry. The payout leaves as
+   test holds and the game waits on the totals. The winner rule reads each seat's combined total, lowest wins;
+   a tie splits the pot and what does not divide stays in it for the next
+   hand (R28). The payout leaves as
    values; the host moves the coins (R19).
 10. **To the screen.** The session builds the game as each viewer sees it;
     rpg-api converts it once to `GameTable` (`TableHandSeat.kept` as faces,

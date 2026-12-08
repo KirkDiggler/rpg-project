@@ -24,10 +24,10 @@ expression language.
 |---|---|
 | `setup` | Piece verbs run once when the game (or a hand) starts: deal, draw, fill a supply. |
 | `open` | Every player still in pays the same named cost at the door; what it buys lands in a shared score (the stake into the pot). |
-| `turns` | Players take turns on the game's turn clock from a named start. A player's turn lasts until their `done` test holds; the step ends when every player still in is done. |
+| `turns` | Players take turns on the game's turn clock from a named start, making the step's own moves. A player's turn lasts until their `done` test holds; the step ends when every player still in is done, or at once when its `until` holds. |
 | `round` | Every player still in gets one go, in clock order. A betting round is a named round from the kit, with its own end. |
 | `repeat` | Runs its steps again `until` a test holds. |
-| `settle` | Combines each player's place, ranks by the winner rule, applies the tie rule and hands back the payout as values. |
+| `settle` | Takes each player's total (combined by the caller from the kit), ranks by the winner rule, applies the tie rule, hands back the payout as values and leaves what does not divide in the score it split. |
 
 | Test | Reads |
 |---|---|
@@ -36,6 +36,9 @@ expression language.
 | `players left <n>` | Who is still in on the game's clock |
 | `<score> reaches <n>` | A named count |
 
+Every step that is not `repeat` may also carry an `until`, which ends it at
+once. The base game runs the steps itself (design R27); a hand is one run of
+them, and the next hand keeps every score not marked per hand (design R28).
 A move's `when` reads the same tests. Anything that needs arithmetic on a
 score, a comparison between two players, or a choice of target is not a step
 word; it is a named component of the kit, a rulebook ask, or a gap.
@@ -71,8 +74,10 @@ lady's-favor:
     - open: { cost: the table's stake, into: pot }
     - turns:
         from: the button
+        moves: [roll, show, keep, watch, palm]
         done: kept holds 5
-    - settle
+        until: players left 1
+    - settle: { from: pot }
   moves:
     roll:
       when: [cup empty, showing empty, unrolled not empty]
@@ -97,13 +102,12 @@ lady's-favor:
       then: compare with every other player's watch, else their passive perception
   combining: add the values in kept
   scores:
-    pot:       { shared, unit: copper }
-    carry:     { shared, unit: copper }
+    pot:       { shared, unit: copper }       # what a settle cannot divide stays here for the next hand
     watch:     { per: player, per: hand }
     palm-uses: { per: player, per: hand, starts: 3 }
   end: every player still in is done, or players left 1
   winner: lowest total
-  tie: split the pot evenly; what does not divide goes to carry
+  tie: split the pot evenly; what does not divide stays in the pot
   payout: pot to the winners, as values; the host moves the coins
 ```
 

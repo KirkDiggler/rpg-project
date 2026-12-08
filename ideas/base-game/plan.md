@@ -110,6 +110,8 @@ merge after one independent review.
 | R1 who is in is a clock | S5, S9 | S5 `TestTheTurnPassesByTheClock`; S9 `TestADealtInPlayerIsOffTheWorldClock` |
 | R1 a listening rule is a status | S10 | S10 `TestWatchingIsAStatusThatPutsHisPalmAtDisadvantage` |
 | R2 base holds steps, moves, scores, end, winner, tie; values only | S2 | S2 suite; `TestTheModuleRequiresOnlyCore` |
+| R27 the base game runs its steps; every wait is a value | S2 amendment, S5 | S2 `TestLadysFavorPlaysThroughItsStepsAlone`, `TestAMoveOfAnotherStepIsNotOffered`; S5 `TestTheTableDrivesTheGamesSteps` |
+| R28 hand after hand; per-hand resets, the pot's remainder kept | S2 amendment, S5 | S2 `TestNextHandResetsPerHandAndKeepsTheRest`; S5 existing carry tests (`result_test.go` `TestATieListsEveryWinnerAndTheCarry`) stay green |
 | R3 pieces, sources, places with a seeing rule, combining | S1 | S1 `TestViewFor*`, `TestSum*` |
 | R4 every face states its value | S1, S6, S14 | S1 `TestSumAddsTheStatedValues`; S6 `TestGameOfStatesEveryFacesValue`; S14 `TestAGameWhoseFaceHasNoValueIsRefusedByName` |
 | R5 piece verbs; palm uses turn unseen with its count | S1, S5 | S1 `TestTurn*`; S5 `TestPalmIsTheGamesMoveAndTurnsAPieceInTheCup` |
@@ -137,7 +139,7 @@ a game; the lead is asked (report).
 | Provider | Consumer | Contract | Availability | Proof |
 |---|---|---|---|---|
 | S1 `play/pieces` | S5 `tableplay` | `Rules`, `Board`, `Roll/Move/Turn/Reveal/ViewFor/Sum`, `BoardData`, `LoadBoard`; faces as indexes into `Source.Faces`; `NoFace = -1` | tag `play/pieces/v0.1.0` | S5 builds on it; S5 cup tests |
-| S2 `play/game` | S5, S14 | `Definition`, `Check`, `New/Offered/Apply/Answer/Add/Done/Fold/Settle`, `GameData`, `Load`; counts handed in by name | tag `play/game/v0.1.0` | S5 hand tests |
+| S2 `play/game` (with its amendment) | S5, S14 | `Definition` (steps with `Moves`, `Cost`, `Do`, `From`), `Check`, `New`, `Next() Wait`, `Offered`, `Apply`, `Answer`, `Advance`, `Paid`, `SetUp`, `Settle`, `NextHand`, `EndHand`, `Add`, `Fold`, `Score`, `GameData`, `Load`; counts handed in by name; whose go handed in as `Active` | tag `play/game/v0.1.0` | S2 end-to-end test; S5 hand tests |
 | `play/clock` v0.2.0 (exists) | S5 | `Turn.SetOrder/End/Remove`, `TurnData`, `LoadTurn` | released | S5 `TestTheTurnPassesByTheClock` |
 | S3 `combat.CoinPool`, sheets answer it | S4, S7, S8 | key `"coin"`, amounts in copper; `Character.PoolLeft/SpendPool`, `Monster.PoolLeft/SpendPool`; `monster.Data.Wallet` | dnd5e tag | S4 tests |
 | S4 `resolution.Pay`, `resolution.CanPay` | S8 | `PayInput{Character|Monster, Cost *Cost, Budget combat.PoolSource}` → dirty sheets | resolution tag | S8 tests |
@@ -193,7 +195,7 @@ type Piece struct { Source string; Face int } // Face indexes Source.Faces, or N
 func New(in *NewInput) (*Board, error)       // NewInput{Rules; Players []core.EntityID}
 func (b *Board) Roll(in *RollInput) (*RollOutput, error)     // {Player; From []string; To string; Faces []int; At time.Time}
 func (b *Board) Reveal(in *RevealInput) (*RevealOutput, error) // {Player; From, To string; At time.Time}
-func (b *Board) Move(in *MoveInput) (*MoveOutput, error)     // {Player; From, To string; Picks []int; Rest string}
+func (b *Board) Move(in *MoveInput) (*MoveOutput, error)     // {Player; From, To string; Picks []int; Rest string; At time.Time}
 func (b *Board) Turn(in *TurnInput) (*TurnOutput, error)     // {Player; Place string; Index, Face int} → Output.From
 func (b *Board) Pieces(in *PiecesInput) ([]Piece, error)     // the whole truth, for the author and record
 func (b *Board) ViewFor(in *ViewForInput) (View, error)      // {Viewer core.EntityID}
@@ -218,7 +220,7 @@ filled at `At`. `Reveal` refuses `ErrTooSoon` before
 `ShownAfterSeconds` have passed since `From` was filled. `Move` appends picks
 in pick order to `To` and, when `Rest` is set, the unpicked to `Rest`
 (`ErrBadPick` on repeat or range). `Turn` sets one piece's face and returns
-the old one. Every verb is atomic. No randomness, no clock read.
+the old one. `Move` takes the server's `At` too: a move out of a place still in its shown-after wait is refused `ErrTooSoon`; a zero `At` is refused on `Roll`, `Reveal` and `Move`; `To == From` and `Rest == From` are refused. Every verb is atomic. No randomness, no clock read.
 **Tests (written first; each fails before because the package does not exist):**
 `TestASourceWithAFaceWithNoNameIsRefused`, `TestRollFillsTheCupWithTheFacesHandedIn`,
 `TestRollRefusesTheWrongNumberOfFaces`, `TestRevealBeforeShownAfterIsRefusedTooSoon`
@@ -232,7 +234,8 @@ non-owner gets faces), `TestCountOnlyShowsACountToEveryone`, `TestSumAddsTheStat
 `TestLoadBoardRefusesUnreachableState`, `TestNilInputs`, `TestTheModuleRequiresOnlyCore`
 (reads go.mod; any require but `core` and testify fails).
 **Verification:** `env -C <worktree>/play/pieces go test -race ./...`;
-`env -C <worktree>/play/pieces go vet ./...`; `make lint` at the toolkit root.
+`go vet ./...` and `golangci-lint run ./...` inside the module (root
+`make lint` does not reach `play/*`); `play/knowledge/map.md` draws the module.
 **Completion evidence:** the suite passes; tag `play/pieces/v0.1.0` exists on the merge commit.
 
 ### S2: `play/game`, the base game leaf
@@ -291,8 +294,42 @@ any word or test kind outside the lists, by name.
 `TestSettleLowestWins`, `TestSettleTieSplitsAndCarriesTheRemainder`,
 `TestSettleOneLeftWinsAll`, `TestVerbsAreAtomic`, `TestRoundTrip`,
 `TestTheModuleRequiresOnlyCore`, `TestNilInputs`.
-**Verification:** `env -C <worktree>/play/game go test -race ./...`; vet; lint.
+**Verification:** `env -C <worktree>/play/game go test -race ./...`; `go vet`
+and `golangci-lint run ./...` inside the module; `play/knowledge/map.md`.
 **Completion evidence:** tag `play/game/v0.1.0`.
+
+#### S2 amendment: the game runs its own steps, hand after hand (R27, R28)
+
+Built on S2's branch and pull request. The contract, in full in the
+amendment's issue body:
+
+- `Step` gains `Moves []string` (on `turns`/`round`), `Cost string` (an
+  `open` step's opaque cost key), `Do []string` (a `setup` step's opaque verb
+  keys) and `From string` (a `settle` step's score). `Definition.Pot` and
+  `Definition.Carry` go: what a settle cannot divide stays in `From`, which
+  is how the carry joins the next hand's pot, as today.
+- `Next() (Wait, error)` and every mutating verb's `Next Wait`. The wait
+  kinds are `pay`, `set_up`, `moves`, `ask`, `counts`, `settle` and `hand`,
+  each with its position `At []int` and what it names.
+- `Offered` lists only the current step's moves, and only at `moves`.
+- `Apply` leads to `ask` or `counts`; `Answer` leads to `counts`.
+- `Advance{Player, Counts}` ends a go (the `turns` `Done` tests, or one
+  `OnTurn` move in a `round`) and the step when every player still in has
+  had their go, or at once when the step's `Until` holds.
+- `repeat` runs its inner steps until its `Until` holds.
+- `Paid{Player, Amount}`, `SetUp{Keys}` and `Settle{Totals}` are valid only
+  at their own wait.
+- `NextHand{Players}` is valid only at `hand`. It resets per-hand scores,
+  once-per-hand marks and folds, and keeps every other score.
+- `EndHand` ends a hand without a settle. `Fold` of the asked player cancels
+  the ask.
+- `Game.Done` is removed. `GameData` gains `Hand`, `At`, `Over`,
+  `Reporting`.
+- Done means adds `golangci-lint run ./...` inside the module and the
+  `play/knowledge/map.md` check.
+
+The six step words and five tests are enough for Lady's Favor with these
+fields; no word is added.
 
 ### S3: coin is a pool the sheet answers
 
@@ -328,26 +365,41 @@ any word or test kind outside the lists, by name.
 type Game struct {
     ID, Name string
     Pieces   pieces.Rules     // the d6 with six stated values; places unrolled, cup, showing, kept
-    Play     game.Definition  // steps, moves roll/show/keep/watch/palm, scores pot, carry, watch, palm-uses
+    Play     game.Definition  // open (Cost stake, Into pot); turns (Moves roll/show/keep/watch/palm, Done kept holds 5, Until players-left 1); settle (From pot); scores pot, watch, palm-uses
     Verbs    []MoveVerbs      // each move's piece verbs, joined by name
     Slots    []string
     Cheats   []Cheat          // name and skill of each cheat move; UsesPerHand moves to Play
 }
 type MoveVerbs struct { Move string; Verb string; From []string; To, Rest string; AtLeast int }
 // SittingData: Table tablegame.TableData is replaced by
-//   Seats []string; Button string; Carry int;
-//   Hand *HandData{ Board pieces.BoardData; Game game.GameData; Clock clock.TurnData; Dealt []string; Stake int }
+//   Seats []string; Button string;
+//   Game *game.GameData   // the game in progress across hands; nil before the first deal
+//   Hand *HandData{ Board pieces.BoardData; Clock clock.TurnData; Dealt []string; Stake int }
+// The carry is the game's pot score between hands (design R28).
 ```
 
 Every exported verb keeps its signature (`Deal`, `Roll`, `Keep`, `Show`,
 `Watch`, `Turn`, `Sit`, `Leave`, `SitOut`, tools, `ViewOf`, `ViewFor`); every
-`Step`, `View` and `WalletChange` they return is unchanged. The ask keys are
+`Step`, `View` and `WalletChange` they return is unchanged.
+
+**The table drives the game's steps; it owns no flow of its own (R27).** Each
+verb reads `game.Next()` and does only what that wait names: at `WaitPay`,
+`Deal` takes each dealt seat's stake (as today in this slice; through the
+door in S7) and calls `Paid`; at `WaitMoves`, a seat's verb is refused unless
+`Offered` lists it, then `Apply`, the move's piece verbs on the board (with
+the server's `At`), `Answer` for an ask, and `Advance` with that seat's
+place counts; a `GoEnded` milestone ends the go on the hand's `clock.Turn`
+(`End`); at `WaitSettle` the table sums each seat's `kept` with
+`pieces.Sum` and calls `Settle`; at `WaitHand` the next `Deal` calls
+`NextHand` with the dealt seats and builds a fresh board and clock (the first
+deal calls `game.New`). `Fold`, `Leave` and the tools call `game.Fold` or
+`EndHand` and follow the returned wait the same way. The ask keys are
 `"perception"` and the cheat's skill; `tableplay` maps a `game.Ask` to its
 `Checker` and hands the total back with `Answer`. The catch (`compare`) stays
 the composition's own rule (R16 names the opposed roll as missing).
 A `SittingData` whose JSON has `table` and no `hand` is refused by `load`
 with `ErrInvalidData` naming the old shape.
-**Tests:** new `TestTheTurnPassesByTheClock`, `TestPalmIsTheGamesMoveAndTurnsAPieceInTheCup`,
+**Tests:** new `TestTheTableDrivesTheGamesSteps` (a deal leaves the game at `WaitMoves` with the pot paid; the last keep leaves it at `WaitHand` with the result recorded; a move the game's current step does not offer is refused in the table's words), `TestTheCarryIsThePotsRemainderAndJoinsTheNextHand`, `TestTheTurnPassesByTheClock`, `TestPalmIsTheGamesMoveAndTurnsAPieceInTheCup`,
 `TestWatchAsksTheCheckerThroughTheGamesKey`, `TestTheGameKeepsItsDefinition`,
 `TestASittingInTheOldShapeIsRefusedByName`, `TestAGuardRowThatTurnsUsesThePalmMove`.
 Every existing test listed "stays green" above, including the three
@@ -359,7 +411,7 @@ draw-order pins.
 **Delivers:** R21 through the real seam.
 **Owner:** rpg-toolkit `rulebooks/dnd5e/session`.
 **Prerequisites:** S5's dnd5e tag.
-**Files:** `session/launch.go` (`gameOf` translates today's compiled words into `tableplay.Game`: six faces `{Name: "1".."6", Value: faceScores[i]}`, places, the steps and moves of Lady's Favor, `palm` from `cheats`: `UsesPerHand > 0` gives `Uses: "palm-uses"` starting there, 0 gives no `Uses` and no limit); `session/table_move.go` (imports of `tablegame` removed); test fixtures; `go.mod`.
+**Files:** `session/launch.go` (`gameOf` translates today's compiled words into `tableplay.Game`: six faces `{Name: "1".."6", Value: faceScores[i]}`, places, the steps of Lady's Favor as in S5 (open with Cost `stake` and Into `pot`; turns with its Moves, Done `kept holds 5`, Until `players-left 1`; settle From `pot`) and its moves, `palm` from `cheats`: `UsesPerHand > 0` gives `Uses: "palm-uses"` starting there, 0 gives no `Uses` and no limit); `session/table_move.go` (imports of `tablegame` removed); test fixtures; `go.mod`.
 **Behavior:** a translation of the site's current words, deleted by S14. Nothing visible changes.
 **Tests:** every `session/table_*_test.go` stays green except `TestASittingSavedWithTheOldTurnedListLoadsAndPlaysOn`, deleted with the old shape; new `TestGameOfStatesEveryFacesValue`.
 **Verification:** `env -C <worktree>/rulebooks/dnd5e/session go test -race ./...`.
@@ -383,8 +435,10 @@ type OfferedMove struct { Name, Sends string; AtLeast int; Skill string; UsesLef
 // DealInput loses Wallets; SittingData loses Purses; GuardSeat keeps Purse for launch only
 ```
 
-A stake is `{Pools: {combat.CoinPool: stake}}` paid by each dealt seat; a
-seat whose `CanPay` is false is not dealt in (today's rule). `palm` costs
+At the game's `WaitPay` (its open step's `Cost` key `stake`), each dealt
+seat pays `{Pools: {combat.CoinPool: stake}}` at the door and the table calls
+`game.Paid` with the stake; a seat whose `CanPay` is false is not dealt in
+(today's rule, decided before `NextHand` names the hand's players). `palm` costs
 `{Pools: {"palm-uses": 1}}` with the game in progress as the `Budget`
 (`gameBudget` implements `combat.PoolSource` over the `palm-uses` score).
 Every guard move (`playOn`) calls the same move function a player's verb
@@ -457,7 +511,7 @@ and `repeated TableMoveOffer offered = 13;` on `GameTable`. Additive.
 
 **Owner:** rpg-toolkit `encounter/dungeonspec`, then `session`; rpg-api fixtures.
 **Blocked by:** the operator's spelling of the words (R25), shown as before/after pairs.
-**Path once spelled:** `GameSpec` takes the authored game (sources with faces and values, places, start, steps in the six words, moves with verbs, scores, winner, tie) as new fields, omitted when empty in `CompiledGame`; the old words (`dice`, `sides`, `keepAtLeast`, `faceScores`, `wins`, `cheats[].kind`) are refused by name with the replacement, in the retired-words pattern (`dungeonspec/retired_words.go`); the compiler calls `game.Check` for the closed words; `session.gameOf`'s translation is deleted. Every site fixture (toolkit tests, rpg-api `testdata/table-*.yaml`, `sessionworld/testdata/table-list-site.yaml`) is rewritten. Seen by the author.
+**Path once spelled:** `GameSpec` takes the authored game (sources with faces and values, places, start, steps in the six words with each `turns`/`round` step's moves, an `open` step's cost key and score, a `setup` step's verb keys, a `settle` step's score, moves with verbs, scores, winner, tie) as new fields, omitted when empty in `CompiledGame`; the old words (`dice`, `sides`, `keepAtLeast`, `faceScores`, `wins`, `cheats[].kind`) are refused by name with the replacement, in the retired-words pattern (`dungeonspec/retired_words.go`); the compiler calls `game.Check` for the closed words; `session.gameOf`'s translation is deleted. Every site fixture (toolkit tests, rpg-api `testdata/table-*.yaml`, `sessionworld/testdata/table-list-site.yaml`) is rewritten. Seen by the author.
 
 ### S15: retire `play/tablegame`
 

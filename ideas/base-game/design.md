@@ -83,6 +83,22 @@ The working sketch of the four games written in these headings is
 - A leaf interprets only its own authored rules, held as data; a rule of a
   rulebook in a leaf is a layering fault.
 
+### Steps and hands
+
+- The base game runs its steps. It keeps where the game is, nested steps
+  included, offers only the moves of the current step, moves on when a
+  step's own test holds, and hands back what happened as values (R27).
+- Whatever the game waits on is handed back as a value: a payment named by
+  an opaque cost key and the score it lands in, a setup named by opaque
+  verb keys, an ask, the counts after a move, the totals at a settle. Only
+  the verb named for a wait ends it, so no step is skipped (R27, R24).
+- The base game still holds no turn order and makes no payment: whose go it
+  is, the payment and the piece verbs are the caller's (R27).
+- A game in progress plays hand after hand. A hand is one run of the steps;
+  starting the next resets every score marked per hand, every once-per-hand
+  mark and every fold, and keeps every other score, so what a settle leaves
+  in the pot joins the next hand (R28).
+
 ### The rulebook's roll
 
 - The game imports nothing from the rulebook; the rulebook imports the game
@@ -226,6 +242,8 @@ The working sketch of the four games written in these headings is
 | R22 | settled | Two sibling leaves, `play/game` and `play/pieces`, joined by the rulebook's game composition, because a `play/*` leaf may depend only on `core` (rpg-project#1605, calls the lead is proceeding on) | the lead, for the operator to overturn | 2026-12-08 |
 | R23 | settled | Each game declares its own moments, so the one-door contract and every existing row stand (rpg-project#1605, calls the lead is proceeding on) | the lead, for the operator to overturn | 2026-12-08 |
 | R24 | settled | The game component imports nothing from the rulebook; the rulebook imports it. A move that needs a character's roll names the ask by an opaque key, the game hands back a value saying it waits on it, the rulebook rolls and hands back a plain result, the game applies its own rule (rpg-project#851 ruling 29, the layering question) | KirkDiggler | 2026-12-08 |
+| R27 | settled | The base game runs its own steps: it keeps where the game is, offers only the current step's moves, moves on when a step's own test holds, and waits on a payment, a setup, an ask, the counts after a move or the totals at a settle as values; it holds no turn order and makes no payment (rpg-project#1610 review, finding A) | the lead, for the operator to overturn | 2026-12-08 |
+| R28 | settled | A game in progress has hands: the next hand resets what is marked per hand, the once-per-hand marks and the folds, and keeps every other score (rpg-project#1610 review, finding B) | the lead, for the operator to overturn | 2026-12-08 |
 | R25 | open — on the story | The spelling of the words an author writes for a game (Open 1) | — | — |
 | R26 | open — on the story | The exact words a row writes to use a cheat and read its uses left (Open 2) | — | — |
 
