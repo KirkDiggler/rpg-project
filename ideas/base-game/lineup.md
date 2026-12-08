@@ -4,8 +4,10 @@ A working document for [the base game design](design.md) (rpg-project#1605).
 It is not law. It writes four games in the same headings to test whether the
 base game and the pieces kit could hold them.
 
-**Every sketch below is shape, not proposed author words.** The keys, their
-spelling and how much an author writes are open (design R12). Numbers marked
+**Every sketch below is shape; its spelling is not ruled.** The author writes
+the whole game (design R12), so these sketches are close to what an author
+writes, in the closed step words (R20); the spelling of every key is shown to
+the operator before the site-dialect slice is built (R25). Numbers marked
 `# placeholder` are not authored and not ruled; they are there so the sketch
 is complete. Every face states its value (R4).
 
@@ -14,8 +16,9 @@ winner, payout.
 
 ## The step words
 
-The smallest set of step words that covers the four games, and the tests they
-read. A test is one of a closed list; there is no expression language.
+The six step words (design R20) and the tests they read. Both are closed
+lists the site check enforces, refusing any other word by name; there is no
+expression language.
 
 | Step word | What it does |
 |---|---|
@@ -45,7 +48,7 @@ pays, a `palm` cheat that turns a die with 3 uses per hand, slots named Wish,
 Wager, Leap, Favor and Fortune.
 
 ```yaml
-# SHAPE ONLY — not proposed author words
+# SHAPE: spelling not ruled (R25)
 lady's-favor:
   clock: turn                      # a play/clock Turn; seats in table order
   source:
@@ -106,12 +109,14 @@ lady's-favor:
 
 **What the base cannot do yet:**
 
-- The beat. `shown-after: beat` is a timed step (design R17).
+- The beat is a rule of the cup (`shown-after`), with the time handed in by
+  the caller (design R17); it is carried, not missing.
 - The catch. `then: compare …` is an opposed comparison across every seat;
   today it is a one-off inside the table, and the opposed roll is a missing
   tool (design R16).
-- The stake. `open` charges coin, which the door cannot charge (design R18).
-- The payout. The pot leaving the game is an outcome nobody owns yet
+- The stake. `open` charges coin at the door (design R18); the door needs
+  coin as a keyed pool on the payer's sheet, which the plan builds.
+- The payout. The pot leaves as values and the host moves it to wallets
   (design R19).
 - A palm caught leaves a note with the seats that beat it (the table's caught
   topic); that is the composition's, not the base game's, and the shape has
@@ -122,7 +127,7 @@ lady's-favor:
 The test that the shape could hold it (R9). Nothing here is built.
 
 ```yaml
-# SHAPE ONLY — not proposed author words
+# SHAPE: spelling not ruled (R25)
 holdem:
   clock: turn
   source:
@@ -195,7 +200,7 @@ A saving-throw game with no pieces. Where it sits in the world is the
 operator's; it is not in the keep design.
 
 ```yaml
-# SHAPE ONLY — not proposed author words
+# SHAPE: spelling not ruled (R25)
 drinking-contest:
   clock: turn                      # wants everyone at once: see below
   steps:
@@ -235,7 +240,7 @@ drinking-contest:
 A strike at a target outside a fight, from a finite shared supply.
 
 ```yaml
-# SHAPE ONLY — not proposed author words
+# SHAPE: spelling not ruled (R25)
 food-fight:
   clock: turn                      # placeholder: a turn clock, or the world's own clock
   source:
@@ -273,14 +278,15 @@ food-fight:
   or a harmless on-hit condition; the rulebook decides.
 - Choosing a target is the world's (reach, sight, who is in the hall); the
   base game has no heading for a target, and should not.
-- Which clock: a turn clock with rounds, or the world's own clock where
-  everyone reacts at once. Free roam has no rounds, and the keep wants the
-  fight brief and lively.
+- The game runs on its own clock, off the world's (design R13). Whether that
+  clock is a turn clock with rounds, or one where everyone throws at once
+  (a missing tool, design R16), is the food fight's story to settle; the keep
+  wants it brief and lively.
 - Repeat hits versus unique targets, ties and the title are the author's and
   not settled in the keep design.
 - The supply paying a throw's cost means the game in progress is a second
-  budget at the door, as an item's uses are; that is design R18's
-  recommendation, not built.
+  budget at the door, as an item's uses are; Lady's Favor's palm uses are
+  the first such pool the plan builds.
 
 ## Where the step words fail, honestly
 

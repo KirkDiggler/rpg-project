@@ -10,9 +10,10 @@ statuses for rules that listen while a move resolves, the rulebook for a
 character's roll, `play/record` for the story, and the one door for NPCs
 ([one-door](../one-door/design.md)). They introduce no second turn order, no
 second way to pay, no second way to ask an NPC, and no game written as its own
-code. [The design](design.md) states R1–R23; the four games written in one
-shape are in [lineup.md](lineup.md). Module homes below are **proposals**
-(design R22), not settled.
+code. [The design](design.md) states R1–R26; the four games written in one
+shape are in [lineup.md](lineup.md); the slices that build it are in
+[plan.md](plan.md). The author writes the game as data (R12), and the module
+homes below are the lead's call (R22).
 
 ## Component shape
 
@@ -39,8 +40,8 @@ flowchart TB
     Sh[Sheets: coin, hit points]
   end
   subgraph Leaves[play/*]
-    B[play/game: the base game, proposed]
-    K[play/pieces: the kit, proposed]
+    B[play/game: the base game]
+    K[play/pieces: the kit]
     Ck[play/clock: Turn]
     R[play/record]
   end
@@ -68,14 +69,15 @@ NPC's answer comes back as the same move a player would send.
 
 | Component | Owns | Input → output |
 |---|---|---|
-| `play/game` (proposed) | A game's definition as data (steps, moves offered per step, scores, end test, winner rule, tie rule) and a game in progress (the current step, the scores, who is still in) | `Start`, `Offered(player, whose go)`, `Apply(move, player)`, `Settle` → milestones, scores, `done`, winners and payouts as values; `ToData`/`Load` |
-| `play/pieces` (proposed) | Pieces (face, value, marks), sources (die, deck, supply), places with a seeing rule, the five piece verbs, combining | `Roll`, `Deal`, `Move`, `Turn`, `Reveal` with faces handed in → milestones; `ViewFor(viewer)` → only what that viewer's places show; `Combine(place, rule)` → a total or a rank |
+| `play/game` | The base half of an authored game's definition (steps in the closed words, moves with their `when` tests, uses and ask keys, scores, winner and tie rules) and a game in progress (scores, who is still in, an open ask) | `Check(definition)` → refused by name outside the closed words; `Offered`, `Apply` → milestones, or a value that waits on an ask named by an opaque key; `Answer(key, plain result)`; `Settle` → winners and shares as values; `ToData`/`Load` |
+| `play/pieces` | The kit half: pieces (face, value, marks), sources, places with a seeing rule and a shown-after time, the piece verbs, combining | `Roll`, `Move`, `Turn`, `Reveal` with faces and the time handed in → milestones; `ViewFor(viewer)` → only what that viewer's places show; `Sum(player, place)` → a total. Deal, draw, patterns and best subset wait for the game that brings them |
 | `play/clock` | Whose go, rounds, membership | `SetOrder`, `End`, `Transfer` → milestones (unchanged) |
-| The game composition (today `tableplay`) | Holding one game in progress, its clock and its places together; seat eligibility (who covers the stake, who cannot act); building each step's audience and view | A seat's move or an NPC's answer → the door, then the leaves → `Steps`, the new data, wallet changes as values |
+| The game composition (`tableplay`) | Holding one game in progress, its clock and its places together; joining each move's name to its piece verbs; turning an ask key into the rulebook's roll through its `Checker`; seat eligibility (who can pay the stake, who cannot act); building each step's audience and view; the moves each seat may make now | A seat's move or an NPC's answer → the door, then the leaves → `Steps`, the new data, payouts as values |
 | The game's sender (today `tableplay` words) | Its moments, notices and answers, their legality and words (one-door R2) | A step → a moment on each NPC seat; an answer → a move |
 | Grants (rulebook) | Which moves taking part gives a creature, beside `character.GrantedAbility` and `monster.GrantedAbility` | A seat and the game in progress → the move's description and its cost, naming the game's pools |
-| `resolution` (the door) | Charging a move's cost, with the game in progress as a second budget (`Input.Budget`); `RollSkill`, `NewSave`, `NewStrike` for a character's roll | A cost and a payer → paid or refused before anything changes; an ask → a total or an outcome |
+| `resolution` (the door) | Charging a move's cost, coin included, with the game in progress as a second budget; `RollSkill`, `NewSave`, `NewStrike` for a character's roll | A cost and a payer → paid or refused before anything changes; an ask → a plain total or outcome |
 | Statuses (rulebook) | A rule that listens while a move resolves: "watching" puts the same seat's palm roll at disadvantage | A move resolving on the chain → a modifier with its source |
+| Sheets (`character`, `monster`) | Coin, in copper, answered as a keyed pool the door charges (R18, the lead's call); a guard's purse lives on his sheet | A pool key → coins left; a spend → the wallet lowered |
 | `session` | Binding the member and the server's time, the run's dice, saving the run, the record's audience | `TableMoveInput` → the game as this viewer sees it, and what was saved and told |
 | rpg-api | Orchestrating by key, the one conversion to protos | `TableMoveRequest` → `TableMoveResponse` |
 | rpg-dnd5e-web | Rendering the game and the moves offered | `GameTable` → the screen; a click → a move's name and picks |
@@ -83,7 +85,11 @@ NPC's answer comes back as the same move a player would send.
 **The refusals:**
 
 - `play/game` does not roll, does not know a die, coin, a skill or an NPC,
-  and does not hold a clock. Whose go arrives as an input (R2, R22).
+  and does not hold a clock. Whose go arrives as an input (R2, R22). It
+  imports nothing from the rulebook; a roll it needs is an opaque key it
+  waits on, and the plain result comes back to it (R24).
+- The site check does not let a word outside the closed list through, and
+  never drops one: it refuses it by name (R12, R20).
 - `play/pieces` does not decide whose go it is, what a move costs, or who
   wins. It moves pieces when told and says what each viewer may see (R3, R5).
 - A place does not widen for a viewer who asks. A view is built from the
@@ -123,7 +129,7 @@ Ana and a guard sit at the mess hall table. It is Ana's go.
 6. **Who sees it.** The cup's rule shows faces to its owner only. Ana's view
    holds five faces; every other seat's view holds "a cup is down"; the
    record holds the whole truth with an audience of Ana alone.
-7. **Show and keep.** After the beat (design R17), `show` reveals the cup into
+7. **Show and keep.** After the beat (R17), `show` reveals the cup into
    showing, seen by everyone. Ana keeps the "3" and the "1": `move` takes the
    two picks into kept and returns the rest to unrolled. Combining adds the
    values in kept: 0 + 1 = 1. Her turn is not over: `turns` ends it only when
@@ -138,7 +144,7 @@ Ana and a guard sit at the mess hall table. It is Ana's go.
 9. **Settle.** When every seat still in holds five kept, the base game's end
    test holds. The winner rule reads each seat's combined total, lowest wins;
    a tie splits the pot and the remainder is the carry. The payout leaves as
-   values; the host moves the coins (design R19).
+   values; the host moves the coins (R19).
 10. **To the screen.** The session builds the game as each viewer sees it;
     rpg-api converts it once to `GameTable` (`TableHandSeat.kept` as faces,
     `total` as the server computed it); the web draws the dice and the total.
@@ -191,25 +197,28 @@ the mistake ADR-0048 rules out for an item's uses.
 
 | Decision | Benefit | Cost / boundary | Not taken |
 |---|---|---|---|
-| Games are configured, never written (R1) | A new game adds data, a kit component or a rulebook ask, never a new engine | Each game the shape cannot hold waits for a named tool (the author and the kit pay) | A custom package per game, as the dice table is today |
-| Two layers, pieces outside the base (R2, R3) | Half the keep's games carry no pieces they do not use | Two leaves to join; the composition carries between them (design R22) | Pieces in the base game |
-| Whose go is a clock's (R1) | A gambler pulled into a fight follows the clock's one-membership rule | A creature is on one clock at a time, so a seat is either a transfer off the world's clock or not the creature itself (design R13); a fold needs "out of the hand, still seated" | The table's own active index |
-| Every move through the door, free ones included (R1, R6) | A player's and an NPC's move are one path; costs, statuses and grants apply alike | The door must charge coin and accept a game's pools (design R18); each move pays a Resolve | A free side path for moves with no cost |
+| The author writes the game as data, never as code (R1, R12) | A new game adds data, a kit component or a rulebook ask, never a new engine | The author writes every piece, place, step and move; each game the closed words cannot hold waits for a named tool (the author and the kit pay) | A custom package per game, as the dice table is today; a named built-in game with only its numbers set |
+| Two layers, pieces outside the base (R2, R3) | Half the keep's games carry no pieces they do not use | Two leaves to join; the composition carries between them (R22) | Pieces in the base game |
+| Whose go is a clock's, and a seat is a transfer (R1, R13) | A gambler pulled into a fight follows the clock's one-membership rule, as a fighter does | A seated creature is off the world's clock while the game runs; a fold needs "out of the hand, still seated" | The table's own active index; a seat that is not the creature |
+| Every move through the door, free ones included (R1, R6) | A player's and an NPC's move are one path; costs, statuses and grants apply alike | The door charges coin as a keyed pool on the payer's sheet (R18) and takes the game's pools as a second budget; each paid move is a call to the door | A free side path for moves with no cost |
 | Every face states its value (R4) | No game reads a default; a card and a die are the same shape | An author writes six values for a d6; an ace needs a second value or a pattern that says so | Faces that score their pip count unless told |
-| A cheat is a defined move from piece verbs (R5) | A new cheat is data; the web keys on a move, not on `kind: turn` | Every move needs verbs written out; today's rows and the web's keying change (design R14) | A cheat named by a bare kind |
-| Step words are a closed list (design R20) | No author writes a program; the studio can show every rule | Arithmetic and comparisons become named components; each new one is a toolkit change | An expression language in the site |
-| The game's moments are its own words (design R23) | Every NPC row written for the table stands | Each named game declares its moments | Generic moments the base game invents |
+| A cheat is a defined move from piece verbs (R5) | A new cheat is data; the web keys on a move, not on `kind: turn` | Every move needs verbs written out; the web stops keying on `kind: turn`; a row's words for it wait on R26 | A cheat named by a bare kind |
+| Step words are a closed list the site check enforces (R20) | No author writes a program; the studio can show every rule | Arithmetic and comparisons become named components; each new one is a toolkit change | An expression language in the site |
+| The game's moments are its own words (R23) | Every NPC row written for the table stands | Each game declares its moments | Generic moments the base game invents |
+| The game imports nothing from the rulebook (R24) | A game runs in any rulebook; a roll is a key and a number | Every roll a move needs is a round trip through the composition | The game calling the rulebook's checker itself |
 
 ## Edges
 
 - It does not build Hold'em, the drinking contest or the food fight; they are
   written on paper in [lineup.md](lineup.md) (R9).
-- It does not decide whether a puzzle shares the base game (design R15).
+- It does not decide whether a puzzle shares the base game (R15).
 - It does not build simultaneous rounds, a ballot, a group roll, an opposed
-  roll or a wall-clock countdown (design R16); the roll beat is carried
-  because Lady's Favor has it (design R17).
-- It does not decide what leaves a game (design R19) or how much of a game an
-  author writes (design R12).
+  roll or a wall-clock countdown (R16); the roll beat is carried because
+  Lady's Favor has it, as a rule of a place (R17).
+- Only the pot leaves Lady's Favor (R19); titles, remembered failures and
+  statuses wait for the game that brings them.
+- It does not settle the spelling of an author's words (R25) or of a row's
+  words for a cheat (R26).
 - It does not choose a target for a thrown pie; targets are the world's.
 - It does not move a game's state off one server's memory; that shortcut
   stands until release (R11).
@@ -226,7 +235,7 @@ the mistake ADR-0048 rules out for an item's uses.
   game's sender. No leaf changes.
 - **Hold'em's hand ranks.** A named pattern list in `play/pieces`'
   combining. The base game and the composition do not change; a face with
-  two values (the ace) is a kit decision (design R4 holds).
+  two values (the ace) is a kit decision (R4 holds).
 - **A new NPC answer at a table.** The game's sender alone (one-door
   "Where a change lands").
 
@@ -247,7 +256,7 @@ Toolkit paths are on rpg-toolkit `main`; `tp/` is
 | The clock | `play/clock/turn.go`, `tick.go`, `transfer.go`; how combat uses it: `rulebooks/dnd5e/encounter/clocks.go`, `dissolve.go` |
 | The paying door | `rulebooks/dnd5e/resolution/cost.go` (`Cost`), `resolve.go` (`Input.Budget`); `rulebooks/dnd5e/combat/spend_profile.go`, `pool_source.go` |
 | Grantors of moves today | `rulebooks/dnd5e/character/worn_items.go` (`GrantedAbility`), `rulebooks/dnd5e/monster/granted.go`; toolkit `docs/adr/0048-equipment-granted-abilities.md` |
-| Proposed leaves | `play/game`, `play/pieces` (not yet created; design R22) |
+| The new leaves | `play/game`, `play/pieces` (built by the plan's first slices; R22) |
 | The wire | rpg-api-protos `dnd5e/api/session/v1alpha2/table.proto`, `act.proto`; `v1alpha1/service.proto` (`TableMove`, `ListTables`) |
 | The API's one conversion | rpg-api `internal/handlers/dnd5e/session/tableconv/convert.go`, `v1alpha1/table_move.go` |
 | The screen | rpg-dnd5e-web `src/components/session/tables/` (`TablePanel`, `tableState.ts`) |
