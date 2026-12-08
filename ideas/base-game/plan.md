@@ -64,6 +64,7 @@ Merged on rpg-toolkit `main`:
 
 | S5b `tableplay` on `handplay` | rpg-toolkit#2870 | `rulebooks/dnd5e/v0.283.4` | Kept: the inputs and the refusal sentences; `rulesOf` builds the authored game from them. Added: `handplay.AddToScore` (a re-made watch roll is the game's score) and `ToDataBetweenHands` (no per-hand state saved between hands; `play/game` resets only at the next hand, rpg-toolkit#2872). The old shape is caught by a read-only `table` key. **The one accepted change in play:** a player who leaves or is unseated in a verb that goes on to play a guard is told nothing more and is not scored (the old table read the seats as they were at the start of the verb). |
 | S6 session pin | rpg-toolkit#2873 | `rulebooks/dnd5e/session/v0.275.2` | 15 test reads of the old table, one field rename, and one test made to play a real turn; no non-test code. |
+| S7a the Door and stakes | rpg-toolkit#2874 | `rulebooks/dnd5e/v0.283.5` | The `Door` gained `Holds` (each guard's coin, read once per verb, so step views show purses), and a Pay is provisional until the verb returns (the host applies it only on a nil error). A guard the Door refuses makes no turn. Guards' `Purses` left the table, and an old sitting with `purses` is refused by name. The differential ran 1000 seeds × 120 ops with 0 divergences. `session` does not compile against this tag (`DealInput.Wallets`); S8 catches it up. |
 
 Toolkit issues filed from the reviews: rpg-toolkit#2869 (`play/game` has no read of "is this player's go done", so `handplay` copies the Done tests), #2871 (a voided hand cannot be reached through any table verb; the void code is dead in real play), #2872 (`play/game` resets per-hand state only at the next hand, so `handplay` copies it for the save). rpg-api is being pinned to the rebuilt table now (`rulebooks/dnd5e` v0.283.4, `session` v0.275.2) as a playable checkpoint, ahead of S12.
 
@@ -73,6 +74,9 @@ Found while building them:
 - **A guard shows his roll at once, but S1 as merged refuses that inside the cup's wait.** A guard rolls under his cup and shows in the same verb (`tableplay/guard.go`), and the merged kit refuses taking pieces out of a place inside its wait. With the beat on the cup (R17), a guard's show is refused. Either the beat stays the table's rule on a player's own show (the cup's wait 0, R17 reversed for this game), or guards wait out the beat, which needs a wall-clock tool (R16). This is the lead's call, and it blocks S5b.
 - **The beat is ruled (A)** (rpg-project#1625): the cup's wait is 0 for Lady's Favor, the beat stays the table's rule on a player's own show, and guards show at once. Design R17's lead call is revised for this game.
 - **S5b keeps `tableplay`'s inputs.** `Game.Rules tablegame.Rules`, `Cheat` and the refusal sentinels stay, and S5b builds the authored game from them in `tableplay` (`rulesOf`). So session's non-test code compiles unchanged against S5b's tag, and S6 shrinks to a pin move plus five test lines that read the saved shape. S14 replaces the inputs with the authored rules. The golden hand's saved `data` moves and its `story` must not.
+- **rpg-api is pinned to the rebuilt table** as a playable checkpoint (rpg-api PR 1369: `rulebooks/dnd5e` v0.283.4, `session` v0.275.2), ahead of S12. It stays there until S8 brings `session` past S7a.
+- **S7b is cut again**, into S7b (offers, with the offered-is-accepted test) and S7c (a guard's watch and cheat on the player's path, and the second record leaving). Builders on this code have twice written tests after the code, so every brief from S7b on is built red then green in the history: each step is a `test(red):` commit with the failing line pasted, then the fix.
+- **S8 waits on the operator's ruling on rpg-project#1612 and on S4b**, and on the lead's call on a stored sitting (every saved sitting carries `purses`). The recommendation is to refuse it by name with a sentence that says to start a new run. A cut that lets S8 go before the ruling needs a second payment path for players, so it is not recommended.
 - **S7 is cut in two.** S7a is the `Door` seam, every stake at the game's pay wait, a cheat's use from the game's budget, and guard coin off the table. S7b is offers (with a test that what the table offers it accepts), a guard's moves through the player's path, and one record: `Watch`, `Turns` and `Turned` leave, the scores are the record, and the roll calculation `Worsen` needs stays as `WatchRolls`. Each is proved by the S5b reviewer's differential against the previous tag. Neither waits on S4b. `session` does not compile against S7a's tag; S8 is the slice that catches it up, and S8 waits on S4b.
 - **S5 is too large for one builder**, and is cut in two. S5a builds the game on the leaves inside an internal package, `tableplay/internal/handplay`, beside `tablegame`. A parity test there proves it emits `tablegame`'s events for the same hand. S5b swaps `tableplay`'s verbs onto it behind the same signatures. Each leaves `main` green with every existing `tableplay` test passing. The cut sits where the new code can be proved against the old before anything depends on it.
 - **Lessons every later brief carries:**
@@ -91,7 +95,7 @@ flowchart LR
   S3[S3 coin as a pool: merged] --> S4[S4 resolution.Pay: merged] --> S4b[S4b pools need no turn: on the operator's ruling] --> S8
   S5a[S5a handplay beside tablegame] --> S5b[S5b tableplay swapped onto handplay: after the guard-beat call]
   S5b --> S6[S6 session on the rebuilt table]
-  S5b --> S7a[S7a Door and stakes] --> S7b[S7b offers, guards, one record] --> S8
+  S5b --> S7a[S7a Door and stakes: merged] --> S7b[S7b offers] --> S7c[S7c guards on the player's path; one record] --> S8
   S3 --> S7
   S7 --> S8[S8 session: the table's door; guard coin on sheets]
   S6 --> S8
@@ -126,6 +130,7 @@ builder runs the module's whole suite locally and pastes the result.
 | S6 | toolkit `rulebooks/dnd5e/session` | unseen (the walk checks play unchanged) |
 | S7a | toolkit `rulebooks/dnd5e` (`tableplay`) | unseen |
 | S7b | toolkit `rulebooks/dnd5e` (`tableplay`) | unseen |
+| S7c | toolkit `rulebooks/dnd5e` (`tableplay`) | unseen |
 | S8 | toolkit `rulebooks/dnd5e/session` | unseen |
 | S9 | toolkit `encounter`, then `session` (scout first) | **seen**: a dealt-in player cannot walk until the hand ends |
 | S10 | toolkit `rulebooks/dnd5e`, `session` (scout first) | unseen |
