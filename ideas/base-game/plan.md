@@ -69,6 +69,21 @@ Merged on rpg-toolkit `main`:
 | S7b offers | rpg-toolkit#2875 | `rulebooks/dnd5e/v0.283.6` | `OfferedMove` carries `NotBefore`, the server instant a show is taken from; an offered move is accepted and a move not offered is refused, tested over seeds. |
 | S7c guards and one record | rpg-toolkit#2876 | `rulebooks/dnd5e/v0.283.7` | A guard's move is the player's move. The game's scores are the only record (`<name>-made` for a cheat made). `WatchRolls` keeps only the working `Worsen` needs. "Watching" is read from the game in one helper. |
 
+| S11a a cheat's dice and faces | rpg-toolkit#2877 | `rulebooks/dnd5e/v0.283.8` | A cheat's offer carries `Pieces` and `Faces`, from one rule, `turnTargets`. |
+| S4b pools need no turn | rpg-toolkit#2878 | `rulebooks/dnd5e/v0.283.9` | The operator's ruling 30 (design R29): a cost that names only pools is paid out of a fight. `movesNothing` now walks the struct too. |
+| S11 the wire | rpg-api-protos#476 | v0.1.310 | `TableMoveOffer`, `TableOffers` as `GameTable.offers = 13`, `as_of = 14`, enum `TableMoveSend`. Offers and `as_of` ride only on the two per-viewer answers, never on a step's table; a client re-reads its tables after a step. |
+
+**Nothing a player does reaches the new gate rule until S8 lands.** rpg-api still runs `rulebooks/dnd5e` v0.283.4. And a player's own abilities are stopped by the ability path's "not in combat" answer before the gate is asked (the reviewer of rpg-toolkit#2878), so the rule's first real caller is the table's Door.
+
+**A seated player in free roam has no lent round at the table.** The world clock lends a full round only to the verbs that act in the world (`session/worldround.go` `readyForClock`/`lendWorldRound`, called from `activate.go:200`, `attack.go:272`, `cast.go:305` and `offers.go`). No table verb lends one. So the Door sees a seated player as not in a fight, and pays his stake only because a stake names only coin (R29). A table cost that named an action would be refused, which is design R30.
+
+**S8 is cut in three:**
+- S8a: the session is the Door and runs on the newest table, proved by a differential against `session` v0.275.2;
+- S8b: what a player reads (coin words, every new refusal's sentence, the offers in the two per-viewer answers);
+- S8c: rpg-api and the stack, including S12b.
+
+S8a and S8b are unseen; S8c is seen.
+
 **The toolkit side of the table is done** as far as it goes without the operator. What waits on him:
 - the ruling on paying a pool outside a fight (rpg-project#1612), which unblocks S4b and then S8;
 - S9, a change to an ownership boundary (the encounter holds a game's clock, and the one door lets that game's moments through), with its two questions;

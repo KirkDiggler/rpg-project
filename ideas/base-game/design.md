@@ -180,6 +180,10 @@ The working sketch of the four games written in these headings is
 - A move's count of uses is a score of the game in progress (R5, R6).
 - What a move costs (an action, coin, a pie from the supply) is paid at the
   door and is not a score. Coin is paid at the door (R6, R18).
+- A cost that names only pools (coin, a game's uses, an item's charges) is
+  paid in a fight or out of one; a cost that names an action or a bonus action
+  is refused out of a fight (R29). A reaction and a turn's counted capacities
+  are refused out of a fight too (R30).
 - What a payment buys in the game, such as coins in the pot, is a score (R6).
 - What leaves a game leaves as values. For Lady's Favor that is the pot, and
   the host moves it to wallets (R19).
@@ -244,6 +248,8 @@ The working sketch of the four games written in these headings is
 | R24 | settled | The game component imports nothing from the rulebook; the rulebook imports it. A move that needs a character's roll names the ask by an opaque key, the game hands back a value saying it waits on it, the rulebook rolls and hands back a plain result, the game applies its own rule (rpg-project#851 ruling 29, the layering question) | KirkDiggler | 2026-12-08 |
 | R27 | settled | The base game runs its own steps: it keeps where the game is, offers only the current step's moves, moves on when a step's own test holds, and waits on a payment, a setup, an ask, the counts after a move or the totals at a settle as values; it holds no turn order and makes no payment (rpg-project#1610 review, finding A) | the lead, for the operator to overturn | 2026-12-08 |
 | R28 | settled | A game in progress has hands: the next hand resets what is marked per hand, the once-per-hand marks and the folds, and keeps every other score (rpg-project#1610 review, finding B) | the lead, for the operator to overturn | 2026-12-08 |
+| R29 | settled | A character may pay from pools outside of combat; payments of an action or a bonus action are still refused there (rpg-project#851 ruling 30; built by rpg-toolkit#2878, `SpendProfile.namesOnlyPools`) | KirkDiggler | 2026-12-08 |
+| R30 | settled | Out of a fight a reaction, a turn's counted capacities, a grant and a requirement stay refused like an action, because each is a turn's price; only a cost that names pools and nothing else is paid with no turn (rpg-project#851 ruling 30, the lead's reading) | the lead, for the operator to overturn | 2026-12-08 |
 | R25 | open — on the story | The spelling of the words an author writes for a game (Open 1) | — | — |
 | R26 | open — on the story | The exact words a row writes to use a cheat and read its uses left (Open 2) | — | — |
 
