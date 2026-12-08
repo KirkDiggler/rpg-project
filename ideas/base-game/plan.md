@@ -84,9 +84,10 @@ Merged on rpg-toolkit `main`:
 
 S8a and S8b are unseen; S8c is seen.
 
+**Since then (2026-12-08):** the resolution pin merged (rpg-toolkit#2879, `rulebooks/dnd5e/resolution/v0.99.2`), and S12a (rpg-api#1370, `dev` 2b8db8a9: protos v0.1.310 and `as_of`). S8a is in review (rpg-toolkit#2880). Ruling 31 (design R31) withdrew S9.
+
 **The toolkit side of the table is done** as far as it goes without the operator. What waits on him:
 - the ruling on paying a pool outside a fight (rpg-project#1612), which unblocks S4b and then S8;
-- S9, a change to an ownership boundary (the encounter holds a game's clock, and the one door lets that game's moments through), with its two questions;
 - the spelling of an author's words and a row's cheat words (R25, R26, [spelling.md](spelling.md)), which unblocks S14.
 
 S10 is deferred until a second game rule listens on a roll: a status would remove only one disadvantage source and keep the worsen path. S11a (which dice and faces a cheat may turn) and S11 (protos, with `as_of`) can go now. S12a (the server's now) can go now; S12b waits on S8. S13 waits on S12b to merge.
@@ -124,7 +125,7 @@ flowchart LR
   S3 --> S7
   S7 --> S8[S8 session: the table's door; guard coin on sheets]
   S6 --> S8
-  S8 --> S9[S9 seating is a transfer: scout first]
+  S8 --> S9[S9 withdrawn by ruling 31; a player's seat in a fight to be scoped]
   S8 --> S10[S10 watching is a status: scout first]
   S8 --> S11[S11 protos: moves offered] --> S12[S12 rpg-api] --> S13[S13 web renders offers]
   S12 --> S14[S14 an authored game in the site: waits on R25]
@@ -157,7 +158,7 @@ builder runs the module's whole suite locally and pastes the result.
 | S7b | toolkit `rulebooks/dnd5e` (`tableplay`) | unseen |
 | S7c | toolkit `rulebooks/dnd5e` (`tableplay`) | unseen |
 | S8 | toolkit `rulebooks/dnd5e/session` | unseen |
-| S9 | toolkit `encounter`, then `session` (scout first) | **seen**: a dealt-in player cannot walk until the hand ends |
+| S9 | withdrawn (ruling 31); a possible small slice for a player's seat in a fight, scoped after rpg-project#1616's review | — |
 | S10 | toolkit `rulebooks/dnd5e`, `session` (scout first) | unseen |
 | S11 | rpg-api-protos | unseen |
 | S12 | rpg-api | unseen |
@@ -173,7 +174,7 @@ merge after one independent review.
 
 | Requirement | Slices | Proof |
 |---|---|---|
-| R1 who is in is a clock | S5, S9 | S5 `TestTheTurnPassesByTheClock`; S9 `TestADealtInPlayerIsOffTheWorldClock` |
+| R1 who is in is a clock | S5a, S5b | S5a `TestTheTurnPassesByTheClock` |
 | R1 a listening rule is a status | S10 | S10 `TestWatchingIsAStatusThatPutsHisPalmAtDisadvantage` |
 | R2 base holds steps, moves, scores, end, winner, tie; values only | S2 | S2 suite; `TestTheModuleRequiresOnlyCore` |
 | R27 the base game runs its steps; every wait is a value | S2 amendment, S5a, S5b | S2 `TestLadysFavorPlaysThroughItsStepsAlone`, `TestAMoveOfAnotherStepIsNotOffered`; S5a or S5b `TestTheTableDrivesTheGamesSteps` |
@@ -185,7 +186,7 @@ merge after one independent review.
 | R7, R24 a character's roll is an ask by opaque key | S2, S5 | S2 `TestAMoveWithAnAskWaitsAndTheAnswerSetsTheScore`; S5a or S5b `TestWatchAsksTheCheckerThroughTheGamesKey` |
 | R11 web derives nothing | S11, S12, S13 | S13 `tableState.test.ts` "offers only what the server offered" |
 | R12, R20 the author writes the game in closed words, refused by name | S2, S14 | S2 `TestCheckRefusesAWordOutsideTheListByName`; S14 dialect tests |
-| R13 seating is a transfer off the world's clock | S9 | S9 tests named after the scout |
+| R31 a seated creature stays on the world's clock; an NPC is let go by being asked | S5b, S7c (as built) | the cannot-act tests (`tableplay/cannot_act_test.go`, `session/table_scenarios_test.go` `TestAGuardInAFightFoldsHisSeat`) |
 | R14 palm a move in the game, a row uses it by name | S5 | S5 `TestAGuardRowThatTurnsUsesThePalmMove` (today's `turn: worst` rows unchanged) |
 | R17 the beat is a place rule, time handed in | S1, S5 | S1 `TestRevealBeforeShownAfterIsRefusedTooSoon`; existing cup tests stay green |
 | R18 coin at the door | S3, S4, S7, S8 | S3 `TestCoinIsAPoolTheWalletAnswers`; S4 `TestPayChargesCoinFromTheSheet`; S8 `TestAStakeIsPaidAtTheDoor` |
@@ -515,22 +516,15 @@ viewer's `Offered` holds another seat's), `TestAGuardsKeepGoesThroughTheSameMove
 **Tests:** `TestAStakeIsPaidAtTheDoor`, `TestAGuardsPurseIsOnHisSheetAtLaunch`, `TestAGuardsWinningsLandOnHisSheet`, `TestAPlayerWhoCannotCoverIsNotDealtIn` stays green; `TestAHandIsPlayedForCoins` stays green.
 **Verification:** session suite.
 
-### S9: seating is a transfer off the world's clock (scout first)
+### S9: withdrawn
 
-**Delivers:** R13.
-**Scout question (before an issue can name exact symbols):** In
-`rulebooks/dnd5e/encounter/clocks.go`, how does a member move between the
-world `Tick` and a `Turn` bubble (`clock.Transfer`, around the code that
-upholds R6), where are bubbles held in the encounter's data, and can the
-encounter hold a game's `Turn` keyed by table id as a third `ClockKind`, so
-that (a) the session seats a dealt-in creature by an encounter verb, (b)
-`ClockOf` answers the game for him, (c) a fight forming pulls a seated
-creature out by `Transfer`, and (d) settle, void, fold and leave transfer him
-back? The scout names the verbs, the data field, and whether S5's
-`HandData.Clock` moves into the encounter.
-**Behavior to build once scouted:** dealt in = transferred to the game's
-clock; back at settle, void, fold, leave; a player mid-hand who tries to walk
-is refused in words. Seen.
+Ruling 31 (design R31) keeps a seated creature on the world's clock and lets
+an NPC go of a hand by being asked, which the table already does. The
+seating slice as scoped (seating as a transfer, the encounter holding a
+game's clock, the one door opened to a game's moments) is withdrawn; none of
+it was built. What may replace it is a small slice for a player's seat when
+his character is pulled into a fight (design Open 5), scoped after the review
+of rpg-project#1616 reports what it observed.
 
 ### S10: watching is a status (scout first)
 
@@ -593,9 +587,8 @@ a dealt-in player cannot walk away mid-hand. Seen.
   S14 (translation deleted), S15 (module deleted), S13 (web derivation deleted).
 - The integration check exercising the real seam: rpg-api's table acceptance
   tests at S12, and S16 on the laptop stack.
-- Finding: S5a and S5b hold the game's clock in `SittingData` (`handplay.Data.Clock`)
-  so the table can move onto a clock before the encounter is scouted; S9 may
-  move it into the encounter. That is a known second touch, chosen so S5 does
-  not wait.
+- The game's clock lives in `SittingData` (`handplay.Data.Clock`), beside the
+  encounter's world clock; ruling 31 (design R31) keeps it there, and S9's move
+  into the encounter is withdrawn.
 </content>
 </invoke>

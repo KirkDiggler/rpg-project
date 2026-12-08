@@ -282,7 +282,7 @@ food-fight:
   or a harmless on-hit condition; the rulebook decides.
 - Choosing a target is the world's (reach, sight, who is in the hall); the
   base game has no heading for a target, and should not.
-- The game runs on its own clock, off the world's (design R13). Whether that
+- The game runs on its own clock, beside the world's (design R31). Whether that
   clock is a turn clock with rounds, or one where everyone throws at once
   (a missing tool, design R16), is the food fight's story to settle; the keep
   wants it brief and lively.

@@ -31,7 +31,7 @@ flowchart TB
     Comp --> Grants --> Door
     Door --> Status
     Door -->|charges| Sheet
-    Comp -->|whose go; a seat is a transfer off the world's clock| Clock
+    Comp -->|whose go: the game's turn clock, beside the world's| Clock
     Comp -->|the move, once paid| Base
     Comp -->|its piece verbs, once paid| Kit
     Base -->|waits on an ask, named by an opaque key| Comp
@@ -129,9 +129,16 @@ The working sketch of the four games written in these headings is
   keeps no turn order of its own (R1).
 - The composition holds the game's clock and hands the base game whose go it
   is, as a caller hands a clock its order.
-- A creature who joins a game's clock leaves the world's clock while the game
-  runs, as in a fight. Seating is a transfer, and leaving is the transfer
-  back (R13; clock R6).
+- A creature at a game is on the game's turn clock for whose go it is and
+  stays on the world's clock, so both the game and the world can land events
+  and what he learns on him (R31).
+- A fight still moves a creature off the world's clock. An NPC seat whose
+  creature cannot act (down, or in a fight) is let go because the table asks
+  him: he is not dealt in, and he folds mid-hand (R31; one-door "The table as
+  a sender").
+- An earlier cut had a seated creature leave the world's clock, as in a
+  fight; the operator's ruling 31 moved it, because being reachable by both
+  clocks is wanted.
 
 ### Pieces
 
@@ -234,7 +241,8 @@ The working sketch of the four games written in these headings is
 | R10 | settled | Order after this story: a saving-throw game, then the food fight or a puzzle, then cards (rpg-project#851 ruling 28) | KirkDiggler | 2026-12-08 |
 | R11 | settled | Standing constraints: server authoritative, never trust the client; the web renders protos and derives nothing; the API never builds game content; one instance holding state in memory is a shortcut to do properly before release (rpg-project#851; rpg-project CLAUDE.md) | KirkDiggler | standing, restated 2026-12-05 |
 | R12 | settled | The author writes the game: its pieces, places, steps, moves, scores, end and winner. A game belongs to the world and starts out written on the site. Overturns the recommendation of a named game with only its numbers set (rpg-project#851 ruling 29). The spelling of the words is R25 | KirkDiggler | 2026-12-08 |
-| R13 | settled | A creature who joins a game's clock leaves the world's clock while the game runs, as in a fight; a hand at a table is off the world's clock (rpg-project#851 ruling 29; answers question 2 on rpg-project#1602) | KirkDiggler | 2026-12-08 |
+| R13 | superseded | A creature who joins a game's clock leaves the world's clock while the game runs, as in a fight (rpg-project#851 ruling 29). Replaced by R31 | KirkDiggler | 2026-12-08 |
+| R31 | settled | A creature at a game is on the game's clock and the world's clock at once, and that is wanted: both can land events and what he learns on him. An NPC is let go of a table's play by being asked (down or in a fight, he cannot act, is not dealt in, folds mid-hand), as the design and not a stopgap. Amends the clock's one-clock rule (rpg-toolkit#2881) (rpg-project#851 ruling 31) | KirkDiggler | 2026-12-08 |
 | R14 | settled | `palm` is a move defined in the game, and what it does is change a piece; a row uses it by the game's name for it (rpg-project#851 ruling 29). The exact words a row writes are R26 | KirkDiggler | 2026-12-08 |
 | R15 | deferred-until-the-base-game-exists | Whether a puzzle shares the base game (rpg-project#851 ruling 28) | KirkDiggler | 2026-12-08 |
 | R16 | deferred-until-the-game-that-brings-each | The missing tools, named and not built here: rounds where everyone acts at once, a ballot, a group roll, an opposed roll, a wall-clock countdown (rpg-project#1605, calls the lead is proceeding on) | the lead, for the operator to overturn | 2026-12-08 |
@@ -273,5 +281,10 @@ The working sketch of the four games written in these headings is
    the catch, which today is a one-off comparison inside the table), and a
    wall-clock countdown. Each is built by the game that brings it; this is a
    list, not a question.
+5. **A player's seat when his character is pulled into a fight (R31).** A
+   fight takes a creature off the world's clock. An NPC seat is asked and
+   lets go; a player is not asked. Whether the table lets go of a player the
+   same way is watched in the review of rpg-project#1616 and scoped after it
+   reports.
 </content>
 </invoke>
