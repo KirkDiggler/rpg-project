@@ -60,11 +60,14 @@ Merged on rpg-toolkit `main`:
 | S2 `play/game` and its amendment | rpg-toolkit#2865 | `play/game/v0.1.0` | It runs its steps and hands (R27, R28). When nobody is still in, the hand ends at once. A repeat that cannot go on goes to the hand wait (`RepeatCouldNotGoOn`). Counts apply only to the step they were handed in for. `Check` refuses: a turns or round step with no on-turn move; a settle with no winner or tie rule; a per-player `Into` or `From`; a repeat `Until` other than players-left or a shared reaches. `Offered` lists nothing while an ask is open. A sitting-out player keeps carried scores (`Seated` in the save). A missing count in `Advance` is `ErrInvalidData`. |
 | S3 coin as a pool | rpg-toolkit#2866 | `rulebooks/dnd5e/v0.283.2` | `combat.CoinPool`. A monster's wallet is `omitzero`. `poolLeftIn` is shared by the live sheet and the read-only ledger. |
 | S4 `resolution.Pay` | rpg-toolkit#2867 | `rulebooks/dnd5e/resolution/v0.99.1` | `PayOutput.UsedUp`; `checkBudgetHasCost` is shared. |
+| S5a `handplay` | rpg-toolkit#2868 | `rulebooks/dnd5e/v0.283.3` | Added in review: the pot verbs `AddToPot`, `TakeFromPot` and `CallOff{Stake}`, so S5b can carry a fine, an award and a call-off; a viewer-scoped `ViewFor` over `pieces.ViewFor` with a widening test (`TestNoViewIsWiderThanItsPlace`); `Check` refuses a `setup` step; a seat that has only paid is not done; a ready hand shows nothing rolled; `TestSeededHandsMatchTablegame` (250 seeds) beside the parity test. `handplay` re-implements the game's Done tests because `play/game` has no read of "is this player's go done": filed as rpg-toolkit#2869. |
 
 Found while building them:
 
 - **Combat's gate refuses every non-free payment from a sheet with no action economy** (`combat/gate.go`, `!l.InCombat()`). So a seated player who is not in a fight cannot pay a stake. It is with the operator on rpg-project#1612. The lead recommends option (a): a cost that names only pools needs no turn. That is S4b, filed only on that ruling. S8 waits on it; S7 does not.
 - **A guard shows his roll at once, but S1 as merged refuses that inside the cup's wait.** A guard rolls under his cup and shows in the same verb (`tableplay/guard.go`), and the merged kit refuses taking pieces out of a place inside its wait. With the beat on the cup (R17), a guard's show is refused. Either the beat stays the table's rule on a player's own show (the cup's wait 0, R17 reversed for this game), or guards wait out the beat, which needs a wall-clock tool (R16). This is the lead's call, and it blocks S5b.
+- **The beat is ruled (A)** (rpg-project#1625): the cup's wait is 0 for Lady's Favor, the beat stays the table's rule on a player's own show, and guards show at once. Design R17's lead call is revised for this game.
+- **S5b keeps `tableplay`'s inputs.** `Game.Rules tablegame.Rules`, `Cheat` and the refusal sentinels stay, and S5b builds the authored game from them in `tableplay` (`rulesOf`). So session's non-test code compiles unchanged against S5b's tag, and S6 shrinks to a pin move plus five test lines that read the saved shape. S14 replaces the inputs with the authored rules. The golden hand's saved `data` moves and its `story` must not.
 - **S5 is too large for one builder**, and is cut in two. S5a builds the game on the leaves inside an internal package, `tableplay/internal/handplay`, beside `tablegame`. A parity test there proves it emits `tablegame`'s events for the same hand. S5b swaps `tableplay`'s verbs onto it behind the same signatures. Each leaves `main` green with every existing `tableplay` test passing. The cut sits where the new code can be proved against the old before anything depends on it.
 - **Lessons every later brief carries:**
   - lint runs inside the module (`golangci-lint run ./...`; the root `make lint` does not reach nested modules);
@@ -407,10 +410,10 @@ It drives the game's waits, carries each move out with the kit's verbs, and pass
 **Tests:** `TestEventsMatchTablegameForTheSameHand` (parity, a tie on an odd pot included), `TestTheCarryIsThePotsRemainderAndJoinsTheNextHand`, `TestAMoveTheStepDoesNotOfferIsRefused`, `TestTheTurnPassesByTheClock`, `TestPalmTurnsAPieceInTheCupAndWaitsOnItsAsk`, `TestWatchWaitsOnPerception`, `TestAShowInsideTheBeatIsTooSoon`, `TestOneSeatLeftWinsTheWholePot`, `TestEveryoneFoldsVoidsTheHand`, `TestTheTableRoundTrips`, `TestTheModuleImportsNoRulebookRoll`, `TestLadysFavorRulesCheck`. No existing test changes.
 **Verification:** `go test -race -count=1 ./...` and `golangci-lint run ./...` in `rulebooks/dnd5e`.
 
-### S5b: tableplay runs on handplay behind the same verbs
+### S5b: tableplay runs on handplay behind the same verbs and the same inputs
 
 **Delivers:** R14, R21, R23, R27, R28 through `tableplay`'s own verbs.
-**Blocked by:** the lead's call on a guard's show inside the cup's wait (see "Where it stands").
+**Ruled:** (A) on the beat. The issue body (rpg-project#1625) is the contract; it supersedes the summary below where they differ: inputs kept, `SittingData.Table` becomes `Seats`, `Button` and `Play`, and the pot verbs are used for a fine, an award and a call-off.
 **Contract:**
 - `tableplay` exports aliases `GameRules = handplay.Rules`, `MoveVerbs`, `Verb` and the verb constants.
 - `Game{ID, Name, Rules GameRules, Slots, Cheats}` with `Cheat{Name, Skill}`.
@@ -425,7 +428,7 @@ It drives the game's waits, carries each move out with the kit's verbs, and pass
 
 **Delivers:** R21 through the real seam.
 **Owner:** rpg-toolkit `rulebooks/dnd5e/session`.
-**Prerequisites:** S5b's dnd5e tag. `gameOf` builds `tableplay.GameRules` (the alias; `session` cannot import `handplay`). Pin move first, alone.
+**Prerequisites:** S5b's dnd5e tag. A pin move first and alone, then five test lines that read `SittingData.Table`. `gameOf` is unchanged until S14.
 **Files:** `session/launch.go` (`gameOf` translates today's compiled words into `tableplay.Game`: six faces `{Name: "1".."6", Value: faceScores[i]}`, places, the steps of Lady's Favor as in S5 (open with Cost `stake` and Into `pot`; turns with its Moves, Done `kept holds 5`, Until `players-left 1`; settle From `pot`) and its moves, `palm` from `cheats`: `UsesPerHand > 0` gives `Uses: "palm-uses"` starting there, 0 gives no `Uses` and no limit); `session/table_move.go` (imports of `tablegame` removed); test fixtures; `go.mod`.
 **Behavior:** a translation of the site's current words, deleted by S14. Nothing visible changes.
 **Tests:** every `session/table_*_test.go` stays green except `TestASittingSavedWithTheOldTurnedListLoadsAndPlaysOn`, deleted with the old shape; new `TestGameOfStatesEveryFacesValue`.
