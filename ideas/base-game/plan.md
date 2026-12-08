@@ -170,7 +170,7 @@ builder runs the module's whole suite locally and pastes the result.
 Seen slices wait for the operator's look on :3030 before merge; unseen slices
 merge after one independent review.
 
-## Laws this work leans on
+## Rules this work leans on, and what each assumed
 
 A trial for rpg-project#1633: for each seam the remaining work touches (S8b, S8c, S13, S14, S15, a player's seat in a fight, the playtest, and the next two games), the piece's own law, read from its own code and docs at rpg-toolkit `main` fac4f7e3, rpg-api-protos v0.1.310 and rpg-project `main`.
 
