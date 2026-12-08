@@ -1,55 +1,49 @@
 # Watching before your go
 
-A working document for the operator's ruling (story rpg-project#1605). It is not a rule. It answers his finding from play on 2026-12-08: he can only watch on his own turn, and he wants to watch before it.
+A working document for the operator's ruling (story rpg-project#1605). It is not a rule.
 
-## What the code does (rpg-toolkit `main`, rpg-dnd5e-web `dev`)
+## Recommendation and the one question
 
-- **The table's rule allows a watch at any time, once a hand.** `watch` is `OncePerHand` and not `OnTurn` (`tableplay/definition.go:97`). The web offers Watch whenever a hand is open, the viewer is in it, and he is not yet watching (`tableState.ts:113`). Neither ties it to the turn.
-- **Guards play inline, inside a player's verb.** Every verb that can pass the turn ends in `finish`, which plays the guards on while a guard is the seat to act (`tableplay/guard.go:94-96,103`). Its callers are `Deal` (`moves.go:165`), `Keep` (`moves.go:315`), `Leave` (`sitting.go:434`) and `FoldSeat` (`tools.go:106`). Play order is the dealt seats from the button (`moves.go:457`).
-- **A watch counts only for a cheat made after it.** At a cheat, `compare` scores each other seat by its watch if it is watching then, and otherwise by its passive Perception (`tableplay/watch.go:273-294`).
-- **A correction to the lead's reading: a guard has no earlier chance either.** A guard answers `watch` at `dealt`, told at the start of his own go (`guard.go:103-106`). `dealing`, told before stakes, only asks whether he can act; it does not pick (`moves.go:120`, `asks` false; one-door design "The table's moments"). So a guard, like a player, first watches at his own go.
+**Recommended: (f), guards wait under the cup as players do.** It is the only option that lets him watch mid-hand ("I see a lot of 3s, so I start watching"). A guard decides to palm only after his cup's wait, so a watch clicked during the wait catches it. It also gives a pause at the start of the hand, because the first guard's first roll waits too. Add (a) beside it so Watch is offered between hands.
 
-## 1. When the player first gets control (three seats: guard-1, guard-2, then ana, in table order)
-
-| Button | Order | When ana first gets an answer | Already played and possibly cheated |
-|---|---|---|---|
-| guard-1 | g1, g2, ana | at her `Deal`'s answer | g1 and g2, both inside the `Deal` |
-| guard-2 | g2, ana, g1 | at her `Deal`'s answer | g2; g1 plays inside her last `Keep` |
-| ana | ana, g1, g2 | at her `Deal`'s answer, her go first | nobody; g1 and g2 play inside her last `Keep` |
-
-**Only with the button on ana** can she watch before both guards cheat. With guard-2's button she can watch before g1 only. And because the guards after her play inside her own last keep, the hand is often settled the moment her go ends. So Watch is on her screen only while her own go runs: what the operator saw.
-
-## 2. What the pieces could carry
-
-- **The game's steps:** a `round` step before `turns`, in which every player may make one move, would be a pause each hand that every player must end (the stall below).
-- **The game's offers:** a move offered between hands that takes effect at the next deal. Nothing waits.
-- **The `dealing` moment:** it is told to NPC seats before stakes. If it could pick, a guard's machine could answer `watch` there too, and so could a player's standing choice.
-- **`play/interrupt`:** it asks a creature and waits for an answer. That is the right tool for (b), and it brings the stall with it.
-- **The deal's input:** only the dealer is heard. Other seats' choices have to be stored before the deal.
-
-## 3. Ways to give a player the chance
-
-| Way | One hand walked through it | Cost | Plays the same otherwise? Doors |
-|---|---|---|---|
-| **(a) Watch the next hand, chosen between hands.** `watch` is offered between hands, means "watch the next hand", and is rolled at the deal before anyone's go. `dealing` may pick `watch` for a guard too, so both have the same chance. | Between hands ana presses Watch. At the deal her Perception is rolled first, so g1's palm inside the same `Deal` is compared with her watch. | Small. `tableplay`: one stored list of who watches next (cleared at the deal) and a roll at the deal. The `dealing` moment becomes a picking one (a one-door word change). Session and web: no new move kind (`watch` reused); the web keeps rendering offers. | Yes. The dice draw order changes at a deal only when someone chose to watch. Doors stay open. |
-| **(b) The deal waits for every player to say watch or pass** before the first go. | After stakes, the hand waits; ana and bob each answer; then g1 goes. | Medium to large: a new wait in the game, a player who never answers stalls everyone (a deadline is the missing wall-clock tool), and every hand gains a click per player. | Pace changes visibly. |
-| **(c) Guards no longer play inline:** each guard's go is its own step in time. | g1 rolls, the cup sits for the beat, ana may watch, then g1 shows. | Large: a server-side scheduler (the wall-clock tool), and guards waiting out the beat (the open "guards wait like players" option). | Pace and screen change. It opens spectator drama, and it is the long-term shape. |
-| **(d) A watch looks back over the hand.** A watch made later is compared with cheats already made this hand. | Ana watches on her go and may catch g1's earlier palm. | Small, but it changes the rule: noticing a cheat after it happened is not watching for it. | It changes what a catch means. |
-
-## 4. The same gap elsewhere
-
-The cheat has no gap: a palm turns a die under your own cup, which is filled only on your own go. `sit_out` and `leave` are allowed any time, but timing does not matter for them. Watch is the only any-time move whose timing matters.
-
-## 5. Recommendation and the question
-
-**Recommendation: (a).** It is small, it waits on nobody, it gives a guard the same chance through `dealing`, and it keeps (c) open for later.
-
-**The question for the operator:**
+**His question:**
 
 | Before | After |
 |---|---|
-| Watch shows only on your own go; anyone ahead of you may already have cheated | Between hands, "Watch the next hand" is shown; your watch is rolled at the deal, before anyone plays |
+| A guard rolls, palms and shows at once, inside your move; you never see his cup | A guard's roll sits under his cup for the beat, like yours; you can watch while it sits, and a palm he makes after that is caught by your watch |
 
-Also his: once, or standing? (a) as "watch the next hand" each hand, or "watch every hand until I stop" as a standing choice like sitting out.
+This reverses the lead's earlier ruling (A), that a guard shows at once (rpg-project#1625).
+
+## The two new options
+
+| | (e) A pause when a hand starts | (f) Guards wait under the cup |
+|---|---|---|
+| **What he sees** | After stakes, a few seconds (the author's number) when nobody plays, and Watch is offered to everyone. Then the hand plays as today. | Each guard's roll sits under a cup for the beat, then shows. Watch is offered all the while. A hand takes longer: about seats × rolls × beat, roughly 2 guards × 3 rolls × 3 s ≈ 18 s more. |
+| **Mid-hand watching** | No: after the pause the guards play inline again. | Yes, at every guard roll. |
+| **What exists** | The cup's wait: `Cup.RolledAt` plus the beat, judged on the server's time; `OfferedMove.NotBefore` (`tableplay/view.go`); the web sends Show by itself when the wait ends (`useCupShow`). | The game already holds a go across moves (it holds a player's). Only `tableplay` assumes a guard's go is whole: `playOn` loops roll, cup, `rolled`, palm, show, keep in one verb (`tableplay/guard.go:113-205`), pinned by `cup_test.go:213` `TestAGuardRollsAndShowsAtOnce`. |
+| **What changes** | `tableplay`: a stored "hand starts at" time; no go before it. A **nudge** move that plays on once the time has passed. Session and wire: a new move kind. Web: send the nudge when the wait ends, as Show is sent. | `tableplay`: a guard's go held across moves (which guard, which roll), the nudge move, and a guard's `rolled` moment asked after his wait, not at the roll. Session, wire, web: the same nudge as (e). The one-door moments keep their order (`dealt`, then each roll and `rolled`), only later in time. |
+| **The nudge** | Any seated client may send it. The first one plays on; a second finds nothing due and is answered with no change (not a refusal). With no client open the hand sits until someone acts, as a cup does today. | The same. |
+| **What could go wrong** | Every hand gains a pause. A pause the author sets to 0 is today's play. | Pinned tests move on purpose: `TestAGuardRollsAndShowsAtOnce`, and the draw-order pins (the golden hand, `TestTheOrderOfDrawsIsFixed`, "the pick is the sixth draw"). The draws keep their order but move into later moves. Hands get slower. |
+| **A fight (ruling 32)** | The call-off clears the stored start time with the hand. | The call-off clears the guard's go in progress and his cup, unseen, as it already clears a player's cup. |
+| **A failed move changes nothing** | Holds: the nudge is a move like any other. | Holds, the same. |
+| **Doors** | Open. | Open, and it makes spectating richer (a guard's cup on screen). |
+
+**Do (e) and (f) need each other?** No. (f) alone gives a pause at every guard's roll, the first included. (e) adds only a pause before a hand in which the player goes first, where it is not needed.
+
+**"Always available":** between hands Watch is not offered today; offers then are `deal`, `sit_out`/`sit_in` and `leave`. That is option (a) below, and it is small.
+
+**What to build first:**
+1. The nudge move (toolkit, wire, web).
+2. Then (f) in `tableplay`, with its pinned tests re-recorded on purpose.
+3. Then (a).
+
+## The earlier options (in short)
+
+| Option | Cost | Note |
+|---|---|---|
+| (a) Watch the next hand, chosen between hands, rolled at the deal | Small | Keep it beside (f) so Watch is always offered |
+| (b) The deal waits for every player | Medium | A stall without a deadline |
+| (c) Guards step in time by a server scheduler | Large | (f) gets the same with a client nudge instead |
+| (d) A watch looks back over the hand | Small | It changes what a catch means |
 
 — mini-game agent (opus), on behalf of KirkDiggler
