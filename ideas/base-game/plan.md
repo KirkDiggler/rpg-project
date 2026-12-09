@@ -88,6 +88,8 @@ S8a and S8b are unseen; S8c is seen.
 
 **Ruling 32 (design R32):** a fight breaking out at a table calls the hand off for everyone, with refunds, and no hand is dealt while it lasts. It replaces the four-part question in `seat-in-a-fight.md`. S8a merged (rpg-toolkit#2880).
 
+**Ruling 33 (design R33):** the pause under the cup is for every seat, which reverses ruling (A) (R34, superseded). It is built as S18a–S18f.
+
 **The toolkit side of the table is done** as far as it goes without the operator. What waits on him:
 - the ruling on paying a pool outside a fight (rpg-project#1612), which unblocks S4b and then S8;
 - the spelling of an author's words and a row's cheat words (R25, R26, [spelling.md](spelling.md)), which unblocks S14.
@@ -570,6 +572,23 @@ Re-scopes rpg-project#1617. It is built after S8b, and lives in `session` alone.
 - **The call-off.** In `commitAt`, beside `settleCheckWindows`, every table with an open hand and a seated creature in a fight is called off: every stake back as credits, the `called_off` step carrying the sentence, the cup unseen, the carry left in the pot, seats kept.
 - **No deal during the fight.** A deal is refused, and `deal` is not offered, while a seated creature is in a fight. This is asked fresh, with nothing stored.
 - **Doors left open:** the carry, no unseating, one hook for a later steal or refund. Seen.
+
+### S18: guards wait under the cup; watch any time (ruling 33)
+
+Six slices:
+1. **S18a** (toolkit `tableplay`): a guard's go is no longer played whole inside one move.
+   - His roll waits under his cup for the beat.
+   - `PlayOn`, offered with `NotBefore` to every seated member, carries the table on after the wait: his `rolled` moment, cheat, show and keep.
+   - A watch made during the wait counts, because the cheat and `compare` run only inside the `PlayOn` that follows.
+   - The `roll` notice becomes a game score.
+   - Draw-order pins are re-recorded, with `TestTheDrawsKeepTheirOrderAcrossTheNudges` proving the order holds.
+2. **S18b** (toolkit `session`): the `play_on` move.
+3. **S18c** (protos): `TABLE_MOVE_SEND_PLAY_ON` and `TablePlayOn`.
+4. **S18d** (web, seen): sends `play_on` when the wait ends, on the server's clock.
+5. **S18e** (rpg-api, seen): pins and the arm.
+6. **S18f** (toolkit, seen): Watch between hands means watch the next hand, rolled at the deal.
+
+**Deploy order:** protos, then web, then toolkit, then the API pin. An older web would leave a hand sitting at the first guard.
 
 ### S10: watching is a status (scout first)
 
