@@ -52,6 +52,24 @@ declares a seam (`Door`, beside today's `Checker`, `Teller`, `Roller`) and
 
 ## Where it stands (2026-12-08)
 
+**As of 2026-12-10** (the story's status table is the record: https://github.com/KirkDiggler/rpg-project/issues/1605):
+- **On the operator's stack:** Lady's Favor on the base game, through S18 and watching the next hand. rpg-api `dev` pins `rulebooks/dnd5e` v0.284.0 and session v0.276.0 (rpg-api#1374).
+- **Merged since the last pass:**
+  - S8a (`session/v0.275.3`) and S8b (`v0.275.4`); S8c (rpg-api#1371); S12 (rpg-api#1370); S13 (web#1566);
+  - S17 (rpg-toolkit#2883, rpg-api#1372);
+  - S18a (`rulebooks/dnd5e/v0.283.10`), S18b (`session/v0.275.6`), S18c (protos#478), S18d (web#1567), S18e (rpg-api#1373), S18f toolkit (`rulebooks/dnd5e/v0.284.0`, `session/v0.276.0`), S18g (`session/v0.275.7`);
+  - S19a (`resolution/v0.100.0`), S19b (`play/game/v0.2.0`), S19b2 (`play/game/v0.3.0`), S19c (`rulebooks/dnd5e/v0.285.0`), S19d (`v0.285.1`), S19e (`session/v0.276.1`);
+  - the blessed-payer fix (rpg-toolkit#2899, `resolution/v0.100.1`; its session half, rpg-toolkit#2898, is open).
+- **Toolkit only, for the carry-out batch:** the drinking contest, S19a to S19e.
+- **Open:**
+  - S10 (deferred);
+  - S14 (waits on spelling, R25);
+  - S15;
+  - the playtest (S16);
+  - S18f's remainder (a newcomer between hands);
+  - S19f (held for the requests ruling).
+- **Waiting on the operator:** a go on `requests.md` (ruling 35, shape only).
+
 Merged on rpg-toolkit `main`:
 
 | Slice | PR | Tag | Changed from this plan in review, and why |
