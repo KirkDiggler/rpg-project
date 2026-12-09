@@ -590,6 +590,19 @@ Six slices:
 
 **Deploy order:** protos, then web, then toolkit, then the API pin. An older web would leave a hand sitting at the first guard.
 
+### S19: the drinking contest, toolkit only (ruling 34)
+
+See `drinking-contest.md` for the table of slices:
+- rpg-project#1642: S19a, `resolution.RollSave`;
+- rpg-project#1643: S19b, an ask's outcome and a raise;
+- rpg-project#1644: S19b2, seat between hands (S18f's newcomer gap);
+- rpg-project#1645: S19c, the hand engine without pieces;
+- rpg-project#1646: S19d, the table plays an authored pieceless game;
+- rpg-project#1647: S19e, the session's save and status;
+- rpg-project#1648: S19f, the contest through the session.
+
+S19a, S19b and S19b2 run in parallel; then S19c through S19f in order. The wire, server and screen follow in one carry-out batch before the playtest (rpg-project#1605, the operator's decision).
+
 ### S10: watching is a status (scout first)
 
 **Delivers:** R1 (a rule that listens is a status).

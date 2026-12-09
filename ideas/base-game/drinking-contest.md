@@ -70,17 +70,20 @@ drinking-contest:
 
 The carry-out batch then needs: the authored words (S14, spelling R25), a `drink` move on the wire, rpg-api's mapping, and the web's drink control with the save's result shown.
 
-## Questions for the operator
+## Ruled, and the slices
 
-1. **Does a failed save leave the drinker drunk after the contest?**
-   - (a) Out of the contest only. Walked: bob fails at DC 13 and is out; outside, he fights as before. Costs nothing new.
-   - (b) He also takes the site's `drunk` status (disadvantage on attacks until he rests). Walked: bob fails, is out, and his next fight has him swinging at disadvantage. Costs slice 5, a seam for a game to give a status.
-2. **When everyone still in fails in the same round:**
-   - (a) The pot stays and joins the next contest. This is today's base-game behaviour; it costs nothing.
-   - (b) They split it. Walked: ana and bob both fail at DC 14; each gets half. Costs a tie rule over "who was in at the last round".
-   - (c) One more round between them only. Costs a sudden-death step.
-3. **May an NPC stop drinking before he fails?**
-   - (a) No: he drinks until he fails.
-   - (b) Yes: his rows may answer `stop`. Walked: a cautious guard with three drinks in him answers `stop`, is out, and keeps his dignity. Costs one answer word in the table's sender (one-door), and the author's rows.
+**Ruling 34** (rpg-project#851): a game can give a status that lasts outside the game. The lead's calls, for the operator to overturn: when everyone still in fails the same round, the pot carries; an NPC quitting before he fails is left out for now.
+
+| Slice | Issue | Module | Needs | Tag used by |
+|---|---|---|---|---|
+| S19a `resolution.RollSave` | rpg-project#1642 | `resolution` | — | S19e |
+| S19b an ask puts its player out; a repeat raises a score | rpg-project#1643 | `play/game` | — | S19c |
+| S19b2 seat between hands; a game before its first hand (S18f's newcomer gap; not needed by the contest) | rpg-project#1644 | `play/game` | — | the S18f follow-up |
+| S19c the hand engine without pieces | rpg-project#1645 | `rulebooks/dnd5e` | S19b | S19d (same module) |
+| S19d the table plays an authored game; a drink is a save; a failed save asks for a status | rpg-project#1646 | `rulebooks/dnd5e` | S19c | S19e |
+| S19e the session rolls a table's save and gives its status as a line does | rpg-project#1647 | `session` | S19a, S19d | S19f |
+| S19f the contest through the real session | rpg-project#1648 | `session` | S19e | the carry-out batch |
+
+S19a, S19b and S19b2 can run in parallel. Then S19c, S19d, S19e and S19f run in that order.
 
 — mini-game agent (opus), on behalf of KirkDiggler
