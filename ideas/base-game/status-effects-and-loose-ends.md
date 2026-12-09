@@ -51,7 +51,7 @@ Key: **answered**, **changed** or **as is** by rulings 27-36 and the requests sh
 **Who is told what**
 - A d100 row before an NPC's reply in a player's log (https://github.com/KirkDiggler/rpg-project/issues/1607). As is. His.
 - An NPC's change of mood at a table is told to nobody (open question 11). As is; lead's call. His.
-- A status given has no record entry; the sheet alone shows it (`session/statuses.go`). As is. His, with "formalize".
+- A status given has no record entry naming it (see "Who hears of a given status" below). As is. His: question 2.
 - A player who leaves mid-hand is told nothing more (lead's call on https://github.com/KirkDiggler/rpg-project/issues/1605). As is. His.
 
 **An NPC's choices at a table**
@@ -93,9 +93,26 @@ Key: **answered**, **changed** or **as is** by rulings 27-36 and the requests sh
 - Retire `play/tablegame` (https://github.com/KirkDiggler/rpg-project/issues/1623). Ours.
 - The playtests (https://github.com/KirkDiggler/rpg-project/issues/1474, https://github.com/KirkDiggler/rpg-project/issues/1624). His look, owed.
 
+## Who hears of a given status (question 2, costed)
+
+**What is true today, reconciled.** No record entry names a status as given. What IS in the record: the line's landed row (the answer, told to whoever sees the speaker), which is what the giving came from; each act of a status that does something when given (words, a fade, a relocation) writes its own entry, through the encounter's verbs (`session/statuses.go`); a table's refused give is `status_refused`, record only, nobody told (`tableplay/steps.go:106`); a status timing out is a `status_lapsed` boundary (`encounter/turndriver.go:874`), which the rules end it on; I found no entry that tells anyone. By contrast an item or coin a row gives has `given`, told to the receiver alone (`encounter/beats.go:111`), and a spell's condition has `activation-result`. So "a status given" is the one giving with no entry of its own.
+
+Bob, an NPC, fails his third drink at the table and is given `drunk` (a status of the site: disadvantage on attacks, ends on rest).
+
+| | (a) As today | (b) Lands on his machine as a moment | (c) Written to the record, with an audience |
+|---|---|---|---|
+| **Bob** | His machine sees `drunk` the next time it steps: at a table, that is his next go (the table's next landing on him), not now | His machine steps at once on a `status_given` moment naming `drunk`: a guard `status:drunk` takes him to `loud`, and a row may answer it ("Hic!") | As (a); and every seat that sees him reads "Bob is drunk" |
+| **A player** | Sees it only on Bob's sheet | As (a), plus whatever Bob's answer says | Reads it in the log; with a note, the guards beside him could "know" it |
+| **An author can write** | `status:` in a guard or a row (ruling 37 adds `blessed`, `prone`) | a transition and a row on the moment itself | nothing new to read, unless a witness's note is added (the table step's note, rpg-project#1527) |
+| **Code** | none | `encounter`: one moment in the world sender's words; `session`: `giveStatusGroup` lands it after the sheet is saved (the courier, so the effect machine and the NPC machine still never touch); a loop guard (a state that gives a status on entering would land again; the wake bound exists) | `encounter`: a `status_given` beat (and `status_ended`, at a lapse, a rest, a relocation); `session` writes it where it lands; protos and web show it at carry-out |
+| **One-door rules leaned on** | none | "any sender lands a moment and gets its answer back" (S3b) and "one landing, one answer" (R19), both made for the table and the world; "two machines stay two" (2026-11-24), made when no use case asked for a bridge: kept, since the session carries it | "told to whoever sees the creature" (the `answered` beat's rule), assumed sight is the sense that tells |
+| **Saved shapes** | none | the served words gain a moment (the studio's hand copy, R22); records gain landings | records gain a beat kind; no old run moves |
+
+**What rulings 34–37 and requests already force.** Ruling 34: a game's status goes through the one road (`giveStatusGroup`), so whatever (b) or (c) adds lands there once and serves a line, a machine, a thing, a kit and a game alike. Ruling 31: events reach a seated creature from the world and from the game, which (b) uses. Requests §4: a request carries no audience; the host decides it, so (c)'s audience is the session's rule, not the game's. Ruling 37: reading is a pull, which (a) already is; (b) and (c) are each a push beside it, not instead of it. None of them picks between (a), (b) and (c).
+
 ## Three things to put to him first
 
-**1. Is a rulebook condition a status, by the same word?** Today `status: poisoned` on a guard's row is refused, because `status:` reads only the statuses a site declares, not the rulebook's own (`poisoned`, `blessed`). One definition with both would let an author write: "a guard who is poisoned leaves the table", whatever made him poisoned (a spell, a trap, a drink). Cost: the sheet fill reads conditions too; no saved byte moves.
+**1. Is a rulebook condition a status, by the same word?** *Ruled yes: ruling 37 (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7565325186); slice https://github.com/KirkDiggler/rpg-project/issues/1654.* Today `status: poisoned` on a guard's row is refused, because `status:` reads only the statuses a site declares, not the rulebook's own (`poisoned`, `blessed`). One definition with both would let an author write: "a guard who is poisoned leaves the table", whatever made him poisoned (a spell, a trap, a drink). Cost: the sheet fill reads conditions too; no saved byte moves.
 
 **2. When a creature is given a status, who hears of it, and when?** Walk it: Bob fails the third drink and is given `drunk`. Today his machine does not hear it; it sees `drunk` only the next time it steps for another reason. The record has no line saying so; a player sees it only on Bob's sheet. Could: the giving lands on his machine as a moment (he turns loud at once), and the log says "Bob is drunk". This is one-door's open question 4.
 
