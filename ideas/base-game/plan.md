@@ -67,8 +67,8 @@ declares a seam (`Door`, beside today's `Checker`, `Teller`, `Roller`) and
   - S15;
   - the playtest (S16);
   - S18f's remainder (a newcomer between hands);
-  - S19f (held for the requests ruling).
-- **Waiting on the operator:** a go on `requests.md` (ruling 35, shape only).
+  - S19f (rewritten on requests; built after S20d).
+- **Requests is a go** (rulings 35, 36): S20a to S20e and the rewritten S19f, filed as rpg-project#1649 to #1653 and #1648.
 
 Merged on rpg-toolkit `main`:
 
@@ -620,6 +620,18 @@ See `drinking-contest.md` for the table of slices:
 - rpg-project#1648: S19f, the contest through the session.
 
 S19a, S19b and S19b2 run in parallel; then S19c through S19f in order. The wire, server and screen follow in one carry-out batch before the playtest (rpg-project#1605, the operator's decision).
+
+### S20: requests, the game asks the rulebook through one shape (rulings 35, 36)
+
+A go to build, toolkit only:
+- rpg-project#1649: S20a, `play/game` carries requests on a move's ask and effects on moments;
+- rpg-project#1650: S20b, `handplay` carries requested effects and drops `FailStatus`;
+- rpg-project#1651: S20c, `tableplay`'s one `Host` registry of read and change kinds, with Lady's Favor moved onto it and nothing changed in play;
+- rpg-project#1652: S20d, the session answers the kinds;
+- rpg-project#1653: S20e, a status that is only a name and an end;
+- rpg-project#1648: S19f, rewritten, the contest through the session on requests.
+
+Order: S20a and S20e in parallel. Then S20b (needs S20a's `play/game` tag), S20c (same module as S20b), S20d (needs S20c's dnd5e tag), and S19f (needs S20d, plus S20e's encounter tag).
 
 ### S10: watching is a status (scout first)
 
