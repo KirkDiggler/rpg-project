@@ -2,6 +2,53 @@
 
 A working page for the operator's words of 2026-12-09 on rpg-project#851: "I like the idea of status being possible without the effect. I would like to at some point formalize status/effects to contain both status and effects. we have some loose ends on our previous ideas." It is not a rule and designs nothing. Read at rpg-toolkit `main` b6e96293. Paths are rpg-toolkit's unless named.
 
+## The loose ends, sorted by his rule (2026-12-09)
+
+His rule (ruling 38): anything easy to change later is built on the lead's recommendation and **listed**, never asked. His test: walk the scenarios and pick what makes authoring better and feels good for the players. Ruled since this page was first written: 37 (`status:` reads a rulebook condition; https://github.com/KirkDiggler/rpg-project/issues/1654) and 38 (a given status lands on his machine at once; https://github.com/KirkDiggler/rpg-project/issues/1656).
+
+**The lead's call on question 3 below:** yes. The spelling ruling for https://github.com/KirkDiggler/rpg-project/issues/1622 waits until the request shape and the status outline have landed, and `spelling.md` is rewritten then.
+
+**Build on recommendation (24).** Each line: the recommendation, then what changing it later costs.
+- A name-only status leaves a mark (S20e). Later: none; it is ruling 36.
+- `fail_status` gives way to a move's request (S20a to S20d). Later: none; go given.
+- The die behind an NPC's reply is not in a player's log; the studio's run view keeps it (https://github.com/KirkDiggler/rpg-project/issues/1607). Later: one audience.
+- An NPC's change of mood at a table is record-only; players read him by what he says and does (open question 11). Later: one audience.
+- A given or ended status is written to the record for its holder and whoever sees him, as `answered` is (carry-out). Later: one audience.
+- A player who leaves mid-hand hears nothing more. Later: one seat list.
+- A table row may carry a line beside its move, so a guard keeps his dice and taunts on one landing (R19). Later: one optional key, before any author writes it.
+- An NPC does not bow out of a drinking contest until an author wants it. Later: one answer word.
+- A guard's way of playing watches and turns on the author's condition (https://github.com/KirkDiggler/rpg-project/issues/1562, ruling 17). Later: as built.
+- Only the host seats a guard; the player's verb refuses a guard's member (https://github.com/KirkDiggler/rpg-project/issues/1628). Later: one check.
+- A barred seat cannot deal (https://github.com/KirkDiggler/rpg-project/issues/1628). Later: one check.
+- The pot and stake say their unit in their names, `pot_cp` (open question 9; authored numbers say their unit). Later: a retired word, before authors write it.
+- A list may end with an `otherwise` row (open question 10). Later: additive.
+- The engine serves row words to the studio (R22). Later: none; direction agreed.
+- A hand at a table spends no world time (R18). Later: one step.
+- A creature knows every status it holds; reading another's waits for a sense (S21a's flag). Later: a per-status word.
+- The clock's one-clock rule is amended in its doc (https://github.com/KirkDiggler/rpg-toolkit/issues/2881). Later: a doc.
+- A fight at a table calls the hand off and refunds (R32, "for now"). Later: the steal and other refunds are additive.
+- All fail in one round: the pot carries (ruling 34's call). Later: one settle rule.
+- A table saved before the door slice is refused, not migrated. Later: nobody has one.
+- Coin on a plain store, a gone guard's fault, the engine leaf's three findings (https://github.com/KirkDiggler/rpg-toolkit/issues/2885, https://github.com/KirkDiggler/rpg-toolkit/issues/2884, https://github.com/KirkDiggler/rpg-toolkit/issues/2869, https://github.com/KirkDiggler/rpg-toolkit/issues/2871, https://github.com/KirkDiggler/rpg-toolkit/issues/2872). Later: engine only.
+- Close https://github.com/KirkDiggler/rpg-toolkit/issues/2897 (fixed by PRs 2898 and 2899).
+- Retire `play/tablegame` (https://github.com/KirkDiggler/rpg-project/issues/1623).
+- The carry-out batch (wire, server, screen, https://github.com/KirkDiggler/rpg-project/issues/1640) after S14.
+
+**His to rule (5).** Each is a word every author will write or a shape every site will carry, so changing it later moves content.
+- The spelling of a game's words, with how a row and a move name a cheat (R25, R26/R27, https://github.com/KirkDiggler/rpg-project/issues/1599, two cheats on #1628). Authors write them in every game; waits on the call above.
+- One language for a guard and a row (R21). Every machine and every row is written in it.
+- A line said to a creature as a sender through the door (R16). It changes where every line's success and failure rows live, in every site.
+- Spells as bundled statuses (https://github.com/KirkDiggler/rpg-project/issues/1090). It decides how every spell is authored; his to pull, planning only.
+- Whether a puzzle shares the base game (R15). Postponed by him until the base game exists.
+
+**Waits on a tool (4).**
+- Watching as a status (https://github.com/KirkDiggler/rpg-project/issues/1618): a status cannot re-make a watch already rolled.
+- What a seat answers to a catch, and author-written counters to a cheat (R23, ruling 36): the opposed roll.
+- The missing tools (R16): everyone at once, a ballot, a group roll, the opposed roll, a wall clock.
+- A pot shared by all who fail together; a score reset per repeat: a fold at round's end, a reset per repeat.
+
+Owed, not a ruling: his look at the playtests (https://github.com/KirkDiggler/rpg-project/issues/1474, https://github.com/KirkDiggler/rpg-project/issues/1624).
+
 ## Part 1: every "status" and "effect" in the engine
 
 | The thing | Where declared | Carries | Given today by | Read today by |
@@ -114,8 +161,8 @@ Bob, an NPC, fails his third drink at the table and is given `drunk` (a status o
 
 **1. Is a rulebook condition a status, by the same word?** *Ruled yes: ruling 37 (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7565325186); slice https://github.com/KirkDiggler/rpg-project/issues/1654.* Today `status: poisoned` on a guard's row is refused, because `status:` reads only the statuses a site declares, not the rulebook's own (`poisoned`, `blessed`). One definition with both would let an author write: "a guard who is poisoned leaves the table", whatever made him poisoned (a spell, a trap, a drink). Cost: the sheet fill reads conditions too; no saved byte moves.
 
-**2. When a creature is given a status, who hears of it, and when?** Walk it: Bob fails the third drink and is given `drunk`. Today his machine does not hear it; it sees `drunk` only the next time it steps for another reason. The record has no line saying so; a player sees it only on Bob's sheet. Could: the giving lands on his machine as a moment (he turns loud at once), and the log says "Bob is drunk". This is one-door's open question 4.
+**2. When a creature is given a status, who hears of it, and when?** *Ruled: ruling 38, his machine hears at once (https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7567423740); slice https://github.com/KirkDiggler/rpg-project/issues/1656.* Walk it: Bob fails the third drink and is given `drunk`. Today his machine does not hear it; it sees `drunk` only the next time it steps for another reason. The record has no line saying so; a player sees it only on Bob's sheet. Could: the giving lands on his machine as a moment (he turns loud at once), and the log says "Bob is drunk". This is one-door's open question 4.
 
-**3. Settle the outline before the author's game words are spelled.** The spelling page (R25) was written before requests. If the words are spelled first, every site writes `fail_status`-style words that "formalize" would then move, with the castle's hash and every stored run (requests §6: cheap now, expensive after S14). Walk it: today the drinking contest would be written with a failure status in the table's side list; with requests it is `when_out: { apply: status, name: drunk }`; with one definition, `drunk` could be the name-only status that row reads. Recommended: show the status outline (Part 1's list) and the respelled page together, then rule R25.
+**3. Settle the outline before the author's game words are spelled.** *Taken as the lead's call (yes): see the sorted list above.* The spelling page (R25) was written before requests. If the words are spelled first, every site writes `fail_status`-style words that "formalize" would then move, with the castle's hash and every stored run (requests §6: cheap now, expensive after S14). Walk it: today the drinking contest would be written with a failure status in the table's side list; with requests it is `when_out: { apply: status, name: drunk }`; with one definition, `drunk` could be the name-only status that row reads. Recommended: show the status outline (Part 1's list) and the respelled page together, then rule R25.
 
 — mini-game agent (opus), on behalf of KirkDiggler
