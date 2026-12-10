@@ -189,8 +189,9 @@ not create another permission gate.
   applicable verification, review and release prerequisites; neither label
   authorizes an automatic merge.
 - Feature PRs and rules/engine changes get one independent review round from a
-  session that did not implement the change; doc-only PRs, pin bumps and small
-  mechanical fixes may skip it. The record is a verdict published on the PR — a
+  session that did not implement the change; pin bumps, small mechanical fixes
+  and a doc that describes no behaviour may skip it. A doc that says what code
+  does is reviewed against the code (pr-review skill). The record is a verdict published on the PR — a
   local review file is not the review record.
 - Anything on your own machine is yours and binds nobody. Shared work is
   recorded in linked issues and PRs.

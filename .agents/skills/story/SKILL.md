@@ -73,7 +73,9 @@ this issue alone. Its body holds, in this order:
    exact names and signatures.
 5. **Tests** — the named tests, written first, and why each fails before
    the change.
-6. **Done means** — commands that print pass.
+6. **Done means** — commands that print pass. A slice that changes what a
+   layer does also names here the docs of each layer it touches that must
+   say what the code does once it lands (see "Docs are a check").
 7. **Leave alone** — what the slice must not do or touch, and what would
    never be accepted (the norm, not only the structure).
 8. **From build-slice** — the sections of that skill that apply to this
@@ -153,9 +155,51 @@ numbers, never a separate set.
   operator can open and read.
 - **Reporting:** a status to the operator names the slice by its sub-issue
   link and says which of its "done means" bullets hold.
-- **Closing:** a slice closes when its "done means" commands all pass and
-  its PRs are merged. The story closes when the playtest slice closes: the
+- **Closing:** a slice closes when its "done means" commands all pass, its
+  PRs are merged, and the docs of the layers it touched say what the code
+  does (see "Docs are a check"). The story closes when the playtest slice closes: the
   operator has played it.
+
+## Docs are a check
+
+Writing down what a layer does is how we find out whether it does it. A doc
+written against the code finds words that compile and are then ignored, steps
+no client can draw, and choices the screen makes without the server. Tests
+written from the brief find none of these: they check what the brief said,
+not what the layer does.
+
+**The rule.** A story, or a slice that changes what a layer does, is not done
+until the docs of every layer it touched say what the code does:
+
+- the package's README (what it is, its seams, what it refuses);
+- the author's reference, for any word an author writes (each key, what it
+  does, what it is refused with);
+- the architecture component doc of the thing it changed, and that doc's use
+  cases in time order (`docs/architecture/how-it-plays.md` in the toolkit);
+- the package comments (`doc.go`, godoc and the comments on exported names):
+  these are docs too, and are swept for descriptions the change made stale.
+
+The docs are written to the code as it is, never to the plan. What writing
+them finds in the code is filed as its own issue in the owning repo the same
+hour, and the doc says what the code does until that issue is fixed.
+
+**Who checks it.** A docs PR gets a review against the code from a session
+that did not write it (pr-review skill, "Reviewing docs against the code").
+A map or a summary for the operator goes to him only after that review is
+back.
+
+**Code that moves under a doc.** When code merges under a doc the same day
+(the doc's PR is open, or merged that day), the lead names on the doc's PR or
+the story who re-checks the doc against the new code. The doc is then updated
+to the code as it is, in a follow-up PR if it has merged.
+
+**One module per PR.** A doc in another module of a repository whose rule is
+one module per PR (the toolkit's nested `go.mod` modules) is its own PR. A
+README or package comment in the session module and one in the encounter
+module are two PRs, beside the docs-only PR for the repository's root docs.
+
+**What measures it.** The issues a docs pass files, each linked from the
+story.
 
 ## Mechanics
 

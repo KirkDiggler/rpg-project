@@ -155,6 +155,52 @@ covers every package.
   castle and round-trips it, so the studio keeps every field it does not
   author and never refuses what the engine runs.
 
+## Docs of the layers touched
+
+A slice that changes what a layer does brings the docs of that layer to what
+the code does, in the same PR or the PR the slice issue names (story skill,
+"Docs are a check"): the package README, the author's reference for any word
+an author writes, and the architecture component doc with its use cases.
+
+- Write each claim from the code at the head, never from the brief. Name the
+  function or the test that holds it.
+- Quote a refusal sentence only after running it and copying what printed.
+- Where the code does something the brief did not mean (a word accepted and
+  then ignored, a step no client can draw), write the doc to the code as it
+  is and file the find as its own issue the same hour (a **find**, as in "When
+  the issue does not cover it"). The doc is never written to the fix.
+- Sweep the package comments (`doc.go`, godoc, comments on exported names)
+  of every package whose behaviour the slice changed, and bring each stale
+  description to the code. They are docs.
+- A doc in another module of a one-module-per-PR repository is its own PR
+  (story skill, "One module per PR").
+- Parse every mermaid block with mermaid itself before asking for review. No
+  browser is needed: run the `mermaid` package under `jsdom` in node, in a
+  scratch directory with `npm install mermaid jsdom`:
+
+  ```js
+  // check-mermaid.mjs <file.md>: exits 1 and names the block that fails
+  import { readFileSync } from 'node:fs';
+  import { JSDOM } from 'jsdom';
+  const dom = new JSDOM('<!doctype html><body></body>');
+  globalThis.window = dom.window; globalThis.document = dom.window.document;
+  Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator, configurable: true });
+  const { default: mermaid } = await import('mermaid');
+  mermaid.initialize({ startOnLoad: false });
+  const blocks = [...readFileSync(process.argv[2], 'utf8').matchAll(/```mermaid\n([\s\S]*?)```/g)].map((m) => m[1]);
+  let bad = 0;
+  for (const [i, b] of blocks.entries()) { try { await mermaid.parse(b); } catch (e) { bad++; console.log(`block ${i + 1}: ${e.message.split('\n')[0]}`); } }
+  process.exit(bad ? 1 : 0);
+  ```
+
+  A `;` inside a sequence message fails as "Parse error on line N". Where a
+  Chrome exists, `npx -p @mermaid-js/mermaid-cli mmdc -i <file>.md -o
+  <out>.md -p <puppeteer.json>` (with `{"executablePath": "<chrome>"}` in the
+  JSON) does the same by rendering. A workspace script for this check is
+  wanted; until it exists, the recipe above is the check.
+- Run `scripts/check-doc-genres.sh` from the game-dev root: a doc says what
+  is, in the present tense, with no history and no commit pins.
+
 ## Facts across a port
 
 When a port or rewrite leaves the UI unable to show something it showed
