@@ -45,7 +45,10 @@ hazards; architectural standards and required repository gates still apply.
 
 - Feature PRs and rules/engine changes: one independent review round from a
   session that did **not** implement the change (rpg-project AGENTS.md).
-- Doc-only PRs, pin bumps, and small mechanical fixes may skip it.
+- Pin bumps and small mechanical fixes may skip it. A doc-only PR that says
+  what code does (a README, an author's reference, an architecture doc or a
+  use case) gets the docs review below; a doc that describes no behaviour
+  may skip it.
 - Trigger: the PR is marked ready for review, or the human asks for review.
 
 ## Before you review — load the baseline
@@ -104,6 +107,33 @@ In order, before reading a line of the diff:
   from a paragraph.
 - Never review code you did not read. If the diff is too large for one
   pass, review it in passes and say so in the verdict.
+
+## Reviewing docs against the code
+
+A docs review checks the doc against the code, not against the brief or the
+reviewer's memory. It is done by a session that did not write the doc.
+
+- **Every claim about behaviour gets evidence:** a probe run at the head, or
+  a named test that fails when the claim is false. A claim with neither is a
+  finding.
+- **Every quoted refusal sentence is produced by running it**, and compared
+  word for word with what the doc quotes.
+- **A reference of authored keys is swept key by key, then key by kind:**
+  each key on each kind of thing it can be written on (each move, each kind
+  of game, each place). This sweep is what finds a word that compiles and is
+  then ignored, and that is the defect docs exist to catch.
+- **What the review finds in the code is filed as its own issue the same
+  hour**, linked from the thread. The doc is then written to the code as it
+  is; the review does not wait for the code fix.
+- **Every mermaid block is parsed with mermaid itself** at the head (build-
+  slice skill, "Docs of the layers touched"). A block that does not parse is
+  a finding.
+- **A map or summary for the operator** (a section he is to read, a page of
+  questions) is not handed to him before this review is back and its
+  findings are fixed.
+
+What measures it: the issues the review files. The first docs pass on the
+written games filed rpg-project#1705, rpg-project#1706 and rpg-project#1707.
 
 ## Findings
 

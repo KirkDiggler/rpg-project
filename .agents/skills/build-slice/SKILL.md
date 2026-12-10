@@ -155,6 +155,27 @@ covers every package.
   castle and round-trips it, so the studio keeps every field it does not
   author and never refuses what the engine runs.
 
+## Docs of the layers touched
+
+A slice that changes what a layer does brings the docs of that layer to what
+the code does, in the same PR or the PR the slice issue names (story skill,
+"Docs are a check"): the package README, the author's reference for any word
+an author writes, and the architecture component doc with its use cases.
+
+- Write each claim from the code at the head, never from the brief. Name the
+  function or the test that holds it.
+- Quote a refusal sentence only after running it and copying what printed.
+- Where the code does something the brief did not mean (a word accepted and
+  then ignored, a step no client can draw), write the doc to the code as it
+  is and file the find as its own issue the same hour (a **find**, as in "When
+  the issue does not cover it"). The doc is never written to the fix.
+- Parse every mermaid block with mermaid itself before asking for review
+  (for example `npx -p @mermaid-js/mermaid-cli mmdc -i <file>.md -o <out>.md`,
+  which fails on a block it cannot parse). A `;` inside a sequence message
+  breaks the parse.
+- Run `scripts/check-doc-genres.sh` from the game-dev root: a doc says what
+  is, in the present tense, with no history and no commit pins.
+
 ## Facts across a port
 
 When a port or rewrite leaves the UI unable to show something it showed
