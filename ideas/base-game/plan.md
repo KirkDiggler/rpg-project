@@ -52,6 +52,24 @@ declares a seam (`Door`, beside today's `Checker`, `Teller`, `Roller`) and
 
 ## Where it stands (2026-12-08)
 
+**As of 2026-12-10** (the story's status table is the record: https://github.com/KirkDiggler/rpg-project/issues/1605):
+- **On the operator's stack:** Lady's Favor on the base game, through S18 and watching the next hand. rpg-api `dev` pins `rulebooks/dnd5e` v0.284.0 and session v0.276.0 (rpg-api#1374).
+- **Merged since the last pass:**
+  - S8a (`session/v0.275.3`) and S8b (`v0.275.4`); S8c (rpg-api#1371); S12 (rpg-api#1370); S13 (web#1566);
+  - S17 (rpg-toolkit#2883, rpg-api#1372);
+  - S18a (`rulebooks/dnd5e/v0.283.10`), S18b (`session/v0.275.6`), S18c (protos#478), S18d (web#1567), S18e (rpg-api#1373), S18f toolkit (`rulebooks/dnd5e/v0.284.0`, `session/v0.276.0`), S18g (`session/v0.275.7`);
+  - S19a (`resolution/v0.100.0`), S19b (`play/game/v0.2.0`), S19b2 (`play/game/v0.3.0`), S19c (`rulebooks/dnd5e/v0.285.0`), S19d (`v0.285.1`), S19e (`session/v0.276.1`);
+  - the blessed-payer fix (rpg-toolkit#2899, `resolution/v0.100.1`; its session half, rpg-toolkit#2898, is open).
+- **Toolkit only, for the carry-out batch:** the drinking contest, S19a to S19e.
+- **Open:**
+  - S10 (deferred);
+  - S14 (waits on spelling, R25);
+  - S15;
+  - the playtest (S16);
+  - S18f's remainder (a newcomer between hands);
+  - S19f (rewritten on requests; built after S20d).
+- **Requests is a go** (rulings 35, 36): S20a to S20e and the rewritten S19f, filed as rpg-project#1649 to #1653 and #1648.
+
 Merged on rpg-toolkit `main`:
 
 | Slice | PR | Tag | Changed from this plan in review, and why |
@@ -87,6 +105,8 @@ S8a and S8b are unseen; S8c is seen.
 **Since then (2026-12-08):** the resolution pin merged (rpg-toolkit#2879, `rulebooks/dnd5e/resolution/v0.99.2`), and S12a (rpg-api#1370, `dev` 2b8db8a9: protos v0.1.310 and `as_of`). S8a is in review (rpg-toolkit#2880). Ruling 31 (design R31) withdrew S9.
 
 **Ruling 32 (design R32):** a fight breaking out at a table calls the hand off for everyone, with refunds, and no hand is dealt while it lasts. It replaces the four-part question in `seat-in-a-fight.md`. S8a merged (rpg-toolkit#2880).
+
+**Ruling 33 (design R33):** the pause under the cup is for every seat, which reverses ruling (A) (R34, superseded). It is built as S18a–S18f.
 
 **The toolkit side of the table is done** as far as it goes without the operator. What waits on him:
 - the ruling on paying a pool outside a fight (rpg-project#1612), which unblocks S4b and then S8;
@@ -570,6 +590,48 @@ Re-scopes rpg-project#1617. It is built after S8b, and lives in `session` alone.
 - **The call-off.** In `commitAt`, beside `settleCheckWindows`, every table with an open hand and a seated creature in a fight is called off: every stake back as credits, the `called_off` step carrying the sentence, the cup unseen, the carry left in the pot, seats kept.
 - **No deal during the fight.** A deal is refused, and `deal` is not offered, while a seated creature is in a fight. This is asked fresh, with nothing stored.
 - **Doors left open:** the carry, no unseating, one hook for a later steal or refund. Seen.
+
+### S18: guards wait under the cup; watch any time (ruling 33)
+
+Six slices:
+1. **S18a** (toolkit `tableplay`): a guard's go is no longer played whole inside one move.
+   - His roll waits under his cup for the beat.
+   - `PlayOn`, offered with `NotBefore` to every seated member, carries the table on after the wait: his `rolled` moment, cheat, show and keep.
+   - A watch made during the wait counts, because the cheat and `compare` run only inside the `PlayOn` that follows.
+   - The `roll` notice becomes a game score.
+   - Draw-order pins are re-recorded, with `TestTheDrawsKeepTheirOrderAcrossTheNudges` proving the order holds.
+2. **S18b** (toolkit `session`): the `play_on` move.
+3. **S18c** (protos): `TABLE_MOVE_SEND_PLAY_ON` and `TablePlayOn`.
+4. **S18d** (web, seen): sends `play_on` when the wait ends, on the server's clock.
+5. **S18e** (rpg-api, seen): pins and the arm.
+6. **S18f** (toolkit, seen): Watch between hands means watch the next hand, rolled at the deal.
+
+**Deploy order:** protos, then web, then toolkit, then the API pin. An older web would leave a hand sitting at the first guard.
+
+### S19: the drinking contest, toolkit only (ruling 34)
+
+See `drinking-contest.md` for the table of slices:
+- rpg-project#1642: S19a, `resolution.RollSave`;
+- rpg-project#1643: S19b, an ask's outcome and a raise;
+- rpg-project#1644: S19b2, seat between hands (S18f's newcomer gap);
+- rpg-project#1645: S19c, the hand engine without pieces;
+- rpg-project#1646: S19d, the table plays an authored pieceless game;
+- rpg-project#1647: S19e, the session's save and status;
+- rpg-project#1648: S19f, the contest through the session.
+
+S19a, S19b and S19b2 run in parallel; then S19c through S19f in order. The wire, server and screen follow in one carry-out batch before the playtest (rpg-project#1605, the operator's decision).
+
+### S20: requests, the game asks the rulebook through one shape (rulings 35, 36)
+
+A go to build, toolkit only:
+- rpg-project#1649: S20a, `play/game` carries requests on a move's ask and effects on moments;
+- rpg-project#1650: S20b, `handplay` carries requested effects and drops `FailStatus`;
+- rpg-project#1651: S20c, `tableplay`'s one `Host` registry of read and change kinds, with Lady's Favor moved onto it and nothing changed in play;
+- rpg-project#1652: S20d, the session answers the kinds;
+- rpg-project#1653: S20e, a status that is only a name and an end;
+- rpg-project#1648: S19f, rewritten, the contest through the session on requests.
+
+Order: S20a and S20e in parallel. Then S20b (needs S20a's `play/game` tag), S20c (same module as S20b), S20d (needs S20c's dnd5e tag), and S19f (needs S20d, plus S20e's encounter tag).
 
 ### S10: watching is a status (scout first)
 

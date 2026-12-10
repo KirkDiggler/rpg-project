@@ -1,6 +1,6 @@
 # Watching before your go
 
-A working document for the operator's ruling (story rpg-project#1605). It is not a rule.
+**Ruled: ruling 33 (design R33).** The pause is for every seat, guards included. Built as S18a–S18f in `plan.md`: the nudge and guards under the cup first, then watching the next hand.
 
 ## Recommendation and the one question
 
