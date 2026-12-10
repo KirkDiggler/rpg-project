@@ -125,15 +125,17 @@ reviewer's memory. It is done by a session that did not write the doc.
 - **What the review finds in the code is filed as its own issue the same
   hour**, linked from the thread. The doc is then written to the code as it
   is; the review does not wait for the code fix.
-- **Every mermaid block is parsed with mermaid itself** at the head (build-
-  slice skill, "Docs of the layers touched"). A block that does not parse is
-  a finding.
+- **Every mermaid block is parsed with mermaid itself** at the head, with
+  the recipe in the build-slice skill ("Docs of the layers touched"). A block
+  that does not parse is a finding.
 - **A map or summary for the operator** (a section he is to read, a page of
   questions) is not handed to him before this review is back and its
   findings are fixed.
 
-What measures it: the issues the review files. The first docs pass on the
-written games filed rpg-project#1705, rpg-project#1706 and rpg-project#1707.
+- **Package comments** (`doc.go`, godoc) of a package whose behaviour
+  changed are read with the rest; a stale description is a finding.
+
+What measures it: the issues the review files.
 
 ## Findings
 

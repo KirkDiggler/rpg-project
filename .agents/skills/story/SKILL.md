@@ -175,7 +175,9 @@ until the docs of every layer it touched say what the code does:
 - the author's reference, for any word an author writes (each key, what it
   does, what it is refused with);
 - the architecture component doc of the thing it changed, and that doc's use
-  cases in time order (`docs/architecture/how-it-plays.md` in the toolkit).
+  cases in time order (`docs/architecture/how-it-plays.md` in the toolkit);
+- the package comments (`doc.go`, godoc and the comments on exported names):
+  these are docs too, and are swept for descriptions the change made stale.
 
 The docs are written to the code as it is, never to the plan. What writing
 them finds in the code is filed as its own issue in the owning repo the same
@@ -186,11 +188,18 @@ that did not write it (pr-review skill, "Reviewing docs against the code").
 A map or a summary for the operator goes to him only after that review is
 back.
 
+**Code that moves under a doc.** When code merges under a doc the same day
+(the doc's PR is open, or merged that day), the lead names on the doc's PR or
+the story who re-checks the doc against the new code. The doc is then updated
+to the code as it is, in a follow-up PR if it has merged.
+
+**One module per PR.** A doc in another module of a repository whose rule is
+one module per PR (the toolkit's nested `go.mod` modules) is its own PR. A
+README or package comment in the session module and one in the encounter
+module are two PRs, beside the docs-only PR for the repository's root docs.
+
 **What measures it.** The issues a docs pass files, each linked from the
-story. A pass that files nothing on a layer that changed is read twice. The
-first pass on the written games filed rpg-project#1705 (written words that
-compile and are then ignored), rpg-project#1706 (steps with no wire kind) and
-rpg-project#1707 (what the table screen decides without the server).
+story.
 
 ## Mechanics
 
