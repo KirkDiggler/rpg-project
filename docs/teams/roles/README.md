@@ -20,12 +20,13 @@ honest.
 | Team | Charter | Outcome lens |
 |---|---|---|
 | Platform | [`platform/prompt.md`](platform/prompt.md) | toolkit/API/proto/deployment/workspace architecture that keeps rules in toolkit and hosts thin |
+| Unreal | [`unreal/prompt.md`](unreal/prompt.md) | native player client, targeting, inspection and presentation timing |
 | UI/UX | [`ui-ux/prompt.md`](ui-ux/prompt.md) | screens, HUD, interaction, accessibility, and presentation |
 | Assets | [`assets/prompt.md`](assets/prompt.md) | licensed ingestion, manifests, model loading, rendering, animation, and visual evidence |
 | Monster AI | [`monster-ai/prompt.md`](monster-ai/prompt.md) | intentional monster decisions expressed through toolkit-owned behavior contracts |
 | Cross-team | [`cross-team/prompt.md`](cross-team/prompt.md) | initiative seams, integration, coordination, and end-to-end verification |
 
-These five Team charters are the stable paths for new multi-contributor work.
+These Team charters are the stable paths for new multi-contributor work.
 The task's outcome selects the Team lens; the owning repository selects the
 technical law. No board field is required.
 
