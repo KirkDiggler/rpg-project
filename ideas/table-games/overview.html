@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Table Games</title>
+<meta name="description" content="A dice game at a table is a small machine with no rulebook in it: how one move travels from a click to every seat, where the coins go, and what each layer refuses to know.">
+<link rel="canonical" href="https://kirkdiggler.github.io/rpg-project/architecture/table-games/">
+<link rel="icon" type="image/svg+xml" href="/rpg-project/favicon.svg">
+<link rel="apple-touch-icon" href="/rpg-project/apple-touch-icon.png">
+<meta property="og:site_name" content="Kirk Gilmore">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Table Games">
+<meta property="og:description" content="A dice game at a table is a small machine with no rulebook in it: one move from a click to every seat, and where the coins go.">
+<meta property="og:url" content="https://kirkdiggler.github.io/rpg-project/architecture/table-games/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, figures full width of it; a card table — slate paper, brass for coins, green felt for what the server decides. */
+:root {
+  --bg: #eef1f5; --paper: #f8f9fb; --fg: #1d2530; --muted: #5b6672; --line: #c9d1da;
+  --brass: #a8701a; --brass-ink: #6e4708; --felt: #2f6b4f; --felt-ink: #245740; --refuse: #8a3b2e;
+  --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161b22; --paper: #1e252e; --fg: #e6eaef; --muted: #9aa5b1; --line: #3a4552;
+  --brass: #d9a24a; --brass-ink: #f0c57a; --felt: #7cc39e; --felt-ink: #9ed6b8; --refuse: #e08a78; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161b22; --paper: #1e252e; --fg: #e6eaef; --muted: #9aa5b1; --line: #3a4552;
+  --brass: #d9a24a; --brass-ink: #f0c57a; --felt: #7cc39e; --felt-ink: #9ed6b8; --refuse: #e08a78; color-scheme: dark }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5; font-size: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+main { max-width: 860px; margin: 0 auto; display: grid; gap: 40px; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; max-width: 64ch; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-ink); overflow-wrap: anywhere; }
+header { display: grid; gap: 12px; }
+header p.lede { font-size: 1.15rem; max-width: 56ch; }
+section { display: grid; gap: 16px; min-width: 0; }
+figure { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px; min-width: 0; }
+figure .scroll { overflow-x: auto; }
+figure svg { display: block; max-width: 100%; height: auto; min-width: 600px; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 10px; max-width: 70ch; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+.wrap { overflow-x: auto; min-width: 0; }
+.wrap table { min-width: 560px; }
+code, pre { font-family: var(--mono); font-size: 0.86em; }
+code { background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.7rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.pill.done { color: var(--felt-ink); border-color: var(--felt); }
+.pill.now { color: var(--brass-ink); border-color: var(--brass); }
+.pill.next { color: var(--muted); }
+ol, ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 70ch; }
+li strong { font-weight: 600; }
+a { color: var(--brass-ink); overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 0.85rem; }
+.site-nav { max-width: 860px; margin: 24px auto 0; font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<main>
+<header>
+  <div class="eyebrow">Architecture field note 03 · rpg-project #1458 · rulings #851 · design ideas/table-games</div>
+  <h1>Table Games</h1>
+  <p class="lede">A dice game at a table is a small machine with no rulebook in it. D&amp;D adds coins, the cup, the cheat and the watch. A guard plays the way his own machine says. The server rolls every die and moves every coin. The screen only asks.</p>
+  <p>The first game is Lady's Favor, played with the off-duty guards: five six-sided dice, keep at least one and reroll the rest, threes count zero, lowest total takes the pot. This page maps how it is built: one move (section 1), the hidden roll and who learns what (3), and how a guard decides (4). The law is <a href="https://github.com/KirkDiggler/rpg-project/blob/design/table-games/ideas/table-games/design.md">design.md</a>; one hand played end to end is <a href="https://github.com/KirkDiggler/rpg-project/blob/design/table-games/ideas/table-games/walkthrough.md">walkthrough.md</a>. The story is <a href="https://github.com/KirkDiggler/rpg-project/issues/1458">https://github.com/KirkDiggler/rpg-project/issues/1458</a>.</p>
+</header>
+
+<section>
+  <h2>1. One move: Ana keeps two dice</h2>
+  <p>Ana has rolled 3 3 5 2 6 and keeps both threes. Follow that one move from the click to every seat.</p>
+  <figure>
+  <div class="scroll">
+  <svg viewBox="0 0 960 470" role="img" aria-label="Ana's screen sends only which dice to keep, indexes 0 and 1. The server checks the caller is acting for Ana's own character. The session loads the run and the table and hands the move to the D&amp;D table rules. The rules check it is Ana's turn and ask the table to keep the two faces; the table records kept 3 3, total 0, and rolls nothing. Back come the steps and any coin changes. The session saves the wallets and the table in one move and records each step in the run's story. Every seat's screen, Ana's, Bo's and Cy's, redraws from the same recorded step, which carries the whole table.">
+    <defs>
+      <marker id="tg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+      <marker id="tg-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--felt)"/></marker>
+    </defs>
+    <g font-family="Public Sans, system-ui, sans-serif" font-size="12" fill="currentColor" stroke="currentColor">
+      <text x="20" y="24" stroke="none" font-weight="600" font-size="13">going in: a request that names dice, never faces</text>
+
+      <!-- 1 Ana's screen -->
+      <rect x="20" y="40" width="165" height="120" rx="4" fill="var(--paper)" stroke-width="1.2"/>
+      <text x="102" y="62" text-anchor="middle" font-weight="600" stroke="none">1 · Ana's screen</text>
+      <text x="102" y="80" text-anchor="middle" stroke="none" fill="var(--muted)">picks the two threes,</text>
+      <text x="102" y="96" text-anchor="middle" stroke="none" fill="var(--muted)">presses Keep</text>
+      <text x="102" y="122" text-anchor="middle" stroke="none" font-family="JetBrains Mono, monospace" font-size="11">TableMove</text>
+      <text x="102" y="138" text-anchor="middle" stroke="none" font-family="JetBrains Mono, monospace" font-size="11">keep: picks [0, 1]</text>
+
+      <path d="M185 100 L205 100" fill="none" stroke-width="1.2" marker-end="url(#tg-a)"/>
+
+      <!-- 2 server -->
+      <rect x="208" y="40" width="165" height="120" rx="4" fill="var(--paper)" stroke-width="1.2"/>
+      <text x="290" y="62" text-anchor="middle" font-weight="600" stroke="none">2 · the server</text>
+      <text x="290" y="80" text-anchor="middle" stroke="none" fill="var(--muted)">is this caller playing</text>
+      <text x="290" y="96" text-anchor="middle" stroke="none" fill="var(--muted)">Ana's own character?</text>
+      <text x="290" y="122" text-anchor="middle" stroke="none" fill="var(--refuse)">no: refused before</text>
+      <text x="290" y="138" text-anchor="middle" stroke="none" fill="var(--refuse)">anything is loaded</text>
+
+      <path d="M373 100 L393 100" fill="none" stroke-width="1.2" marker-end="url(#tg-a)"/>
+
+      <!-- 3 session -->
+      <rect x="396" y="40" width="165" height="120" rx="4" fill="var(--paper)" stroke-width="1.2"/>
+      <text x="478" y="62" text-anchor="middle" font-weight="600" stroke="none">3 · the session</text>
+      <text x="478" y="80" text-anchor="middle" stroke="none" fill="var(--muted)">loads the run and</text>
+      <text x="478" y="96" text-anchor="middle" stroke="none" fill="var(--muted)">the table; hands the</text>
+      <text x="478" y="112" text-anchor="middle" stroke="none" fill="var(--muted)">move to the rules with</text>
+      <text x="478" y="128" text-anchor="middle" stroke="none" fill="var(--muted)">the server's dice</text>
+
+      <path d="M561 100 L581 100" fill="none" stroke="var(--felt)" stroke-width="1.6" marker-end="url(#tg-f)"/>
+
+      <!-- 4 rules -->
+      <rect x="584" y="40" width="165" height="120" rx="4" fill="var(--paper)" stroke="var(--felt)" stroke-width="1.6"/>
+      <text x="666" y="62" text-anchor="middle" font-weight="600" stroke="none">4 · the D&amp;D table rules</text>
+      <text x="666" y="80" text-anchor="middle" stroke="none" fill="var(--muted)">is it Ana's turn?</text>
+      <text x="666" y="96" text-anchor="middle" stroke="none" fill="var(--muted)">then keep; if a guard</text>
+      <text x="666" y="112" text-anchor="middle" stroke="none" fill="var(--muted)">is up next, the guard</text>
+      <text x="666" y="128" text-anchor="middle" stroke="none" fill="var(--muted)">plays at once</text>
+
+      <path d="M749 100 L769 100" fill="none" stroke="var(--felt)" stroke-width="1.6" marker-end="url(#tg-f)"/>
+
+      <!-- 5 table -->
+      <rect x="772" y="40" width="168" height="120" rx="4" fill="var(--paper)" stroke="var(--felt)" stroke-width="1.6"/>
+      <text x="856" y="62" text-anchor="middle" font-weight="600" stroke="none">5 · the table</text>
+      <text x="856" y="80" text-anchor="middle" stroke="none" fill="var(--muted)">kept: 3 3 · total 0</text>
+      <text x="856" y="96" text-anchor="middle" stroke="none" fill="var(--muted)">rolls nothing,</text>
+      <text x="856" y="112" text-anchor="middle" stroke="none" fill="var(--muted)">moves no coin,</text>
+      <text x="856" y="128" text-anchor="middle" stroke="none" fill="var(--muted)">knows no rulebook</text>
+
+      <!-- return -->
+      <path d="M856 160 L856 210 L666 210 L666 232" fill="none" stroke="var(--felt)" stroke-width="1.6" marker-end="url(#tg-f)"/>
+      <text x="20" y="200" stroke="none" font-weight="600" font-size="13">coming back: steps, each carrying the whole table</text>
+
+      <!-- 6 what comes back -->
+      <rect x="584" y="236" width="165" height="104" rx="4" fill="var(--paper)" stroke="var(--felt)" stroke-width="1.6"/>
+      <text x="666" y="258" text-anchor="middle" font-weight="600" stroke="none">6 · what the rules return</text>
+      <text x="666" y="276" text-anchor="middle" stroke="none" fill="var(--muted)">the new table</text>
+      <text x="666" y="292" text-anchor="middle" stroke="none" fill="var(--muted)">one step: kept</text>
+      <text x="666" y="308" text-anchor="middle" stroke="none" fill="var(--muted)">coin changes: none</text>
+      <text x="666" y="324" text-anchor="middle" stroke="none" fill="var(--muted)">this time</text>
+
+      <path d="M584 288 L564 288" fill="none" stroke-width="1.2" marker-end="url(#tg-a)"/>
+
+      <!-- 7 session saves and records -->
+      <rect x="396" y="236" width="165" height="104" rx="4" fill="var(--paper)" stroke-width="1.2"/>
+      <text x="478" y="258" text-anchor="middle" font-weight="600" stroke="none">7 · the session</text>
+      <text x="478" y="276" text-anchor="middle" stroke="none" fill="var(--muted)">saves the wallets and</text>
+      <text x="478" y="292" text-anchor="middle" stroke="none" fill="var(--muted)">the table in one move;</text>
+      <text x="478" y="308" text-anchor="middle" stroke="none" fill="var(--muted)">records each step</text>
+      <text x="478" y="324" text-anchor="middle" stroke="none" fill="var(--muted)">in the run's story</text>
+
+      <path d="M396 288 L376 288" fill="none" stroke-width="1.2" marker-end="url(#tg-a)"/>
+
+      <!-- 8 the story -->
+      <rect x="208" y="236" width="165" height="104" rx="4" fill="var(--paper)" stroke="var(--brass)" stroke-width="1.6"/>
+      <text x="290" y="258" text-anchor="middle" font-weight="600" stroke="none">8 · the run's story</text>
+      <text x="290" y="276" text-anchor="middle" stroke="none" fill="var(--muted)">a table step, kept</text>
+      <text x="290" y="292" text-anchor="middle" stroke="none" fill="var(--muted)">without being read:</text>
+      <text x="290" y="308" text-anchor="middle" stroke="none" fill="var(--muted)">by Ana · kept 3 3 ·</text>
+      <text x="290" y="324" text-anchor="middle" stroke="none" fill="var(--muted)">total 0 · whole table</text>
+
+      <path d="M208 288 L188 288" fill="none" stroke="var(--brass)" stroke-width="1.6" marker-end="url(#tg-a)"/>
+
+      <!-- 9 every screen -->
+      <rect x="20" y="236" width="165" height="104" rx="4" fill="var(--paper)" stroke-width="1.2"/>
+      <text x="102" y="258" text-anchor="middle" font-weight="600" stroke="none">9 · every seat's screen</text>
+      <text x="102" y="280" text-anchor="middle" stroke="none" fill="var(--muted)">Ana · Bo · Cy</text>
+      <text x="102" y="298" text-anchor="middle" stroke="none" fill="var(--muted)">draw the latest table</text>
+      <text x="102" y="314" text-anchor="middle" stroke="none" fill="var(--muted)">and play the step;</text>
+      <text x="102" y="330" text-anchor="middle" stroke="none" fill="var(--muted)">they compute nothing</text>
+
+      <!-- refusal note -->
+      <line x1="20" y1="372" x2="940" y2="372" stroke="var(--line)"/>
+      <text x="20" y="396" stroke="none" fill="var(--refuse)" font-weight="600">A refused move stops where it is refused.</text>
+      <text x="20" y="414" stroke="none" fill="var(--muted)">Not Ana's turn, no dice picked, a die picked twice: the session returns before it records, saves or rolls.</text>
+      <text x="20" y="432" stroke="none" fill="var(--muted)">The table and every wallet stay as they were, and no screen hears anything.</text>
+      <text x="20" y="456" stroke="none" fill="var(--muted)">Brass edges hold coins and the record; green edges are where the server decides.</text>
+    </g>
+  </svg>
+  </div>
+  <figcaption>Where each part lives. Ana's screen is the table panel in rpg-dnd5e-web. The request and the step are messages in rpg-api-protos. The server is rpg-api: it checks the caller and converts the step for the wire, and holds no table rules. The session (<code>rulebooks/dnd5e/session</code>), the D&amp;D table rules (<code>rulebooks/dnd5e/tableplay</code>), the run's story (<code>rulebooks/dnd5e/encounter</code>) and the table (<code>play/tablegame</code>) are all in rpg-toolkit.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>2. One hand's coins</h2>
+  <p>Every amount is counted in copper on the server and on the wire, and the screen shows it with the wallet's own coin display. When a hand opens, the pot is the stake times the seats dealt in, plus any coins carried in. When it settles, the payouts plus the new carry equal the pot. A player's stake comes straight out of their wallet; a guard's comes out of the purse written on his seat, and his win goes back into it. There are no chips.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>case</th><th>in</th><th>out</th><th>carried to the next hand</th></tr></thead>
+    <tbody>
+      <tr><td>Three seats at 2 cp, Ana lowest</td><td class="num">6 cp</td><td class="num">Ana 6 cp</td><td class="num">0</td></tr>
+      <tr><td>The same with 1 cp carried in, Ana and Cy tie</td><td class="num">7 cp</td><td class="num">Ana 3 cp · Cy 3 cp</td><td class="num">1 cp</td></tr>
+    </tbody>
+  </table></div>
+  <p>Since pass 1 the pot can also change outside a settle, through tools an author's pieces may call: an award out of the pot, a fine into it, a hand called off with the stakes returned. Each conserves coins the same way. Nothing calls those tools yet.</p>
+</section>
+
+<section>
+  <h2>3. Under the cup: who is told what</h2>
+  <p>A roll is hidden first. The roller sees their dice; the table sees only that a roll went under the cup; after a beat the cup lifts and the table sees the faces. The beat is the author's number of seconds. In that hidden moment a seat may turn one of its own dice, if the table allows the cheat. A seat may also be watching.</p>
+  <p>A turn is a roll against a score: the turner's Sleight of Hand against each other seat's watch roll if that seat is watching, or its passive Perception if it is not. What follows is told by seat, never to the room.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>step</th><th>the one who rolled</th><th>a seat that beat the cheat</th><th>every other seat, and anyone who can see the table</th><th>the author's record</th></tr></thead>
+    <tbody>
+      <tr><td>rolled</td><td>their own faces</td><td>nothing</td><td>nothing</td><td>the faces</td></tr>
+      <tr><td>cupped</td><td>—</td><td>"rolls under the cup"</td><td>"rolls under the cup"</td><td>yes</td></tr>
+      <tr><td>watched (a watch roll)</td><td>—</td><td>its own score, if it is the watcher</td><td>nothing</td><td>the score</td></tr>
+      <tr><td>turned</td><td>"You turn a 4 to a 6", and the roll</td><td>nothing</td><td>nothing</td><td>yes</td></tr>
+      <tr><td>compared</td><td>nothing</td><td>nothing</td><td>nothing</td><td>every score, and who beat it</td></tr>
+      <tr><td>spotted</td><td>nothing</td><td>"You saw Bo turn a die"</td><td>nothing</td><td>yes</td></tr>
+      <tr><td>shown</td><td>—</td><td>the faces as they now are</td><td>the faces as they now are</td><td>yes</td></tr>
+    </tbody>
+  </table></div>
+  <p>Three rulings shape this table. Only the seat that passed the check learns of it, and a table may turn off sharing that with party friends (<a href="https://github.com/KirkDiggler/rpg-project/issues/851">ruling 14</a>). What happens in the open at a table is told to its seats and to those who can see it; a table out of sight is not listed and does not answer (ruling 16: "what you can see is a big part of this game"). And a guard is held to exactly this table: every guard's roll goes under the cup, whether or not he turns, so a cheating guard and an honest one look identical (ruling 18: "Yes they should look identical."). A guard has no screen, so the steps addressed to him reach only the record.</p>
+  <p>A catch can also leave a quiet note. If the table names a topic, each seat that beat the cheat, guards included, now holds that topic about the turner, by sight. A guard's machine or a conversation line can react to it later. What the caught player then faces is not chosen here: the engine supplies what could happen, and the author decides (ruling 15: "Could is our goal should is someone else's decision").</p>
+</section>
+
+<section>
+  <h2>4. A guard plays by his own machine</h2>
+  <p>The table rules know how to keep dice in several named ways. Which way a guard uses tonight is his own business: the table asks his machine, and the machine answers with a name. The machine looks only at the guard himself and at what the table hands it. The way then looks at the dice.</p>
+  <figure>
+  <div class="scroll">
+  <svg viewBox="0 0 960 400" role="img" aria-label="Before a guard rolls, the table rules ask how he plays and hand over the pot and the stake in copper. The session passes the ask through a quiet door in the encounter, with the table's own seeded die. The door answers only the table key, tells nobody, and writes one entry in the author's record. The guard's machine reads three things: the statuses his own sheet holds, the numbers handed, and the die; it rolls among its weighted rows that apply and answers with the name of a way. The name goes back to the table rules. The way is defined on the game: how to keep, whether to watch, whether to turn a die. The guard then rolls under the cup and plays that way. A player sees only that he rolls under the cup and then shows.">
+    <defs>
+      <marker id="gm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+      <marker id="gm-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--felt)"/></marker>
+      <marker id="gm-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--brass)"/></marker>
+    </defs>
+    <g font-family="Public Sans, system-ui, sans-serif" font-size="12" fill="currentColor" stroke="currentColor">
+      <text x="20" y="24" stroke="none" font-weight="600" font-size="13">the ask: how do you play this roll?</text>
+
+      <!-- table rules -->
+      <rect x="20" y="40" width="210" height="120" rx="4" fill="var(--paper)" stroke="var(--felt)" stroke-width="1.6"/>
+      <text x="125" y="62" text-anchor="middle" font-weight="600" stroke="none">1 · the table rules</text>
+      <text x="125" y="82" text-anchor="middle" stroke="none" fill="var(--muted)">a guard is about to roll</text>
+      <text x="125" y="98" text-anchor="middle" stroke="none" fill="var(--muted)">hands over what he can see:</text>
+      <text x="125" y="122" text-anchor="middle" stroke="none" font-family="JetBrains Mono, monospace" font-size="11">pot: 80 · stake: 23</text>
+      <text x="125" y="140" text-anchor="middle" stroke="none" fill="var(--muted)">in copper, fresh each ask</text>
+
+      <path d="M230 100 L252 100" fill="none" stroke-width="1.2" marker-end="url(#gm-a)"/>
+
+      <!-- session -->
+      <rect x="255" y="40" width="210" height="120" rx="4" fill="var(--paper)" stroke-width="1.2"/>
+      <text x="360" y="62" text-anchor="middle" font-weight="600" stroke="none">2 · the session</text>
+      <text x="360" y="82" text-anchor="middle" stroke="none" fill="var(--muted)">passes the ask on with</text>
+      <text x="360" y="98" text-anchor="middle" stroke="none" fill="var(--muted)">the table's own seeded die,</text>
+      <text x="360" y="114" text-anchor="middle" stroke="none" fill="var(--muted)">so a replay picks the same</text>
+      <text x="360" y="138" text-anchor="middle" stroke="none" fill="var(--muted)">no table rows: not asked</text>
+
+      <path d="M465 100 L487 100" fill="none" stroke-width="1.2" marker-end="url(#gm-a)"/>
+
+      <!-- door -->
+      <rect x="490" y="40" width="210" height="120" rx="4" fill="var(--paper)" stroke="var(--brass)" stroke-width="1.6"/>
+      <text x="595" y="62" text-anchor="middle" font-weight="600" stroke="none">3 · the door</text>
+      <text x="595" y="82" text-anchor="middle" stroke="none" fill="var(--muted)">answers the table key only</text>
+      <text x="595" y="98" text-anchor="middle" stroke="none" fill="var(--muted)">tells nobody</text>
+      <text x="595" y="114" text-anchor="middle" stroke="none" fill="var(--muted)">one entry in the record:</text>
+      <text x="595" y="138" text-anchor="middle" stroke="none" fill="var(--muted)">the answer, the numbers handed</text>
+
+      <path d="M700 100 L722 100" fill="none" stroke-width="1.2" marker-end="url(#gm-a)"/>
+
+      <!-- machine -->
+      <rect x="725" y="40" width="215" height="120" rx="4" fill="var(--paper)" stroke="var(--felt)" stroke-width="1.6"/>
+      <text x="832" y="62" text-anchor="middle" font-weight="600" stroke="none">4 · the guard's machine</text>
+      <text x="832" y="82" text-anchor="middle" stroke="none" fill="var(--muted)">rows that apply, by weight</text>
+      <text x="832" y="104" text-anchor="middle" stroke="none" font-family="JetBrains Mono, monospace" font-size="11">drunk → reckless ×3</text>
+      <text x="832" y="120" text-anchor="middle" stroke="none" font-family="JetBrains Mono, monospace" font-size="11">drunk → sloppy-cheat ×1</text>
+      <text x="832" y="136" text-anchor="middle" stroke="none" font-family="JetBrains Mono, monospace" font-size="11">else → careful-watcher</text>
+
+      <!-- sheet feeds machine -->
+      <rect x="725" y="236" width="215" height="76" rx="4" fill="var(--paper)" stroke-width="1.2"/>
+      <text x="832" y="258" text-anchor="middle" font-weight="600" stroke="none">his own sheet</text>
+      <text x="832" y="276" text-anchor="middle" stroke="none" fill="var(--muted)">holds the status "drunk",</text>
+      <text x="832" y="292" text-anchor="middle" stroke="none" fill="var(--muted)">given by a line said to him</text>
+      <path d="M890 236 L890 163" fill="none" stroke-width="1.2" marker-end="url(#gm-a)"/>
+      <text x="898" y="204" stroke="none" fill="var(--muted)">reads</text>
+
+      <!-- answer returns -->
+      <path d="M775 160 L775 196 L125 196 L125 163" fill="none" stroke="var(--felt)" stroke-width="1.6" marker-end="url(#gm-f)"/>
+      <text x="450" y="188" text-anchor="middle" stroke="none" font-weight="600" fill="var(--felt-ink)">answers with a name: reckless</text>
+
+      <!-- the way -->
+      <rect x="20" y="236" width="445" height="76" rx="4" fill="var(--paper)" stroke="var(--felt)" stroke-width="1.6"/>
+      <text x="242" y="258" text-anchor="middle" font-weight="600" stroke="none">5 · the way, defined on the game</text>
+      <text x="242" y="276" text-anchor="middle" stroke="none" fill="var(--muted)">how to keep · when to watch · whether to turn his worst die</text>
+      <text x="242" y="292" text-anchor="middle" stroke="none" fill="var(--muted)">the table rules play it: roll under the cup, keep, show</text>
+
+      <!-- what a player sees -->
+      <rect x="490" y="236" width="210" height="76" rx="4" fill="var(--paper)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="595" y="258" text-anchor="middle" font-weight="600" stroke="none">what a player sees</text>
+      <text x="595" y="276" text-anchor="middle" stroke="none" fill="var(--muted)">"rolls under the cup"</text>
+      <text x="595" y="292" text-anchor="middle" stroke="none" fill="var(--muted)">"shows 6, 5, 3"</text>
+      <path d="M465 274 L487 274" fill="none" stroke-width="1.2" marker-end="url(#gm-a)"/>
+
+      <line x1="20" y1="336" x2="940" y2="336" stroke="var(--line)"/>
+      <text x="20" y="358" stroke="none" fill="var(--muted)">The machine never sees dice and never picks them. The way never knows who the guard is or what he has drunk.</text>
+      <text x="20" y="376" stroke="none" fill="var(--muted)">Watching is decided once a hand, before his first roll. Keeping and turning are decided before each roll, so a drink changes his next roll.</text>
+      <text x="20" y="394" stroke="none" fill="var(--muted)">Green edges are where something is decided; the brass edge is the record.</text>
+    </g>
+  </svg>
+  </div>
+  <figcaption>Where each part lives, all in rpg-toolkit: the table rules and the ways are <code>rulebooks/dnd5e/tableplay</code>; the session is <code>rulebooks/dnd5e/session</code>; the door (<code>AnswerNow</code>) and the site words are <code>rulebooks/dnd5e/encounter</code>; the machine's rows, weights and conditions are <code>mind/behavior</code>, which knows no table and no rulebook. A guard with no answer plays today's rule, "best-two". A way the table does not have refuses the player's move with a sentence; it never falls back in silence.</figcaption>
+  </figure>
+  <p>Two rulings set this shape. A guard's way of playing carries its own table conditions, and his machine picks between ways (<a href="https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7423553236">ruling 17</a>). And the stakes are available to the machine: "what an author does with that is up to them" (<a href="https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7424996462">ruling 19</a>). "Sometimes" is the machine's weights between ways; a way itself has no chance in it.</p>
+  <p>"Drunk" can be written two ways with pieces that exist. A fact the guard knows marks him for the whole run and changes no roll. A status sits on his sheet, can change his rolls, and ends, for example on a rest. A status that changes nothing leaves no record today, so it cannot be read; a pure marker that ends is a gap the status table's owner has named.</p>
+</section>
+
+<section>
+  <h2>5. The laws, and why each holds</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>law</th><th>why</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The server is the authority.</strong> Nothing from the client is trusted. A request names a move and, for a keep, which dice; never a face, a total or an amount.</td><td>The client is never trusted. Cheating at this table is a move inside the game, met by a roll, never a forged request.</td></tr>
+      <tr><td><strong>The table holds no randomness of its own.</strong> Every face arrives from its caller, and the server's dice are the only dice.</td><td>One die source means one place that decides. A test can hand the table exact faces and check every step.</td></tr>
+      <tr><td><strong>The session owns no rules.</strong> It loads, hands the move to the rules, moves the wallets, records and saves.</td><td>Rules live in the rulebook. The cup, the watch, the turn and the ways all changed the rules package; the session's load, save and record stayed as they were.</td></tr>
+      <tr><td><strong>Coins are conserved.</strong> The pot is the stakes plus the carry; the payouts plus the new carry equal the pot.</td><td>Every coin in a pot came out of a wallet or a purse, and every coin paid goes back into one. A test checks the ledger after every verb.</td></tr>
+      <tr><td><strong>A refused move changes nothing, records nothing and rolls nothing.</strong></td><td>A refusal that spends a die changes what the next roll would have been. Reviews found this twice and both are now pinned by a die source that fails if it is asked.</td></tr>
+      <tr><td><strong>A step is told to those who could see it, and to no one else.</strong> Each step names its audience; a view is built for one viewer.</td><td>What you can see is part of the game. Every place that hands one viewer a view has a test that fails when the view is widened to everyone.</td></tr>
+      <tr><td><strong>A guard is held to the player's rules.</strong> The same cup, the same check, the same audiences, the same turn limit.</td><td>If a guard's cheat were told differently from a player's, the difference would be the tell. One shared path tells both.</td></tr>
+      <tr><td><strong>Asking tells nobody.</strong> When the table asks a guard's machine, no member's story changes.</td><td>A player must not learn that a guard chose, or what he was handed. The record alone holds it, for the author.</td></tr>
+      <tr><td><strong>The author sets it.</strong> The game, the stake, the beat, who sits, each guard's purse, which cheats a table allows and how often, each way of playing, each guard's rows and weights.</td><td>The engine provides the pieces and the author fills them in. A second dice game is new content, not new engine work.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>6. What an author writes</h2>
+  <p>A <em>game</em> is the dice, the round, the score, the cheats it has and the ways it can be played. A <em>table</em> names a game, a stake, the cheats it allows and the creatures seated at it. A <em>guard's rows</em> say which way he plays, and when.</p>
+<pre><code>statuses:
+  drunk: { ... }                      # must change something to be held; see section 4
+
+games:
+  ladys-favor:
+    name: Lady's Favor
+    dice: 5
+    sides: 6
+    keepAtLeast: 1
+    faceScores: [1, 2, 0, 4, 5, 6]
+    wins: low
+    slots: [Wish, Wager, Leap, Favor, Fortune]
+    rollBeatSeconds: 3
+    cheats:
+      - {name: palm, kind: turn, usesPerHand: 3}
+    ways:
+      careful-watcher: { keep: careful, watch: { potAtLeast: "4 sp" } }
+      sloppy-cheat:    { keep: reckless, turn: worst }
+      only-threes:     { keepFaces: [3] }
+
+gameTables:
+  - id: mess-hall-table
+    game: ladys-favor
+    pay: pot
+    stake: "2 sp"
+    cheats: [palm]
+    seats:
+      - {npc: off-duty-gambler-1, purse: "3 gp"}
+      - {npc: off-duty-gambler-2, purse: "3 gp"}
+
+behaviorDefinitions:
+  gambler:
+    recipe: { ... }
+    table:
+      table:                          # the rows a table asks
+        - { when: [{ status: drunk }], play: reckless, weight: 3 }
+        - { when: [{ status: drunk }], play: sloppy-cheat, weight: 1 }
+        - { when: [{ number: { name: pot, at_least: 200 } }], play: only-threes }
+        - { play: careful-watcher }</code></pre>
+  <p>The three built-in ways (<code>best-two</code>, <code>careful</code>, <code>reckless</code>) need no definition. A way keeps by a built-in rule or by faces; it may watch always or when the pot is at least an amount, written as a stake is; it may turn its worst die. A guard who keeps by faces and rolls none of them tops up with his best dice, because the game requires a minimum keep.</p>
+  <p>The compiler refuses, by name and path: a way named like a built-in; a keep rule that does not exist; a face not on the die; a way that turns on a game with no turn cheat; a <code>play:</code> naming a way the guard's own game lacks, whether his rows are his own, his faction's or the default faction's; a <code>status:</code> the site does not declare; a <code>number:</code> a table does not hand (it hands <code>pot</code> and <code>stake</code>). Every value in this example is a placeholder of the lead's: the names of the ways, the weights, the 3-second beat, the three turns, the stakes and purses. They are the operator's to change.</p>
+</section>
+
+<section>
+  <h2>7. The stack, in the order a move travels</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>piece</th><th>what it owns</th><th>what it refuses to know</th><th>state on 2026-12-04</th></tr></thead>
+    <tbody>
+      <tr><td>The screen<br>rpg-dnd5e-web</td><td>The table panel: seats, dice, pot, the cup, the turn picker, the private lines, the result. The studio's timeline row for a table.</td><td>Totals, winners, other seats' hidden dice. It offers a control only where the server would accept it.</td><td><span class="pill done">on dev</span> the panel, the cup, watch and turn, the timeline. <span class="pill now">draft</span> the turn limit and selecting under the cup, <a href="https://github.com/KirkDiggler/rpg-dnd5e-web/pull/1550">rpg-dnd5e-web#1550</a>. <span class="pill next">not started</span> a guard's cup.</td></tr>
+      <tr><td>The wire<br>rpg-api-protos</td><td>The table moves, the table messages and the table step, with who each step is told to. Amounts in copper.</td><td>Any rule.</td><td><span class="pill done">v0.1.307</span></td></tr>
+      <tr><td>The server<br>rpg-api</td><td>Who may move for which character; the conversion to the wire; the content.</td><td>What a move does.</td><td><span class="pill done">on dev</span> through the session's v0.268.0: the cup, watch, turn, the turn limit, sight. <span class="pill next">not yet</span> any guard machine.</td></tr>
+      <tr><td>The session<br><code>rulebooks/dnd5e/session</code></td><td>The run's tables; the host verbs; wallets; the sheet's answers to the encounter (now including the statuses a member holds); the decider that asks a guard's machine.</td><td>Faces, totals, scores, winners, and how any way keeps.</td><td><span class="pill done">v0.269.0</span> asks the machine. <span class="pill now">in review</span> ways, watching and the stakes, <a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2820">rpg-toolkit#2820</a>. <span class="pill now">draft</span> the guard's cup and turn, <a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2821">rpg-toolkit#2821</a>.</td></tr>
+      <tr><td>Authoring, the record and the door<br><code>rulebooks/dnd5e/encounter</code></td><td>Compiling games, tables, ways, statuses and a guard's rows; recording a table step with its audience; the quiet door a table asks through.</td><td>What a die face, a coin or a way means. It mirrors two short lists (the built-in ways, the numbers a table hands) and the session pins them to the table rules' own.</td><td><span class="pill done">v0.321.0</span></td></tr>
+      <tr><td>The guard's machine<br><code>mind/behavior</code></td><td>Rows, weights, conditions; picking among the rows that apply with the caller's die. A row may answer with a way; a condition may read a held status or a handed number.</td><td>Tables, dice games, rulebooks. It does not know what "pot" or "drunk" means.</td><td><span class="pill done">v0.31.1</span></td></tr>
+      <tr><td>The D&amp;D table rules<br><code>rulebooks/dnd5e/tableplay</code></td><td>Coins as money, purses, the cup and its beat, watch, turn, compare, who is told, the note, the turn limit, the ways, guards under the cup, the table tools.</td><td>Anything between calls, and who a guard is. It asks; it is told a name.</td><td><span class="pill done">rulebooks/dnd5e v0.280.1</span></td></tr>
+      <tr><td>The table<br><code>play/tablegame</code></td><td>Seats, the button, kept and showing dice, the pot, the carry, who is paid.</td><td>Any rulebook, any dice, any coin. It never judges a changed face.</td><td><span class="pill done">v0.2.1</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>8. What runs where today</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>thing</th><th>in the engine</th><th>on the server's dev</th><th>on a screen</th></tr></thead>
+    <tbody>
+      <tr><td>A hand of Lady's Favor, the result moment</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>A player's roll under the cup; watching; turning a die; being spotted</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>Tables told by sight; a table out of sight not listed</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>The turn limit (the author's number on the cheat)</td><td>yes</td><td>yes</td><td>draft, waiting on the operator's look</td></tr>
+      <tr><td>The studio timeline's table row</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>A quiet note left with those who saw a cheat</td><td>yes</td><td>yes</td><td>nothing to show; pieces react to it</td></tr>
+      <tr><td>The table tools (fold a seat, unseat, bar, award, fine, call off, close)</td><td>yes</td><td>carried, uncalled</td><td>no</td></tr>
+      <tr><td>A guard asked how he plays; status and number conditions</td><td>yes</td><td>no</td><td>no</td></tr>
+      <tr><td>Authored ways; a guard who watches</td><td>yes; the session's part in review</td><td>no</td><td>no</td></tr>
+      <tr><td>Guards under the cup; a guard who turns a die</td><td>yes in the table rules; the session's part a draft</td><td>no</td><td>no</td></tr>
+    </tbody>
+  </table></div>
+  <p>So no guard plays by a machine on any stack yet, and the studio inspector has nothing to show for one. What stands between: the session's two pieces, the server taking them, and a seated guard on a site being given rows. The second of those pieces changes what a player reads (a guard's roll becomes two lines), so it waits for the operator's look.</p>
+</section>
+
+<section>
+  <h2>9. Numbers</h2>
+  <h3>Pass 1, as of 2026-12-03</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>what</th><th>count</th><th>where it is recorded</th></tr></thead>
+    <tbody>
+      <tr><td>Pull requests merged</td><td class="num">8</td><td>Five slices and three follow-ups: <a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2726">rpg-toolkit#2726</a>, <a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2733">rpg-toolkit#2733</a>, <a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2734">rpg-toolkit#2734</a>.</td></tr>
+      <tr><td>Test functions added in merged pull requests</td><td class="num">86</td><td>Counted from the merged diffs; suite runners and subtests not counted.</td></tr>
+      <tr><td>Real defects the reviews found</td><td class="num">1</td><td>A refused second roll used up dice (<a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2726">rpg-toolkit#2726</a>, <a href="https://github.com/KirkDiggler/rpg-project/issues/1491">rpg-project#1491</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Guards who play by their machines, 2026-12-04</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>what</th><th>count</th><th>detail</th></tr></thead>
+    <tbody>
+      <tr><td>Pull requests merged in rpg-toolkit, each after an independent review</td><td class="num">23</td><td><a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2787">#2787</a> to <a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2817">#2817</a>, less the other lane's. Six of them are tests only, each closing a break a review found uncaught.</td></tr>
+      <tr><td>Reviews that sent a pull request back</td><td class="num">6</td><td>Listed below. One took three rounds.</td></tr>
+      <tr><td>Hands in the reviewer's "look identical" probe</td><td class="num">200</td><td>398 turns by a guard; 158 comparisons of a non-catching seat's whole story and views against an honest guard's; 0 differences (<a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2811#pullrequestreview-6198537072">rpg-toolkit#2811</a>).</td></tr>
+      <tr><td>Existing castle site files changed</td><td class="num">0</td><td>Only the fingerprint of the castle's compiled form moved, twice, each time from a new field on every row.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What the reviews sent back, and why it mattered</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>piece</th><th>what was wrong</th><th>what it would have done</th></tr></thead>
+    <tbody>
+      <tr><td>The door (<a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2791">rpg-toolkit#2791</a>)</td><td>It answered any key, not only the table's.</td><td>Asked under a guard's acting key it returned "hold" and recorded a decision nothing acted on.</td></tr>
+      <tr><td>Ways on a game (<a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2798">rpg-toolkit#2798</a>)</td><td>The check that a guard's way belongs to his own game skipped guards whose rows come from their faction, then guards with no binding at all.</td><td>A site would compile and fail only when the hand was played. Fixed by one shared answer to "which rows does this guard get".</td></tr>
+      <tr><td>A way may watch (<a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2803">rpg-toolkit#2803</a>)</td><td>A move refused for a missing skill checker was refused after earlier guards had rolled.</td><td>A refused move would have used up a die.</td></tr>
+      <tr><td>Status in a routine's conditions (<a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2808">rpg-toolkit#2808</a>)</td><td>The new author's sentence for an unknown word also fired for a typo one level down.</td><td>An author would be pointed at the wrong level.</td></tr>
+      <tr><td>The pot a way watches for (<a href="https://github.com/KirkDiggler/rpg-toolkit/pull/2812">rpg-toolkit#2812</a>)</td><td>Sent back by the lead before review: parsing coins at compile added a dependency between two modules.</td><td>A link that is hard to take back. The pot is now carried as a stake is and turned into copper at launch.</td></tr>
+      <tr><td>The turn limit on the screen (<a href="https://github.com/KirkDiggler/rpg-dnd5e-web/pull/1550">rpg-dnd5e-web#1550</a>)</td><td>Turning a die wiped the dice the player had picked and a queued keep.</td><td>The opposite of what the operator asked for. Being fixed.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>10. The shortcut, and its cost</h2>
+  <p>Lady's Favor is turns and dice: every move is saved with the run, so it needs no live state. The games that come later in the keep are timed and need live sync. For those, the operator's plan is an in-memory store like the cache's, on the one server instance the game runs on today, keeping the server the authority. The operator calls that a shortcut that must be done properly before the game is ever released (<a href="https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085">https://github.com/KirkDiggler/rpg-project/issues/851#issuecomment-7357984085</a>). How it is done properly is not decided.</p>
+  <p>A second shortcut is named in the guard work: guards decide and play inside the player's move. A drink changes a guard's next roll, not the one in progress. Guards taking turns in the world's own time is a later step.</p>
+</section>
+
+<section>
+  <h2>11. What comes next</h2>
+  <ul>
+    <li><strong>A guard you can watch.</strong> The session's two pieces merge; the server takes them; a seated guard on the walk site is given rows; the studio inspector is checked against a real run. Then the operator gives a gambler a drink and watches what he keeps change.</li>
+    <li><strong>The guard's cup on the screen.</strong> With no web change it already reads right: "rolls under the cup", then "shows". Open for the operator's look: how long the pause between the two should be, how the studio's cell for a guard reads, and telling two same-named guards apart in "You saw … turn a die".</li>
+    <li><strong>After a catch.</strong> The note exists and the table tools exist; nothing calls the tools yet, a note cannot yet be passed on about a third person, and stance is still between factions, not between one guard and one player.</li>
+    <li><strong>Known gaps, filed.</strong> A coin amount that overflows compiles and fails at launch (<a href="https://github.com/KirkDiggler/rpg-toolkit/issues/2816">rpg-toolkit#2816</a>); a mapping where a key takes one word gets the raw YAML error (<a href="https://github.com/KirkDiggler/rpg-toolkit/issues/2819">rpg-toolkit#2819</a>); status ids belong to a site, so a status carried into another site matches a row there using the same id.</li>
+    <li><strong>Pass 3.</strong> Raises within limits the author sets, and the studio panel where the author builds a table.</li>
+  </ul>
+</section>
+
+<footer>States and numbers as of 2026-12-04, Pacific. The record: <a href="https://github.com/KirkDiggler/rpg-project/issues/1458">https://github.com/KirkDiggler/rpg-project/issues/1458</a> (the story), <a href="https://github.com/KirkDiggler/rpg-project/issues/851">https://github.com/KirkDiggler/rpg-project/issues/851</a> (the rulings, 1 to 19), <a href="https://github.com/KirkDiggler/rpg-project/issues/1560">#1560</a>, <a href="https://github.com/KirkDiggler/rpg-project/issues/1561">#1561</a>, <a href="https://github.com/KirkDiggler/rpg-project/issues/1562">#1562</a> and <a href="https://github.com/KirkDiggler/rpg-project/issues/1569">#1569</a> (the guard-machine slices), ideas/table-games/design.md (the law of pass 1; it does not yet describe sections 3 and 4).</footer>
+</main>
+<p class="site-nav"><a href="/rpg-project/architecture/">All architecture field notes</a> · <a href="/rpg-project/">Where Everything Meets</a> · <a href="https://github.com/KirkDiggler/rpg-project/blob/main/ideas/table-games/design.md">the design, on GitHub</a></p>
+</body>
+</html>
