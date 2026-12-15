@@ -174,6 +174,28 @@ an author writes, and the architecture component doc with its use cases.
   description to the code. They are docs.
 - A doc in another module of a one-module-per-PR repository is its own PR
   (story skill, "One module per PR").
+- **A component page with drawings drawn from the code** (rpg-toolkit
+  `docs/architecture/`; the page for statuses and effects,
+  `docs/architecture/components/rulebook-dnd5e-status-effects.md`, is the
+  example of the form). Its type boxes are read from the Go source by
+  `docs/architecture/draw`, and each section's claims name their proof in a
+  folded table. When the slice changes a type, a constant or a test such a
+  page shows or cites, run this from the toolkit root before asking for
+  review; it takes seconds:
+
+  ```sh
+  go -C docs/architecture/draw run . -check
+  ```
+
+  It fails when a drawing no longer matches the code or a cited test no
+  longer exists, and says which. Fix it in the same PR: edit the drawing's Go
+  file or the proof row, run `go -C docs/architecture/draw run .`, commit the
+  regenerated SVG. New behaviour of the layer gets its sentence on the page
+  and its row in that section's proof table, naming the test that holds it;
+  a claim is never wider than what its named test asserts. This command is
+  the builder's and the reviewer's to run. It is not a required CI job on
+  every pull request: before a playtest a gate there costs more than a
+  drawing that is a merge late.
 - Parse every mermaid block with mermaid itself before asking for review. No
   browser is needed: run the `mermaid` package under `jsdom` in node, in a
   scratch directory with `npm install mermaid jsdom`:

@@ -128,6 +128,22 @@ reviewer's memory. It is done by a session that did not write the doc.
 - **Every mermaid block is parsed with mermaid itself** at the head, with
   the recipe in the build-slice skill ("Docs of the layers touched"). A block
   that does not parse is a finding.
+- **A page with drawings drawn from the code** (rpg-toolkit
+  `docs/architecture/`): the fields of a type box and the values of a
+  constants box are read from the source by `docs/architecture/draw` and
+  cannot be wrong. Review what is hand-written: the rows of a dashed note
+  box, the values of a box tagged `values`, which field row a line leaves
+  from (a solid line from a field says that field holds or names that
+  shape), the keys, the prose, the red marks. Open the test each proof row
+  names and read what it asserts: **a claim wider than its own proof is a
+  finding** (a test's name taken for its content; "both" where the test
+  covers one; "any" where the code excludes a case).
+- **A code PR that changes a type, a constant or a test name** in rpg-toolkit:
+  run `go -C docs/architecture/draw run . -check` at the head (seconds). A
+  failure is a finding for that PR: the drawing's file or the proof row is
+  brought to the code in the same PR (build-slice skill, "Docs of the layers
+  touched"). This is how the docs are kept honest before a playtest: by the
+  builder's gate and this review, not by a required CI job.
 - **A map or summary for the operator** (a section he is to read, a page of
   questions) is not handed to him before this review is back and its
   findings are fixed.
