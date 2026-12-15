@@ -38,13 +38,13 @@ flowchart TD
 | R2 | settled | Large-world rendering across Studio and play without sacrificing authoring fidelity | KirkDiggler | 2026-12-14 |
 | R3 | deferred-until-rendering-foundation | New ground authoring tools and materials | KirkDiggler | 2026-12-14 |
 | R4 | open | Spatial granularity, batching, material reuse and frame scheduling | — | — |
-| R4a | open | Per-wall reuse of fitted visual parts in local coordinates | — | — |
+| R4a | settled | Studio batches compatible rigid bodies per wall after fitting, in local coordinates; independent doors and unsupported parts keep their own draws | KirkDiggler | 2026-12-15 |
 | R4b | open | Camera depth precision across overview and close work | — | — |
 | R5 | open | Representative workloads, hardware and performance thresholds | — | — |
 
 ## Open
 
 - R4: Which resources are safe to share, what is the smallest useful update unit for each layer, and how does each view retire stale resources? Which content needs continuous frames?
-- R4a: Which combinations of fitted geometry, finish, lighting and permitted visibility can share a draw without loss? See the [doorway walkthrough](README.md#walk-a-doorway-through-a-wall-batch).
+- R4: What additional evidence and lifetime rules does play require before adopting the [Studio wall approach](README.md#walk-a-doorway-through-a-wall-batch) for permitted and remembered stretches?
 - R4b: What depth policy preserves nearby objects and distant overlays across supported devices without slowing navigation?
 - R5: Which measured frame-time, edit-latency, idle and memory budgets hold for the furnished keep and for stress fixtures? What constitutes visual parity for each view?

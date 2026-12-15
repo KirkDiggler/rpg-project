@@ -64,11 +64,11 @@ During a drag, the viewport shows the proposed transform once, including any sup
 
 Two wall faces can use the same stone texture and still need different parts of it. The texture coordinates (UVs) tell the renderer where each vertex lands on the stone pattern. Repeating one mesh exactly can restart the pattern at each joint. Keeping every fitted mesh and material separate can instead make the CPU submit the same work hundreds of times.
 
-Under R4, a candidate renderer compares the finished parts, not just the source asset. Identical rigid parts can share geometry and vary their transforms. Faces with different texture coordinates can keep those coordinates in a combined mesh, at the cost of rebuilding that mesh when a finish changes. Both approaches need compatible shading, clipping and visibility. A swinging door still needs independent motion. The renderer can leave an unusual part on its existing path without denying the author that choice.
+Under R4a, Studio compares the finished parts, not just the source asset. Identical rigid parts can share geometry and vary their transforms. Faces with different texture coordinates can keep those coordinates in a combined mesh, at the cost of rebuilding that mesh when a finish changes. Both approaches need compatible shading, clipping and visibility. A swinging door still needs independent motion. The renderer can leave an unusual part on its existing path without denying the author that choice.
 
 ## Walk a doorway through a wall batch
 
-The proposed unit of reuse is one wall in one view (R4a). `StructuralWallSurfacePieces` resolves spans and openings. `WorldAssetModel` fits each part and applies its finish charts and clipping. The renderer groups the resulting opaque, rigid parts **after** those steps. It does not fit a new wall across an opening.
+In Studio the unit of reuse is one wall in one view (R4a). `StructuralWallSurfacePieces` resolves spans and openings. `WorldAssetModel` fits each part and applies its finish charts and clipping. The renderer groups the resulting opaque, rigid parts **after** those steps. It does not fit a new wall across an opening.
 
 1. Work in a local coordinate frame for the wall. Store the placement of that frame separately. Baking a distant world position into every vertex loses precision when the camera approaches the masonry.
 2. Instance repeated geometry only when its vertex data and effective rendering state match. Otherwise, combine compatible fitted faces while keeping each vertex's existing texture coordinates, including the channels used by normal maps. A texture name or a material object reference alone cannot establish compatibility.
