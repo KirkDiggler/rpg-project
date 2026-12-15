@@ -66,6 +66,22 @@ Two wall faces can use the same stone texture and still need different parts of 
 
 Under R4, a candidate renderer compares the finished parts, not just the source asset. Identical rigid parts can share geometry and vary their transforms. Faces with different texture coordinates can keep those coordinates in a combined mesh, at the cost of rebuilding that mesh when a finish changes. Both approaches need compatible shading, clipping and visibility. A swinging door still needs independent motion. The renderer can leave an unusual part on its existing path without denying the author that choice.
 
+## Walk a doorway through a wall batch
+
+The proposed unit of reuse is one wall in one view (R4a). `StructuralWallSurfacePieces` resolves spans and openings. `WorldAssetModel` fits each part and applies its finish charts and clipping. The renderer groups the resulting opaque, rigid parts **after** those steps. It does not fit a new wall across an opening.
+
+1. Work in a local coordinate frame for the wall. Store the placement of that frame separately. Baking a distant world position into every vertex loses precision when the camera approaches the masonry.
+2. Instance repeated geometry only when its vertex data and effective rendering state match. Otherwise, combine compatible fitted faces while keeping each vertex's existing texture coordinates, including the channels used by normal maps. A texture name or a material object reference alone cannot establish compatibility.
+3. Leave unsupported materials, selection guides, moving leaves and interactive features on their existing paths. Replacing a mesh does not suppress its child details. Preserve the owner's pick targets and the current fallback when a part is missing.
+4. When the opening moves, use the same wall origin for the finish pattern on either side. Replace only affected visual groups, including any dependent finishes. Retire superseded buffers owned by the batch, never the shared source model. A stale completion cannot reintroduce an old opening. Undo uses the same path.
+5. In play, build only from the current permitted stretches and their memory state. If permission shrinks, remove obsolete visuals and targets immediately, even if the replacement is not ready.
+
+The renderer pays for extra buffers when merging faces. Limiting their lifetime to the wall lets an edit replace those buffers without rebuilding the keep. Replacing the fitted wall with a procedural surface instead would also require reproducing chart boundaries, caps, cut-outs and provider-specific details.
+
+## Camera depth and scheduling
+
+Two surfaces can be far enough apart to look correct up close yet compete for the same depth value in an overview. Check the original and candidate under the **same** camera settings. Changing the depth range changes the reference image too. A fixed near plane tuned for the whole keep can clip the wall beside the author. Treat depth policy as a view-wide choice, not a side effect of batching (R4b).
+
 A still view and a moving camera test different things. Scheduling fewer frames saves idle work. It cannot make an expensive moving frame fit its time budget. Conversely, a cheaper frame is still wasted if nothing changes.
 
 ## Edges and likely changes
