@@ -438,7 +438,7 @@ place:
     faction: goblins
     at: [4, 3]
     targeting: closest
-    actions: ["dnd5e:weapons:scimitar"]
+    weapons: ["dnd5e:weapons:scimitar"]
     intimidate: [{ ability: intimidation, dc: 12 }]
     persuade: [{ ability: persuasion, dc: 10 }]
 
@@ -481,7 +481,7 @@ place:
     faction: bandits
     at: [16, 3]
     targeting: closest
-    actions: ["dnd5e:weapons:scimitar", "dnd5e:weapons:light-crossbow"]
+    weapons: ["dnd5e:weapons:scimitar", "dnd5e:weapons:light-crossbow"]
     arrives: { fact: cellar-is-clear }
     on:
       time:
@@ -496,7 +496,7 @@ place:
     faction: bandits
     at: [16, 5]
     targeting: closest
-    actions: ["dnd5e:weapons:light-crossbow"]
+    weapons: ["dnd5e:weapons:light-crossbow"]
     arrives: { fact: cellar-is-clear }
     on:
       time:
