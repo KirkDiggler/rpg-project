@@ -150,6 +150,12 @@ covers every package.
 - Commit in the same turn a gate turns green.
 - A test earns its place by what must break for it to fail. A count pin or
   an assertion that cannot fail is replaced with one that states the fact.
+- A test that pins text pins only our own words. An error sentence written
+  by a standard library or a dependency is not ours: it can differ from one
+  run to the next and from one version to the next. Read what such an error
+  found from its type and fields, and say it in the test's own fixed words.
+  A test that prints refusals is run as separate processes, twenty times,
+  before it is trusted.
 - A slice that ships a new content field, a key the dungeonspec compiles,
   includes in the same slice a studio test that imports the current served
   castle and round-trips it, so the studio keeps every field it does not

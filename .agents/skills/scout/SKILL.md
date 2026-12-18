@@ -41,6 +41,12 @@ only while its question is closed and its reading is narrow.
 ## Using the answer
 
 - Read the quoted lines, not the scout's words about them.
+- A search that finds nothing proves only that this search found nothing.
+  "Nothing reads X" and "nobody calls Y" are judgments: before one is
+  repeated to the operator or written into a brief, the lead names the
+  search that was run and where it looked, or reads the code itself.
+- A scout says where a thing is. What a file does, read whole, is a
+  larger session's work (architecture-page skill).
 - A checked fact goes into the slice issue's "Rests on" with the command or
   `path:line` that proved it, so the builder can run the same check.
 - When the same question is asked a second time, write the script that
