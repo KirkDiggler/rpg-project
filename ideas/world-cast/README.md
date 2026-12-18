@@ -2,7 +2,7 @@
 
 [Story #1871](https://github.com/KirkDiggler/rpg-project/issues/1871) · [Design and rulings](design.md) · [Operator playtest](https://github.com/KirkDiggler/rpg-project/issues/1872)
 
-The Motion Lab lets a reviewer find a body by pack and inspect its motion before an author chooses it in Studio. The lab reuses the private checkpoint demo and the runtime provider. There is no second publisher and no separate movement-style system.
+The Motion Lab lets a reviewer find a body by pack and inspect its motion alongside in-game playtesting (R6). The lab reuses the private checkpoint demo and the runtime provider. There is no second publisher and no separate movement-style system.
 
 ## Component shape
 
@@ -13,7 +13,8 @@ flowchart TB
     A[Checkpoint manifest] --> S
     P[NPC manifest and activity profiles] --> S
     S -->|review metadata and allowed GLBs| L[Motion Lab]
-    L -->|review evidence| V[Provider verification and promotion]
+    R --> V[Provider verification and promotion]
+    L -. optional feedback .-> V
     V --> P
   end
   subgraph rpg-dnd5e-web
@@ -30,9 +31,9 @@ flowchart TB
 | Component | Owns | Input → output | Refuses |
 |---|---|---|---|
 | Private inventory | Candidate identity and provenance | Archive, member and body name → roster row; animation archive, target and member → motion row | A filename group is not a playable activity. |
-| Lab server | Local review projection | Roster row plus explicit runtime match → pack, body, availability, reviewed file handles or reason; checkpoint manifest → demo models | No arbitrary filesystem paths, ZIP downloads or inferred rig matches. |
+| Lab server | Local review projection | Roster row plus explicit runtime match → pack, body, availability, allowlisted file handles or reason; checkpoint manifest → demo models | No arbitrary filesystem paths, ZIP downloads or inferred rig matches. |
 | Lab viewer | Selected preview and playback | Model handle plus embedded clips or a verified activity library → visible model and available controls | No previous model under a new label; no promotion by clicking play. |
-| Asset provider | Binding, reviewed defaults and publication | Standing GLB, joint hierarchy, rest transforms, inverse binds and review evidence → approved appearance and activity metadata | No new compatibility from identical joint counts. |
+| Asset provider | Binding, reviewed defaults and publication | Standing GLB, joint hierarchy, rest transforms, inverse binds and functional checks → playable appearance and activity metadata | No new compatibility from identical joint counts. |
 | Studio and encounter storage | Individual placement intent | Catalog choices → appearance ref, optional resting `defaultActivityRef` and optional walk ref → saved placement | No GLB paths or changes to monster rules. |
 | Playback | Visible motion | Placement refs, `NpcActivityProfile` and travel state → sequenced clips | No pathfinding or gameplay speed decisions. |
 
