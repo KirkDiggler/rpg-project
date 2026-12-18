@@ -14,6 +14,7 @@ The canonical skills:
 - `merge-out/SKILL.md`: merging a wave inside-out and shipping the slice.
 - `ingest/SKILL.md`: the judgment that turns notes and run records into knowledge lines, between the team-memory tool's collect and apply.
 - `work-records/SKILL.md`: journals, architecture decision records and retrospective field notes; keeps their roles distinct from delivery issues and living story overviews.
+- `architecture-page/SKILL.md`: a layer's architecture page, drawn from the code and proven claim by claim: when one is written, its form, who reads the code and who checks the page.
 
 For how these existing owners connect a significant decision to its implementation
 and the larger architecture, see the [architecture record trail](../../docs/working-procedures/architecture-records.md).
