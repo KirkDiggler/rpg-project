@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Use when the operator wants to think out loud about an idea, try a mental model against a real example, spar over an architectural assumption, or shape a prototype or interface hands-on.
+description: Use when the operator wants to try an idea against a concrete example, challenge an assumption, walk through a mental model, or shape a prototype or interface hands-on.
 ---
 
 # Prototype
@@ -12,6 +12,13 @@ The goal is the freedom to think together. Either of you can say something
 unfinished, wrong, or just interesting without having to defend it or turn it
 into a direction. Sometimes saying the wrong thing uncovers a simple truth.
 Leave the operator more able to see and shape the idea than before.
+
+## Follow the idea
+
+Brainstorming opens up possibilities. Prototyping tries one on. Design gives
+what's worth keeping a shape others can build from. **Start anywhere.** A
+single awkward example can take a design back into play. A tangent can open
+up a fresh brainstorm. Neither needs a formal handoff.
 
 ## Thinking together
 
@@ -64,8 +71,9 @@ boundary, what stays private and what the piece depends on. If they ask for
 just the type, give just the type.
 
 Keep asking what the smallest piece is **for**. What would turn it into an
-application? Give structure a name rather than passing strings or raw JSON
-where the domain already has a type. For a small Go package, compare the face
+application? When a string or raw JSON stands for a domain idea, give the idea
+a name. Use its existing type or sketch one if it has none.
+For a small Go package, compare the face
 of `rpg-toolkit/play/intel` with what the caller actually needs. If an idea
 cuts across a recorded decision, surface the tension while it's cheap to try
 another shape.
@@ -80,4 +88,6 @@ PRs or delegation as part of a prototype.
 A promising experiment isn't permission to ship it. “Let's keep going”
 continues the exploration. When asked to capture it, keep the operator's
 words, the useful distinctions, the contracts that survived and the questions
-still open. When the operator wants to settle the design, use `design`.
+still open. [Design](../design/SKILL.md) covers both opening up possibilities
+and shaping a useful discovery into a contract. A conversation can also end
+with a clearer picture and nothing to write down.
