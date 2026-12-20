@@ -12,10 +12,10 @@ flowchart TB
     Library[Asset Library] --> Edit[Cast editor]
     Cast[StudioCast] --> Edit
     Inspector[StudioArrangePanel] --> Edit
-    Edit --> Defaults[Site roles and member choices]
-    Defaults --> Palette[StudioCreaturePalette]
-    Palette -->|place| Site[RoomDraftDocument]
-    Defaults -->|resolve shared and individual edits| Site
+    Edit --> Members[Site roles and members]
+    Members --> Palette[StudioCreaturePalette]
+    Palette -->|place with chosen look| Site[RoomDraftDocument]
+    Members -->|explicit assignments| Site
     Site -->|select actor| Inspector
   end
   subgraph Toolkit
@@ -30,18 +30,18 @@ flowchart TB
 
 | Owner | Input → output | Boundary |
 |---|---|---|
-| Studio Cast editor | Role defaults, curated looks and individual edits → authored choices | A role needs identity independent of the rulebook `ref`. The current `CastMember` groups by that ref; adding more recipes to `scene.creaturePalette` alone does not create distinct roles. |
+| Studio Cast editor | Role membership, curated looks and explicit assignments → authored choices | A role needs identity independent of the rulebook `ref`. The current `CastMember` groups by that ref; adding more recipes to `scene.creaturePalette` alone does not create distinct roles. |
 | Published appearance catalog | `GeneratedNpcAppearance` and supported choices → exact `appearanceRef` | A family is a source of looks, not the author’s collection. Missing explicit choices need a visible explanation, not a replacement body. |
-| Studio placement | A specific member or role selection plus a map cell → actor declaration and bindings | The actor ID survives a rename or costume change. The selection must not rewrite another actor’s defaults. |
+| Studio placement | A specific member or role selection plus a map cell → actor declaration and bindings | The actor ID survives a rename or costume change. A shuffled look must not change either actor’s assignments. |
 | Conversations | Shared `conversations` lines, carrier `use` and personal lines → speech available to a speaker | The engine identifies carriers. Editing one greeting must not fork or overwrite an entire shared conversation. |
 | Behaviour authoring | Shared definitions and individual choices → ordered `behaviors` bindings with actor-local attachment IDs | A row bundle is not a machine attachment. The editor must distinguish a missing list from an explicit empty list. |
 | Toolkit compiler and composer | Bindings, recipe inputs, actor state and events → independent machine progress and action selection | Reject duplicate local attachment IDs and ambiguous physical state authority. Studio must not rerun the decision to explain it. |
 
 ## Walk one thing through
 
-At the keep’s [Lady’s Favor table](../../keep-dungeon/design.md#mess-hall-and-ladys-favor), choose a noble, guard and merchant. Leave seats for players. Pick the merchant’s look from the site collection. A choice such as `dnd5e:npcs:village:male-01-style-03-b` becomes the placement’s `appearanceRef`, not the key for the person. Give this merchant a name, an individual greeting and assassin rules. A second merchant keeps the shared greeting and ordinary rules. Reopening the site must recover which choices are personal, not just two flattened copies (C2–C5).
+At the keep’s [Lady’s Favor table](../../keep-dungeon/design.md#mess-hall-and-ladys-favor), choose a noble, guard and merchant. Leave seats for players. Pick the merchant’s look from the site collection. A choice such as `dnd5e:npcs:village:male-01-style-03-b` becomes the placement’s `appearanceRef`, not the key for the person. Give this merchant a name, an individual greeting and assassin rules. A second merchant keeps the shared greeting and ordinary rules. Shuffle the merchant’s look and reopen the site. The name, rules, greeting and behaviour assignments still belong to the same actor (C2, C4, C5, C7).
 
-Give the guard a leadership behaviour as well as ordinary duty. A later edit to duty still reaches that guard. In the QA castle, use the posted gate guard as the harder check: adding leadership must not transfer control of the doorway from the post routine. Where state-bound permissions need a source, `behaviorState` names one attachment. Another guard can run the same duty definition with independent progress (C6).
+Assign Duty to two guards. Put Leadership before Duty on just one. Both reference the same Duty definition; editing its steps changes both guards’ instructions for the next run. Removing Leadership from the first guard leaves Duty on both. Changing either guard’s role does not rebuild the list. In the QA castle, use the posted gate guard as the harder check: adding leadership must not transfer control of the doorway from the post routine. Where state-bound permissions need a source, `behaviorState` names one attachment. Another guard can run the same duty definition with independent progress (C8).
 
 When relevant intel lands, the composer previews the machines. On an action opportunity the first requesting attachment in priority order gets the selection. Data-only transitions can commit alongside it. If its table has no eligible row, the next machine does not get a second draw. Adding leadership therefore needs an intentional position, not merely another checkbox.
 
@@ -60,12 +60,12 @@ When relevant intel lands, the composer previews the machines. On an action oppo
 | Approach | Benefit | Cost |
 |---|---|---|
 | Keep grouping by rules and shuffle one body’s palettes | Little editor work | Authors cannot distinguish two Commoner-based roles or curate across bodies. |
-| Copy a complete character on placement | Simple runtime input | Later changes cannot distinguish inherited values from deliberate personal choices. |
-| Preserve role links and exceptions, resolve for play (proposed) | Shared changes remain useful and the engine receives concrete actors | Studio must preserve provenance, report conflicts and show the effective order. The storage contract remains open. |
+| Inherit lists from a cast role | One role edit changes many assignments | Authors must reason about overrides and conflicts when changing roles. |
+| Assign reusable definitions explicitly | Authors see the actual list and can change one person without changing a role | Authors choose the order and must deliberately assign a new routine to each intended user. |
 
 ## Edges and changes
 
-`behaviors` omitted inherits the faction’s whole list; an explicit list replaces it, and `[]` clears it. Appending only leadership to an otherwise inherited guard would lose duty. Role inheritance is an authoring problem, not a change to that runtime rule. A saved run retains its own materialized configuration and progress; editing the source site is not live mutation of that run.
+Cast roles do not supply behaviour. Existing sites have a separate engine rule: `behaviors` omitted uses the faction’s whole list; an explicit list replaces it, and `[]` clears it. Writing only Leadership for a guard whose faction supplies Duty loses Duty. Preserve omission on unrelated edits. To retain both explicitly, the list must name both and preserve the correct physical authority. A saved run retains its own materialized configuration and progress; editing the source site is not live mutation of that run.
 
 New looks belong to the provider and catalog. New role collections and the scope of shuffle belong to Studio. New decision semantics belong to the toolkit. The open questions in [the design](design.md#open) separate those changes from a storage or migration commitment.
 
