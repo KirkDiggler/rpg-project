@@ -1,6 +1,6 @@
 ---
 name: design
-description: Use when a session designs anything — a new capability, a changed shape, a rules or schema change, an ideas/ design doc, a refactor that moves a seam, or an explanation of a design's contracts, seams and trade-offs for a teammate. Governs open brainstorming, collaborative design, a checked implementation plan authorized by that design, and execution with architectural-gap judgment. Keeps the design doc law and the case file in the PR.
+description: Use when brainstorming what possibilities are worth exploring, shaping or documenting a design, or explaining its contracts and trade-offs. Covers new capabilities, rules or schema changes, refactors that move a seam, checked implementation planning and architectural-gap judgment during execution.
 ---
 
 # Design
@@ -19,9 +19,11 @@ a shortlist of approaches, rulings or a design document. Check facts when they
 matter, but do not turn each possibility into a code investigation or plan.
 An interesting idea is not an approved requirement or permission to implement.
 
-Follow the operator's move toward making an idea concrete; if that intent is
-unclear, ask whether to keep exploring or start shaping it. This is a conversational
-transition, not a new approval ceremony. Exploration can reopen during design.
+Follow what the operator is doing. When they try one possibility against an
+example or challenge an assumption, [prototype](../prototype/SKILL.md) fits,
+even halfway through a design. When there's something they want to keep,
+shape it together. They can start with a contract, go back to throwing noodles,
+or leave a thought there. No required sequence or handoff question.
 
 When a cut of the design is replaced by a later one, the design keeps one
 sentence of the old cut and the operator's words that moved it. A design that
