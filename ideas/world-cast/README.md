@@ -4,6 +4,8 @@
 
 The Motion Lab lets a reviewer find a body by pack and inspect its motion alongside in-game playtesting (R6). The lab reuses the private checkpoint demo and the runtime provider. There is no second publisher and no separate movement-style system.
 
+For the author’s side of the library, see [Site cast authoring](cast-authoring/README.md): [brainstorm](cast-authoring/brainstorm.md) and [design](cast-authoring/design.md). A body supplies a look; a cast member is the person who wears it.
+
 ## Component shape
 
 ```mermaid
