@@ -49,6 +49,14 @@ At the next seat, give Nobles an arms-folded idle. Collect one look with no idle
 
 The placement’s `defaultActivityRef` can express the resolved activity, but it cannot by itself tell Studio where that choice came from. A list of exact body refs alone cannot distinguish two versions of the same outfit with different idles. Keep the editor’s saved look separate from the published appearance reference. Studio tracks the source separately from the resolved idle. Changing Nobles to Thoughtful shows how many people qualify. The author can update those people and the list together, or change the list alone. Two nobles can both have folded arms while only one qualifies: an explicit choice stays personal even when its value matches the default. An older placement without a source is never matched by costume or name (C10).
 
+## The same choices as character creation
+
+For a Village merchant, select the outfit and complexion, try a hairstyle, add a beard and change the hair color. Choosing bald keeps the beard. Choosing clean-shaven keeps the hair. Collect both versions in Nobles with different resting activities. Each portrait, preview, placement and observed character in play must show its own choices. Downing either person must not bring back the starting hairstyle (C11).
+
+Reuse the player editor’s distinction between default, explicitly absent and a selected style. Share thumbnail and color controls where their inputs match. Player customization finds a profile by race and class; NPCs instead use the body’s published options. A player hairstyle is not evidence that it fits a Village head.
+
+The provider supplies a body without permanent hair for composable looks, same-pack fitted parts and supported colors. The proposed catalog maps each complete appearance reference to a combination of shared resources. No model per permutation, no parsing names for parts and no private workshop URLs. The standing renderer needs a verified head binding, while the static downed model needs its own verified placement. The authored site and the observer’s roster still carry the opaque appearance reference under [NPC appearance R2–R6](../../npc-appearance-ref/design.md). Unsupported combinations are unavailable, not requests to draw a different person.
+
 ## Separations that look like one thing
 
 | Question | Authority |
@@ -77,6 +85,7 @@ New looks belong to the provider and catalog. New role collections and the scope
 
 | Concern | Source |
 |---|---|
+| Player controls and accessory requirements | `rpg-dnd5e-web/src/character/creation/components/HairStyleGrid.tsx`, `src/character/customization/hairCustomization.ts`, `src/components/hex-grid/skinnedAccessory.ts` |
 | Role grouping, default family, shuffle | `rpg-dnd5e-web/src/concepts/world-building/cast.ts` — `defaultLookFamily`, `shuffleCastLooks` |
 | Authoring surfaces | `rpg-dnd5e-web/src/concepts/encounter-studio/` — `StudioCast`, `StudioCreaturePalette`, `StudioArrangePanel`, `NpcLookPicker` |
 | Shared speech and machine editing | Same directory — `StudioSharedLines`, `StudioInteractions`, `StudioBehaviours`, `MachineStateEdit` |

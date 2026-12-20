@@ -12,6 +12,7 @@ flowchart LR
   Role -. groups .-> Person
   Definitions[Reusable behaviours] -->|explicit ordered assignments| Person
   Role --> Pool[Curated looks]
+  Parts[Published body, parts and colors] -->|compatible choices| Editor
   Pool -->|choose or shuffle a configured look| Placement[Placed actor]
   Pool -->|default idle| Idle[Presentation choices]
   Person -->|individual override| Idle
@@ -36,6 +37,8 @@ flowchart LR
 
 - **C10.** Changing a collection idle affects future placements. Updating existing placements is an explicit author choice with a count and one undo. Only compatible people placed from that collection using its default qualify. Saved-look choices, individual choices and placements with no known source are protected. A person can return to the collection default without linking behaviour.
 
+- **C11.** The Cast Library composes a look as character creation does. Hair and facial hair are independent choices, including no hair and no beard where supported. A shared hair color applies to hair and beard without recoloring skin or clothing. The selected NPC body determines available parts, never the actor’s rules or player race. One exact published appearance reference resolves the complete visual choice, including when downed. Existing appearances keep their original appearance and identity.
+
 ## Rulings
 
 | ID | status | scope | ruled by | date |
@@ -50,6 +53,7 @@ flowchart LR
 | C8 | settled | Explicit ordered assignments to shared definitions | KirkDiggler | 2026-12-19 |
 | C9 | settled | Collection idle, saved look and individual presentation override | KirkDiggler | 2026-12-19 |
 | C10 | settled | Opt-in bulk update for eligible collection idles | KirkDiggler | 2026-12-19 |
+| C11 | settled | Character-creation-style composition of supported NPC looks | KirkDiggler | 2026-12-19 |
 
 ## Open
 
