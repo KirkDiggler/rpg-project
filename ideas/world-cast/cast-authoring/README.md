@@ -45,6 +45,10 @@ Assign Duty to two guards. Put Leadership before Duty on just one. Both referenc
 
 When relevant intel lands, the composer previews the machines. On an action opportunity the first requesting attachment in priority order gets the selection. Data-only transitions can commit alongside it. If its table has no eligible row, the next machine does not get a second draw. Adding leadership therefore needs an intentional position, not merely another checkbox.
 
+At the next seat, give Nobles an arms-folded idle. Collect one look with no idle choice and another with a drinking idle. The first uses folded arms and the second drinks. Override just one seated noble’s idle; the other noble and both stored looks stay unchanged. A drinking animation spends no item and changes no intel (C9).
+
+The placement’s `defaultActivityRef` can express the resolved activity, but it cannot by itself tell Studio where that choice came from. A list of exact body refs alone cannot distinguish two versions of the same outfit with different idles. Keep the editor’s saved look separate from the published appearance reference. The lifecycle of a later default edit remains open.
+
 ## Separations that look like one thing
 
 | Question | Authority |

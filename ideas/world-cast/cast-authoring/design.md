@@ -12,7 +12,10 @@ flowchart LR
   Role -. groups .-> Person
   Definitions[Reusable behaviours] -->|explicit ordered assignments| Person
   Role --> Pool[Curated looks]
-  Pool -->|choose or shuffle| Placement[Placed actor]
+  Pool -->|choose or shuffle a configured look| Placement[Placed actor]
+  Pool -->|default idle| Idle[Presentation choices]
+  Person -->|individual override| Idle
+  Idle --> Placement
   Person --> Placement
   Placement --> Site[Authored site]
   Site --> Engine[Rules, conversations and behaviours]
@@ -29,6 +32,8 @@ flowchart LR
 - **C5.** A person can carry shared conversations and individual lines. A local edit does not rewrite the shared conversation. Display names do not identify speakers or select rules.
 - **C8.** Each person’s explicit behaviour list references reusable definitions in priority order. Editing a shared definition changes what its users run; assigning, removing or reordering a reference changes only that person’s list. Leadership belongs only to the guards given that assignment. The engine owns responses to landed intel, action selection and each actor’s progress. An animation is not an action.
 
+- **C9.** A look collection can specify a default idle. A saved look can specify its own idle, and an individual placement can override it. The most specific choice wins: placement, saved look, collection, then natural appearance idle. Shuffle draws a configured look, not a separate random animation. An unsupported explicit idle is reported, not silently replaced. Presentation choices never assign a behaviour or trigger a game action.
+
 ## Rulings
 
 | ID | status | scope | ruled by | date |
@@ -41,9 +46,12 @@ flowchart LR
 | C6 | superseded | Inherited behaviours and individual additions → C8 | KirkDiggler | 2026-12-19 |
 | C7 | settled | Independent members, no cast-role inheritance | KirkDiggler | 2026-12-19 |
 | C8 | settled | Explicit ordered assignments to shared definitions | KirkDiggler | 2026-12-19 |
+| C9 | settled | Collection idle, saved look and individual presentation override | KirkDiggler | 2026-12-19 |
+| C10 | open — on the story | Effect of later collection idle edits on placed people | — | — |
 
 ## Open
 
+- **C10 · Default edits:** Does changing a collection idle affect only future placements or also existing people who have no explicit idle of their own?
 - **Identity lifecycle:** How does a placed extra become a reusable named member? What remains when their last placement is removed? Can the same unique person occupy two placements?
 - **Shuffle scope:** How does an author protect a deliberate selection, and how does the editor handle incompatible explicit activities during a shuffle without silently dropping them?
 - **Existing sites:** How does an author turn a faction-supplied list into explicit assignments while seeing which behaviour owns a post?
