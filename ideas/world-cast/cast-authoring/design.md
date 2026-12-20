@@ -34,6 +34,8 @@ flowchart LR
 
 - **C9.** A look collection can specify a default idle. A saved look can specify its own idle, and an individual placement can override it. The most specific choice wins: placement, saved look, collection, then natural appearance idle. Shuffle draws a configured look, not a separate random animation. An unsupported explicit idle is reported, not silently replaced. Presentation choices never assign a behaviour or trigger a game action.
 
+- **C10.** Changing a collection idle affects future placements. Updating existing placements is an explicit author choice with a count and one undo. Only compatible people placed from that collection using its default qualify. Saved-look choices, individual choices and placements with no known source are protected. A person can return to the collection default without linking behaviour.
+
 ## Rulings
 
 | ID | status | scope | ruled by | date |
@@ -47,11 +49,10 @@ flowchart LR
 | C7 | settled | Independent members, no cast-role inheritance | KirkDiggler | 2026-12-19 |
 | C8 | settled | Explicit ordered assignments to shared definitions | KirkDiggler | 2026-12-19 |
 | C9 | settled | Collection idle, saved look and individual presentation override | KirkDiggler | 2026-12-19 |
-| C10 | open — on the story | Effect of later collection idle edits on placed people | — | — |
+| C10 | settled | Opt-in bulk update for eligible collection idles | KirkDiggler | 2026-12-19 |
 
 ## Open
 
-- **C10 · Default edits:** Does changing a collection idle affect only future placements or also existing people who have no explicit idle of their own?
 - **Identity lifecycle:** How does a placed extra become a reusable named member? What remains when their last placement is removed? Can the same unique person occupy two placements?
 - **Shuffle scope:** How does an author protect a deliberate selection, and how does the editor handle incompatible explicit activities during a shuffle without silently dropping them?
 - **Existing sites:** How does an author turn a faction-supplied list into explicit assignments while seeing which behaviour owns a post?

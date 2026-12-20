@@ -47,7 +47,7 @@ When relevant intel lands, the composer previews the machines. On an action oppo
 
 At the next seat, give Nobles an arms-folded idle. Collect one look with no idle choice and another with a drinking idle. The first uses folded arms and the second drinks. Override just one seated noble’s idle; the other noble and both stored looks stay unchanged. A drinking animation spends no item and changes no intel (C9).
 
-The placement’s `defaultActivityRef` can express the resolved activity, but it cannot by itself tell Studio where that choice came from. A list of exact body refs alone cannot distinguish two versions of the same outfit with different idles. Keep the editor’s saved look separate from the published appearance reference. The lifecycle of a later default edit remains open.
+The placement’s `defaultActivityRef` can express the resolved activity, but it cannot by itself tell Studio where that choice came from. A list of exact body refs alone cannot distinguish two versions of the same outfit with different idles. Keep the editor’s saved look separate from the published appearance reference. Studio tracks the source separately from the resolved idle. Changing Nobles to Thoughtful shows how many people qualify. The author can update those people and the list together, or change the list alone. Two nobles can both have folded arms while only one qualifies: an explicit choice stays personal even when its value matches the default. An older placement without a source is never matched by costume or name (C10).
 
 ## Separations that look like one thing
 
