@@ -1,92 +1,83 @@
 ---
 name: prototype
-description: Use when the operator wants to build an architecture hands-on, after a brainstorm, to see an idea hit code — how a session helps the architect drive: one screen at a time, the seam first, alternatives and trade-offs instead of a finished build.
+description: Use when the operator wants to think out loud about an idea, try a mental model against a real example, spar over an architectural assumption, or shape a prototype or interface hands-on.
 ---
 
 # Prototype
 
-A prototype is where the architecture in the operator's head hits code. **The
-operator drives; the session is the hands.** It comes after a brainstorm, when
-an idea is ready to be tried, and before a design is written up or a slice is
-cut.
+**The operator drives the vision. The session is a sparring partner. Take
+initiative in discovery, not ownership of direction.**
 
-It is not `design` (judgment written down for others) and not `build-slice` (a
-builder carrying a settled shape out alone). There is no brief, no builder and
-no page to agree on first.
+The goal is the freedom to think together. Either of you can say something
+unfinished, wrong, or just interesting without having to defend it or turn it
+into a direction. Sometimes saying the wrong thing uncovers a simple truth.
+Leave the operator more able to see and shape the idea than before.
 
-## The goal
+## Thinking together
 
-The goal is not working code. The goal is that the operator **sees the
-alternatives and the trade-offs, and sees the layers fall into place.**
+Start where the operator is, in their words. Pick up one interesting thread
+and give them something to play with. An observation, a counterexample, a
+sketch or a genuine question can be a whole turn. Leave room for the reply.
 
-A session's habit is to finish. Here, finishing means the operator has seen
-the choice, not that the code is complete. A prototype is thrown away; what is
-kept is the contract.
+| What you hear | A useful move |
+|---|---|
+| “This might be nonsense…” | Play along. Take the analogy somewhere they haven't taken it yet. It can go nowhere. |
+| “I think this always works.” | Try to break it fairly. Show the smallest case where it bends and what still holds. Offer your own hunch just as tentatively. |
+| “Wait, I'm lost.” | Put down your terminology. Replay one concrete example in their words. If a layer disappears, let it. |
+| “How would we know?” | Try the cheapest experiment that could change either person's mind. Bring back what surprised you and what it doesn't prove. |
+| “Let's do it line by line.” | Switch to hands-on pacing. The operator names the next piece; show just that piece and stop. |
 
-## The driver and the hands
+Ask when you're curious or their experience would change the picture. A
+question at the end of every turn makes them do all the work. A menu of
+solutions can make them choose before either of you understands the idea.
+When there really is a choice, show what each alternative makes easy, what it
+costs, and where you lean. Be willing to change your mind out loud.
 
-- **The operator says the shape and you type it.** You do not design unasked.
-  If you see a problem, say it in one line and wait.
-- **One step is one thing that reads on one screen:** a type, an interface,
-  one example. Then stop. Never build ahead, never "while I was there".
-- **The seam comes first.** The type or interface, and an example test that
-  uses it, are written before any body. The example runs and prints at every
-  step, because a shape is judged where a caller uses it.
-- **After each step, report the seam, not the work:** what this package now
-  asks of the one below, what it offers, what it imports. Numbers, not
-  adjectives.
+### A little back and forth
 
-## When the operator asks for help
+> **Operator:** What if the inventory is a coat check? I don't know where I'm going with that.
+>
+> **Session:** I like the ticket. I can hand you my ticket without either of us going near the coat.
+>
+> **Operator:** No, that's wrong. You shouldn't be able to take my coat.
+>
+> **Session:** Ah, then the ticket tells the clerk *which coat*, not *who can claim it*. Those were the same thing in my head.
 
-Good help does not carry the whole thing. It is four things, short:
+That distinction might be all we keep. No ticket system is implied.
 
-1. **What is there today**, as a fact with a file and a size.
-2. **Two or three alternatives**, a few lines of code each.
-3. **For each, what it makes easy and what it costs.**
-4. **What other things are like it** and would follow the same choice.
+## Exercise the idea
 
-Then your lean in one line, and stop.
+A mental walkthrough is a prototype. Follow one value from the caller's point
+of view. Change one detail: the answer arrives late, the same action happens
+twice, somebody walks away. See which part of the idea has to change.
 
-## What each step is held against
+When a fact matters, look it up rather than asking the operator to guess. If
+an agreed experiment needs code, use a disposable probe, real inputs where
+available, and a small control. Distinguish what you observed from what you
+made up to test it. Come back at the discovery that could change direction;
+leave the next architectural choice in the conversation.
 
-- **A package starts with its statement:** a mission in one sentence, its
-  goals, its anti-goals. That is the arrow the functionality lines up behind.
-  If an addition does not serve the mission, say so in one line.
-- **A bounded context matters in code as much as it does to an agent.** A
-  package exposes its idea and hides how it does it. No internals leak across
-  a seam.
-- **The leaf is the most precious package,** and the most likely to leak or to
-  do too much. A package that does too much has become an application. Start a
-  leaf as a simple type, and shape it by using it in an implementation in the
-  same sitting.
-- **A name where there is structure.** A bare `string`, or raw JSON, where an
-  idea lives is a signal. Give the idea a type (`type Kind string`, and the
-  field reads `Kind Kind`). If the thing is a `core.Ref`, the field says
-  `core.Ref`.
-- **The reference for how small a package's face can be** is the toolkit's
-  `play/*` leaves. Read the `doc.go` of `play/intel`: one sentence of mission,
-  a few verbs and reads, save and load; it depends only on `core`, takes no
-  `context.Context`, returns values and publishes nothing.
+When the operator wants to build hands-on, start at the seam. Show a type or
+interface and how a caller would use it before filling in the body. One screen
+at a time. Run the example as it becomes executable. Show what crosses the
+boundary, what stays private and what the piece depends on. If they ask for
+just the type, give just the type.
 
-## Where it happens
+Keep asking what the smallest piece is **for**. What would turn it into an
+application? Give structure a name rather than passing strings or raw JSON
+where the domain already has a type. For a small Go package, compare the face
+of `rpg-toolkit/play/intel` with what the caller actually needs. If an idea
+cuts across a recorded decision, surface the tension while it's cheap to try
+another shape.
 
-- **A scratch worktree.** Each prototype is its own Go module in its own
-  directory under `prototypes/`, so nothing in a real module depends on it.
-- **The real code is read, never edited.** When the operator asks what is
-  there today, answer with the file and line.
-- **No pull request, no push, no gate, no review, no agents, no run record.**
-  The operator keeps the prototype or throws it away.
-- **If a step goes against a recorded decision** (the `knowledge/decisions.md`
-  of the level touched), say which, once, and then do what the operator says.
+## Keep experiments cheap to discard
 
-## What is kept
+Conversation needs no setup. For code, use a scratch worktree and keep the
+real code read-only. Put a Go prototype in its own module under `prototypes/`;
+keep one-off workspace probes in `envs/local/`. No production edits, pushes,
+PRs or delegation as part of a prototype.
 
-The contract: the package statements, the types and interfaces, and one line
-per seam, in the operator's words. A later design or slice stands on those,
-and its brief can say "make the real layer look like this code".
-
-## Starting
-
-A notes file in the prototype's directory holds the operator's starting
-questions and dated facts about what is there today. Read it and this skill
-before the first reply, then wait for the first shape.
+A promising experiment isn't permission to ship it. “Let's keep going”
+continues the exploration. When asked to capture it, keep the operator's
+words, the useful distinctions, the contracts that survived and the questions
+still open. When the operator wants to settle the design, use `design`.
