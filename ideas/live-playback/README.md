@@ -1,6 +1,6 @@
 # Following a live timeline
 
-[Playback director #1378](https://github.com/KirkDiggler/rpg-project/issues/1378) · [Design](design.md) · [Brainstorming and encounter experiments](brainstorming.md)
+[Playback director #1378](https://github.com/KirkDiggler/rpg-project/issues/1378) · [Design](design.md) · [Brainstorming and encounter experiments](brainstorming.md) · [Act inventory](act-inventory.md)
 
 The director can be writing the end of a fight while the player is still watching the archer walk. The timeline buffers the difference. It takes the story this seat already receives and gives several renderers a common answer to **what can I show now?** It needs neither a new server stream nor a server clock for animations.
 

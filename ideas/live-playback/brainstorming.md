@@ -135,6 +135,43 @@ state B      fall                 waiting for damage shown
 
 If the fall is still waiting, look for a snapshot or rendering path that bypassed the hold. If it already released, look at the dependency and which report satisfied it. That's the value of preserving cue origins and reasons. An inspector can't prove what pixels were painted.
 
+## Whose world are we playing back?
+
+Kirk put it this way: “I see hexes you have not yet because I moved into the next room.” Even at the same point in the encounter, the two of us can have different maps. If I last saw a skeleton at the door, my map can remember it there while yours shows it across the room. Neither of us should learn its hidden position by replaying the other's history.
+
+**Fold what this player learned. Play what they experienced while learning it.** A footstep sound and a discovery can use the same landing. Only the discovery belongs in the restored map. A remembered figure keeps the observation this seat last had, not a live figure with a translucent material. A friend telling me something doesn't by itself make it my own observation.
+
+```text
+                         one player's released moment
+                        /                             \
+      lasting change to their projection      one-time experience
+      remember the newly learned floor        hear the footstep
+      apply the HP change                     see the roll settle
+      keep the last observed position         hear the door shut
+```
+
+One event can contribute to both columns. A renderer chooses whether health appears as a bar, a number or something else. The director doesn't issue an instruction to update a health bar. Conversely, a roll can settle without changing HP at all.
+
+### The number to show and the change to apply
+
+We first asked for resulting HP on every attack. Kirk's event-sourcing example was simpler: start with Alice at 24 HP, fold the damage and healing she received, and read the result from the projection. The question is whether we know the **applied** change, not whether we got another copy of the sheet.
+
+| Moment | Result the player can see | Change to their HP projection, if entitled |
+|---|---|---|
+| Second Wind at 8 of 10 | Rolled 7 | +2 |
+| Salve at 31 of 40 | Restored 5 without a die | +5 |
+| Longsword against 5 HP | Dealt 7 | −5 |
+
+These are observations from the integration harness, not three proposed event types. Healing and damage could share one signed-change vocabulary. The sheet owns both limits. The fold doesn't reapply resistances, clamp a roll, infer a fall or disclose private HP to a witness. A witness might get the blow and a separate fall but no private change at all. [What survives onto the wire](act-inventory.md#the-health-boundary).
+
+### Where does the bookmark go?
+
+Kirk's shorthand: “keep cursor, fold less than and replay greater than”. With the existing exclusive `after_id` read, a checkpoint **through C** includes C. Restore it, silently fold `C < id ≤ P` through the player's last fully presented run P, then play the later live work. Historical replay is a separate mode; reconnect must not throw old dice again.
+
+Received is not presented. If the walk is done, an attack is halfway through its dice, and an independent roll has finished, the last safe contiguous cursor is still the walk. One ID alone can't represent a partial attack or the later completed roll. Keep their live progress distinct from the durable bookmark. Whether to preserve such partial progress across a restart is a separate question.
+
+This also puts a limit on the idea of a checkpoint: a newer snapshot cannot reconstruct what I knew *before* it. The snapshot needs a matching Story boundary, and the suffix needs to carry the changes we intend to fold. [#1921](https://github.com/KirkDiggler/rpg-project/issues/1921) tracks the first problem; the [Act inventory](act-inventory.md) examines the second.
+
 ## Where to pick this back up
 
 1. **Who holds presented state?** R6 stays open. Follow one early atlas and one lethal snapshot to the first visible frame and announcement. A disappearing turn list, XP award or fight ending can spoil a roll just as easily as the miniature falling. [Lethal swing](https://github.com/KirkDiggler/rpg-project/issues/1378#issuecomment-7882936341)
