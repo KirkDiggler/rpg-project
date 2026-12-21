@@ -8,7 +8,7 @@
 
 ## Decided
 
-- KirkDiggler, 2026-12-19: the director writes ahead for renderers and a read-only inspector; defer ownership of presented state until the web paths are traced — [R1–R6](../../ideas/live-playback/design.md#rulings).
+- KirkDiggler, 2026-12-19: the director writes ahead for renderers and a read-only inspector because a single queue stalls unrelated throws and separate timers cannot share one actual landing. Defer ownership of presented state until the web paths are traced — [R1–R6](../../ideas/live-playback/design.md#rulings).
 
 ## Found
 

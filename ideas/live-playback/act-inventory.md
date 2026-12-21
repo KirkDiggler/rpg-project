@@ -25,11 +25,11 @@ The last two transitions explain why **known floor and current sight need separa
 |---|---|---|---|
 | `walk` | Delivered endpoint for self or a currently observed mover | Follow the path; share landings with discovery and sound | A repeated endpoint isn't a new step. A relayed route doesn't authorize drawing a hidden mover. |
 | `relocate` | Only the disclosed endpoints | Departure or arrival, without footsteps | A missing destination isn't the origin. Reconcile current placement and visibility. |
-| `barred` | No movement into the refused cell | Stop at the barrier; hear a linked answer | An attempted destination is not a position. |
+| `barred` | Refused cell or door | Show the refusal and any linked answer, even without a walk | An attempted destination is not a position. |
 | `stay` | No displacement | Wait or explain why nothing happened | No step or roll implied. |
 | `door` | Supplied door state | Unlock check, key use, opening or closing | No resulting visible-cell set. |
 | `perception` | See the separate perception rows below | Reveal, hear or remember | Respect the observer and `perceived.via`. |
-| `sneak` | The recorded check against a disclosed watcher | Stealth dice | Not proof of who sees whom. |
+| `sneak` | Recorded check; watcher only if supplied | Stealth dice | Not proof of who sees whom. |
 | `interact` | The recorded prop interaction and supplied result | Check or authored feedback | Inventory, offers and resulting placement may need separate facts or reads. |
 | `hold` | Named prop taken by a holder; source if supplied | Pick up or hand over | Not a complete inventory or permission to see a hidden giver. |
 | `drop` | Prop released at the stated cell | Place it on the floor | Appearance and current sight remain separate. |
@@ -81,7 +81,7 @@ For two lieutenant blows the sheet went 12 → 5 → 0. [Damage application](htt
 |---|---|---|---|
 | `speech` | One perceived utterance, including only disclosed parts | Spoken words, a voice, or a visible speaker | Deduplicate by utterance. Missing speaker, words or addressee stay missing. |
 | `show` | No world mutation | Private fade or words in authored order | Don't broadcast it or replay an old fade on reconnect. |
-| `table_answer` | Delivered pick or temperament | Authored activity or prop narration | A behavior die isn't automatically a combat throw. Speech carries a creature's words. |
+| `table_answer` | Who answered, sometimes without a pick result, temperament or roll | Authored activity or prop narration | A behavior die isn't automatically a combat throw. Speech carries a creature's words. |
 | `table_step` | The supplied game-table state and disclosed result | Play the step, show dice or scores | A payment doesn't reconstruct the whole wallet or grant a stale move. |
 | `speak`, `arrest` | Retired compatibility bodies | No new choreography | Don't build a second dialogue path around them. |
 
