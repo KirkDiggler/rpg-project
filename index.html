@@ -180,26 +180,41 @@
     .unlock,.field-note-link{grid-template-columns:1fr;gap:.55rem}
     .quiet{padding:4rem 0}
   }
-</style>
+
+.collection{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:10px 0 20px;border-bottom:1px solid var(--rule);font:500 13px/1.5 'IBM Plex Mono',monospace}
+.collection a{text-decoration:none;color:var(--muted)}.collection a:first-child{margin-right:auto;text-transform:uppercase;letter-spacing:.1em;color:var(--primary)}.collection a:nth-child(2){color:#acbeff}.collection a:hover{text-decoration:underline;color:white}
+header.masthead{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:5%;padding:3.35rem 0 2.75rem}
+header.masthead .kicker{color:#a5b8f2;margin-bottom:1rem}h1{font-size:clamp(4rem,6.3vw,5.2rem)}h1 .lit{color:#93a9f4}header.masthead .dek{font-size:1.07rem;line-height:1.55;margin-top:1.2rem}header.masthead .byline{margin-top:1.2rem;font-size:.72rem;padding-top:.8rem}
+.masthead figure{margin:0;border:0;padding:0}.masthead figcaption{font-size:.74rem}
+.routes{display:grid;grid-template-columns:1.05fr 1.1fr 1fr;border-block:1px solid var(--rule-strong)}.routes a{display:block;text-decoration:none;padding:1.35rem 1.45rem;color:var(--muted);font-size:1rem;line-height:1.5}.routes a+a{border-left:1px solid var(--rule)}.routes a:first-child{background:var(--accent-wash);border-top:2px solid #99aff8;padding-top:calc(1.35rem - 2px)}.routes a:hover{background:#252e44}.routes strong{display:flex;justify-content:space-between;gap:.45rem;color:var(--primary);font:600 1.6rem/1.15 'IBM Plex Sans Condensed',sans-serif;margin-bottom:.6rem}.routes strong:after{content:'→';color:#acbeff}.routes small{display:block;font:500 .67rem/1.5 'IBM Plex Mono',monospace;color:#e7a49a;margin-top:.65rem;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){.routes a{padding:1rem}.routes strong{font-size:1.35rem}}
+@media(max-width:760px){header.masthead{display:flex;flex-direction:column;align-items:stretch;gap:1.6rem;padding:2rem 0}.collection{gap:10px 18px;font-size:12px;padding-bottom:14px}.collection a:first-child{width:100%}.collection a:not(:first-child){padding:.25rem 0}.routes{grid-template-columns:1fr}.routes a+a{border-left:0;border-top:1px solid var(--rule)}h1{font-size:clamp(3rem,15vw,4.3rem)}.masthead .col{margin:0}.routes strong{font-size:1.5rem}}
+.pitch{display:inline-block;margin-top:1.15rem;padding:.65rem .95rem;background:#a9bdfb;color:#101521;text-decoration:none;font:600 .84rem/1.5 'IBM Plex Mono',monospace}.pitch:hover{background:#d3dfff;color:#11141a}</style>
 </head>
-<body>
+<body id="home">
 
 <div class="wrap">
 
+  <nav class="collection" aria-label="Collection"><a aria-current="page" href="https://kirkdiggler.github.io/rpg-project/">Where Everything Meets</a><a href="https://kirkdiggler.github.io/rpg-toolkit/living-world/">Living World</a><a href="https://kirkdiggler.github.io/rpg-project/field-notes/">Field Notes</a><a href="https://kirkdiggler.github.io/rpg-toolkit/living-world/#use-cases">Use Cases</a></nav>
   <header class="masthead">
     <div class="col">
       <span class="kicker">Why games keep calling me back</span>
       <h1>Where <span class="lit">Everything</span> Meets</h1>
       <p class="dek">Rules meet stories. Economies meet human behaviour. Tools meet the people who use them. Few things ask this many disciplines to become one experience &mdash; which is why I keep having the same thought: I need a place to put everything.</p>
+      <a class="pitch" href="https://kirkdiggler.github.io/rpg-toolkit/living-world/original-vision/">Start with the Original Vision →</a>
       <p class="byline">Kirk Gilmore &middot; rpg-toolkit, rpg-api, rpg-dnd5e-web &middot; built in the open</p>
     </div>
-  </header>
-
   <figure>
     <img src="img/halfling-greatclub.png" width="966" height="554"
          alt="A shirtless low-poly halfling barbarian stands on stone tiles carrying a greatclub the size of a small tree, near a low burning brazier.">
     <figcaption>a halfling barbarian and a greatclub roughly one and a half halflings long. this screenshot is why I finally wrote any of this down.</figcaption>
   </figure>
+  </header>
+  <nav class="routes" aria-label="Explore the project">
+    <a href="https://kirkdiggler.github.io/rpg-toolkit/living-world/"><strong>The Living World today</strong>See how time, knowledge and behavior work together in the engine.</a>
+    <a href="https://kirkdiggler.github.io/rpg-project/field-notes/"><strong>Field Notes</strong>Read the full series, from early experiments to the decisions behind the engine.</a>
+    <a href="https://kirkdiggler.github.io/rpg-toolkit/living-world/#use-cases"><strong>Use Cases</strong>What happens when a shout draws a guard away from his patrol?<small>Walkthroughs coming soon</small></a>
+  </nav>
 
   <section id="why-games">
     <div class="col">
