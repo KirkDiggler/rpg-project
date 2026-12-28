@@ -40,6 +40,9 @@ flowchart LR
 | R3 | settled | Pack-native variants and multi-view analysis; unrestricted manual experimentation | Kirk | 2026-12-17 |
 | R4 | settled | Compare literal, description, image and hybrid retrieval on 100–200 assets | Kirk | 2026-12-17 |
 | R5 | deferred-until-comparison | Which encoders and spaces earn their browser cost | — | — |
+| R6 | settled | Separate Looks similar, Similar use, Goes well with (object or pins) and Goes well in (region) | Kirk | 2026-12-28 |
+| R7 | settled | Authors specify region intent first. Defer inferring it from names, palettes or placements. | Kirk | 2026-12-28 |
+| R8 | open — on the story | [Furnishing shape](furnishing.md): initial region fields and examples | — | — |
 
 ## Open
 
