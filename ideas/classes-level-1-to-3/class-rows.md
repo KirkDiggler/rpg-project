@@ -19,12 +19,12 @@ that the status words can say the row today; nothing was compiled.
 | pool | A use count the feature spends and gets back (rpg-project#1947) | 26 |
 | choice | A choice at a level whose pick brings things | 23 |
 | pressed feature | A feature the player presses on their turn that pays for an effect | 19 |
-| casting | Casting beyond what a level 1 cleric does | 16 |
+| casting | Casting beyond level 1 spells from level 1 slots: its own story, rpg-project#1951 | 16 |
 | subclass rows | A subclass that brings rows of its own | 12 |
 | target or amount | The player names a target or an amount when answering | 8 |
 | number | A number or question the rules cannot read yet: proficiency bonus, speed, creature type, temporary hit points | 8 |
 | ready | Can be written today | 8 |
-| look first | Not clear from one read | 7 |
+| look first | Not clear from one read | 6 |
 | second body | A second stat block the character becomes or commands | 2 |
 
 There are 77 rows. A row can wait on more than one thing.
@@ -118,7 +118,7 @@ There are 77 rows. A row can wait on more than one thing.
 | Level | Feature | What it brings | Waits on |
 |---|---|---|---|
 | 1 | Favored Enemy (2024) | Hunter's Mark is always prepared. Two free casts, back on a long rest. | **pool**, **casting**, (a cast paid from a pool) |
-| 1 | Choice: Natural Explorer | Pick a terrain. Travel benefits there. | **choice**, **look first**, (what terrain means in this game) |
+| 2 | Choice: Deft Explorer (2024) | Expertise in one skill, picked, and two languages, picked. | **choice** |
 | 2 | Choice: a fighting style | The pick brings its status. | **choice** |
 | 2 | Spellcasting | Two spells known and slots, cast with Wisdom. | **casting** |
 | 3 | Primeval Awareness | Spend a slot to sense kinds of creature within a mile. | **look first**, **number**, (creature type) |

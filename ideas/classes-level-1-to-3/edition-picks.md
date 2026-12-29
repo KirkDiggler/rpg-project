@@ -22,6 +22,7 @@ A pick is a choice a world's owner should be able to make in the long term
 | Class | Pick | 2014 | 2024 | Picked | Ruling |
 |---|---|---|---|---|---|
 | Ranger | Favored Enemy | Pick a creature type; advantage to track it and recall lore. | Hunter's Mark is always prepared, with free casts each long rest. | 2024 | R7 |
+| Ranger | Natural Explorer | Pick a terrain; travel, foraging and not getting lost there. | Removed. Deft Explorer at level 2: Expertise in one skill and two languages. | 2024 | R19 |
 | Barbarian | Berserker Frenzy | A bonus-action attack each turn while raging, then a level of exhaustion. | Extra damage dice on a Reckless Attack. No exhaustion. | 2014, with exhaustion | R8 |
 | Barbarian | Rage's length and refill | One minute; ends early if you neither attack nor take damage; all back on a long rest. | To the end of your next turn unless extended; one use back on a short rest. | 2014 | R11 |
 | Bard | When Bardic Inspiration is rolled | After the d20 is rolled, before the result is known. Ten minutes. | After the roll fails. An hour. | 2014 | R9 |
@@ -44,5 +45,5 @@ A pick is a choice a world's owner should be able to make in the long term
 
 ## Not picked here
 
-Spells are picked one at a time, with casting. Thunderwave is named by the
-operator as one that may take the 2024 text.
+Spells are picked one at a time in the casting story, rpg-project#1951.
+Thunderwave is named by the operator as one that may take the 2024 text.

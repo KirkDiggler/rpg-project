@@ -36,6 +36,8 @@ engine changes.
 - Weapon Mastery.
 - The design of the resource pool, which waits on the engine events rework
   (rpg-project#1947).
+- Casting beyond level 1 spells from level 1 slots, which is its own story
+  (rpg-project#1951).
 
 **What someone can see when it works.**
 
@@ -59,7 +61,7 @@ the story's checklist.
 | A pool that manages its own lifecycle | Ki, rage, Lay on Hands, hit dice | Ruled (R3), parked (R4): rpg-project#1947. |
 | A feature the player presses on their turn | Rage, Second Wind, Cunning Action | Open (O1). Waits on the events rework. |
 | An answer that names a target or an amount | Bardic Inspiration, Lay on Hands, Arcane Recovery | Open (O2). |
-| Casting beyond a level 1 cleric | Every caster; a status that changes a cast (Disciple of Life, Metamagic) | Open (O3). |
+| Casting beyond a level 1 cleric | Every caster; a status that changes a cast (Disciple of Life, Metamagic) | Its own story: rpg-project#1951 (R20). |
 | Exhaustion | Berserker Frenzy | Not started (R8). |
 | Hit dice spent at a short rest | Song of Rest | Not started (R10). |
 | Numbers a status cannot read | Jack of All Trades (proficiency bonus), Unarmored Movement (speed), Turn Undead (creature type), Dark One's Blessing (temporary hit points) | Each arrives with its first row (O9). |

@@ -95,6 +95,8 @@ the offer are the tooling that exists; the pool is
 | R16 | A grant is whatever the level brings. The kinds of thing a level may bring are not limited by a rule. | settled | rulebook | KirkDiggler | 2026-12-28 |
 | R17 | The cleric's uses kept as a status's counter are a miss of the status conversion. They belong in a pool. | settled | rulebook | KirkDiggler | 2026-12-28 |
 | R18 | The work starts with the one 2014 subclass per class. Whether added subclasses are original or from the published books is decided when the first one is added. | settled | rulebook | KirkDiggler | 2026-12-29 |
+| R19 | The ranger takes the 2024 Deft Explorer in place of Natural Explorer: Expertise in one skill and two languages. The 2014 feature does nothing in this game. | settled | rulebook | KirkDiggler | 2026-12-29 |
+| R20 | Casting beyond level 1 spells from level 1 slots is its own story, rpg-project#1951, run separately from this one. | settled | rulebook, session | KirkDiggler | 2026-12-29 |
 
 ## Open
 
@@ -103,14 +105,12 @@ the offer are the tooling that exists; the pool is
   Waits on the engine events rework.
 - **O2. An answer that names a target or an amount.** Bardic Inspiration picks
   an ally; Lay on Hands picks how many points.
-- **O3. Whether the rest of casting is its own story.** Casting is in for
-  level 1 spells cast from level 1 slots. What the class rows wait on is
-  listed in [what-exists.md](what-exists.md). On the story's checklist.
+- **O3.** Settled by R20: casting is rpg-project#1951.
 - **O4. Whether added subclasses are original or from the published books.**
   Not needed yet (R18). Decided when the first added subclass is written.
-- **O5. Natural Explorer, and what a terrain means in this game.** On the
-  story's checklist.
-- **O6. Which spells take the 2024 text.** Picked one at a time, with casting.
+- **O5.** Settled by R19.
+- **O6. Which spells take the 2024 text.** Moved to the casting story,
+  rpg-project#1951.
 - **O7. A second body.** Wild Shape and the warlock's familiar need one.
   Named, not looked at.
 - **O8. How this law sits with the advancement law** in
