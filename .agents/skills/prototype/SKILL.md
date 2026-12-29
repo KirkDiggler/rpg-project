@@ -38,8 +38,8 @@ After each batch, check the remaining goals against the evidence. Start
 the next batch without another prompt when it is still useful and authorized.
 If a decision belongs to the operator, show the concrete choice, what it
 blocks and what would unblock it. Continue independent experiments. Leave
-the current evidence, open questions and next move where the operator can
-find them, not a running log.
+the operator a resume point: current evidence, open questions and the next
+move. Keep it concise even when the experiment has detailed notes.
 
 For example, test what a listener hears behind a door and what they remember
 after it opens. Whether the sound should reveal combat is a design question.

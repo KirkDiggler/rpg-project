@@ -8,7 +8,7 @@
 
 ## Decided
 
-- KirkDiggler: explore until goals emerge, then pursue multiple goals in useful batches. Preserve operator ownership of direction. A question stops only dependent work, within the [existing authority boundary](../../docs/teams/roles/working-agreements.md#13-execute-the-agreed-brief-to-its-finish-line).
+- KirkDiggler, 2026-12-28: explore until goals emerge, then pursue multiple goals in useful batches because stopping at each discovery forced the operator to repeatedly authorize the same work. Preserve operator ownership of direction. A question stops only dependent work, within the [existing authority boundary](../../docs/teams/roles/working-agreements.md#13-execute-the-agreed-brief-to-its-finish-line).
 
 ## Found
 
@@ -16,4 +16,4 @@
 
 ## Mistaken
 
-- A discovery worth showing is not necessarily a decision worth waiting for. Checking that the revised text makes this distinction does not establish how agents will behave in a fresh session.
+- The [old stopping cue](https://github.com/KirkDiggler/rpg-project/blob/237703c/.agents/skills/prototype/SKILL.md#L60-L69) did not distinguish a discovery worth showing from a decision worth waiting for. Checking that the revised text makes this distinction does not establish how agents will behave in a fresh session.
