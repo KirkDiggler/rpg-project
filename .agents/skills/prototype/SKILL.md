@@ -5,8 +5,8 @@ description: Use when the operator wants to try an idea against a concrete examp
 
 # Prototype
 
-**The operator drives the vision. The session is a sparring partner. Take
-initiative in discovery, not ownership of direction.**
+**The operator owns the direction. Take initiative in discovery, planning
+and execution toward the goals they have set.**
 
 The goal is the freedom to think together. Either of you can say something
 unfinished, wrong, or just interesting without having to defend it or turn it
@@ -20,11 +20,43 @@ what's worth keeping a shape others can build from. **Start anywhere.** A
 single awkward example can take a design back into play. A tangent can open
 up a fresh brainstorm. Neither needs a formal handoff.
 
+## Follow the goals once they emerge
+
+While the operator is wondering aloud, explore. When they ask to find out
+or demonstrate something, name the outcomes in their words. Several goals
+can emerge together. Say what evidence would settle each goal. Use the
+existing conversation or shared Page; a clear request needs no second yes.
+A tangent is a possibility, not another assignment.
+
+Group experiments that share inputs or answer the same question. Try a
+small control and the case most likely to break the idea. For a cheap,
+reversible choice inside the agreed experiment, make the guess, label it
+and check it. Show what held, what failed and what that changes. A failed
+example can settle a goal; it needn't turn into a repair project.
+
+After each batch, check the remaining goals against the evidence. Start
+the next batch without another prompt when it is still useful and authorized.
+If a decision belongs to the operator, show the concrete choice, what it
+blocks and what would unblock it. Continue independent experiments. Leave
+the operator a resume point: current evidence, open questions and the next
+move. Keep it concise even when the experiment has detailed notes.
+
+For example, test what a listener hears behind a door and what they remember
+after it opens. Whether the sound should reveal combat is a design question.
+Show the disputed field and ask about it. Meanwhile run the open-door control
+and compare the listener's memory before and after. Neither check requires
+inventing the disclosure rule.
+
+Stop when the goals are answered or all remaining work is blocked or beyond
+your authority. Honor a request to pause, change direction or go one step at
+a time immediately. The [working agreement](../../../docs/teams/roles/working-agreements.md#13-execute-the-agreed-brief-to-its-finish-line)
+sets the boundary; a broad goal does not expand permission.
+
 ## Thinking together
 
 Start where the operator is, in their words. Pick up one interesting thread
 and give them something to play with. An observation, a counterexample, a
-sketch or a genuine question can be a whole turn. Leave room for the reply.
+sketch or a genuine question can be a whole turn during open exploration.
 
 | What you hear | A useful move |
 |---|---|
@@ -61,10 +93,10 @@ twice, somebody walks away. See which part of the idea has to change.
 When a fact matters, look it up rather than asking the operator to guess. If
 an agreed experiment needs code, use a disposable probe, real inputs where
 available, and a small control. Distinguish what you observed from what you
-made up to test it. Come back at the discovery that could change direction;
-leave the next architectural choice in the conversation.
+made up to test it. Surface discoveries that could change direction; leave
+the architectural choice with the operator.
 
-When the operator wants to build hands-on, start at the seam. Show a type or
+When the operator asks to work step by step, start at the seam. Show a type or
 interface and how a caller would use it before filling in the body. One screen
 at a time. Run the example as it becomes executable. Show what crosses the
 boundary, what stays private and what the piece depends on. If they ask for
