@@ -51,7 +51,10 @@ flowchart LR
 | R6 | settled | Separate Looks similar, Similar use, Goes well with (object or pins) and Goes well in (region) | Kirk | 2026-12-28 |
 | R7 | settled | Authors specify region intent first. Defer inferring it from names, palettes or placements. | Kirk | 2026-12-28 |
 | R8 | settled | Optional, multi-value purposes and styles; defer occupant, wealth and condition as region fields | Kirk | 2026-12-29 |
+| R9 | open — on the story | [Typed search](vocabulary.md): distinguish direct matches from suggested substitutes | — | — |
 
 ## Open
+
+R9: How should typed search display alternatives alongside direct matches? See [the story](https://github.com/KirkDiggler/rpg-project/issues/1815).
 
 R5: Which configuration finds the intended object and finish reliably on authors’ devices? Compare quality and cost using the [trial](trial.md). No model or second download is mandatory before that comparison.
