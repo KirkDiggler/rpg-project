@@ -6,7 +6,7 @@ The canonical skills:
 
 - `story/SKILL.md`: the week goal, its feature stories, their technical slice issues, the playtest slice, the holding zone, and the names (story, S<n>, R<n>) everyone uses.
 - `scout/SKILL.md`: checking one fact with a small read-only session before work is set up.
-- `prototype/SKILL.md`: try an idea against an example, challenge an assumption or work hands-on. The operator drives the vision.
+- `prototype/SKILL.md`: try an idea against an example, challenge an assumption or work hands-on. Explore freely, then pursue agreed goals in batches. The operator owns the direction and can slow the pace at any time.
 - `design/SKILL.md`: brainstorm possibilities, shape and explain contracts, plan and judge architectural gaps.
 - `build-slice/SKILL.md`: the builder's contract for one slice: check what it rests on, report gaps, build from the slice issue alone.
 - `walk/SKILL.md`: the walk on a real stack, run as the standing QA script.
