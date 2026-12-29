@@ -52,6 +52,27 @@ engine changes.
 agreement on the shape; the story lists its slices; each open ruling is on
 the story's checklist.
 
+## Two jobs, and the first does not wait on the second
+
+**Getting the classes to level 3** is mostly plugging in the levels:
+
+- rows for levels 2 and 3, in the class table that level-up already applies;
+- one fix, made once for every class: level-up takes the answer to a choice,
+  so a level with a subclass or a fighting style is no longer refused;
+- content: the statuses for new features, and rows for the six classes that
+  have none.
+
+**Moving the hand-written features onto offers and pools** is the tooling
+cleanup: Rage, Second Wind and the rest become offers that spend a pool. It
+waits on the engine events rework.
+
+The features that are hand-written today keep working while the first job is
+done. In [class-rows.md](class-rows.md), a row marked "pool" or "pressed
+feature" for a feature that exists today waits on the second job only for its
+cleanup, not to be played.
+
+**First slice:** a fighter reaches level 3, picks Champion and crits on a 19.
+
 ## The gaps, with the feature that proves each
 
 | Gap | First use cases | Where it stands |
