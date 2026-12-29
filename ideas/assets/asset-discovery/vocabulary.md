@@ -2,7 +2,7 @@
 
 [Discovery #1815](https://github.com/KirkDiggler/rpg-project/issues/1815) · [Design](design.md) · [Room walkthrough](README.md#walk-a-captains-quarters-through)
 
-Working proposal. Start with the language an author uses when furnishing a room, not a category tree for the entire inventory.
+Search presentation follows R9. The specific asset assignments below are examples for evaluation. Start with the language an author uses when furnishing a room, not a category tree for the entire inventory.
 
 ```mermaid
 flowchart LR
@@ -52,6 +52,6 @@ Keep complement relationships between uses, with room context where helpful, rat
 
 ## Comparison before broad enrichment
 
-Compare literal-only results, a single blended list, and direct matches followed by labeled alternatives. Literal-only is predictable but misses substitutes. Blending is compact but can hide why a dresser appeared. The recommended split lets the author distinguish terminology from a suggestion. Show only sections with results and one appearance per ref. Do not pad a sparse result with unrelated furniture.
+Compare literal-only results, a single blended list, and direct matches followed by labeled alternatives. Literal-only is predictable but misses substitutes. Blending is compact but can hide why a dresser appeared. The chosen split lets the author distinguish terminology from a suggestion. Show only sections with results and one appearance per ref. Do not pad a sparse result with unrelated furniture.
 
 Check `nightstand`, `night stand`, `bedside table`, an exact ref, the width constraint and the two different filters. Repeat the bunk test with a different finish and two different room purposes. Record which candidates the author would actually use, which should be demoted, and why. Use those judgments to refine terms before paying for full backfill.

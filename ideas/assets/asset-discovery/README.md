@@ -55,7 +55,7 @@ The author names a region *The Watch*, chooses **Bedroom** and **Private office*
 
 Open **Goes well in** before selecting a prop. The library can suggest a bed and writing desk because both purposes count; one item need not serve both. A refined lamp might rank well for either. Each card names the reason it earned, such as *writing desk · private office*. Unspecified attributes contribute nothing. A matching finish is a preference, not a requirement, unless the author explicitly filters for it.
 
-Search **nightstand**. A bedside table is a direct match. A compact side table is an alternative when its uses and measured size support the suggestion. A banquet table does not qualify merely because its label contains *table*. Save a lamp to the palette: its finish can guide the room, but the lamp is not present. Place it: Studio resolves its anchor cell against the target region and can favor another missing role. It must still allow repeated pieces such as bunks. Moving the lamp changes that count, not either region’s attributes.
+Search **nightstand**. Under **Direct matches**, a bedside table matches by its equivalent name. Under **Suggested alternatives**, a compact side table keeps its own name and shows a reason such as *bedside surface · 45 cm tall* (R9). A strict bedside table type filter removes it. A use filter for bedside surfaces can keep it. Both lists use the same result count and page limit. A banquet table does not qualify merely because its label contains *table*. Save a lamp to the palette: its finish can guide the room, but the lamp is not present. Place it: Studio resolves its anchor cell against the target region and can favor another missing role. It must still allow repeated pieces such as bunks. Moving the lamp changes that count, not either region’s attributes.
 
 Switch to **Goes well with** on a bunk. It suggests a footlocker or a lamp; **Similar use** can suggest a different bed, not an insert. **Looks similar** can follow the bunk’s actual finish. Switching regions alone must not redirect those object modes when the same references and filters are held fixed (R6). See the [comparison cases](furnishing.md).
 
@@ -82,6 +82,7 @@ Combining all colors and conditions on the object makes a clean light finish and
 | R4 | Measurable value of each space | Trial runs multiple encoders | Always ship both |
 | R6 | Distinct answers for substitutes and complements | The library needs separate ranking checks | One similarity list with different headings |
 | R7–R8 | Useful suggestions before placement | Authors choose intent; curators maintain matching terms | Parsing the room name or requiring a complete profile |
+| R9 | Authors can distinguish a synonym from a suggested use | Web retains the winning match reason through grouping and paging | Blending every result into one list |
 
 ## Edges and changes
 
