@@ -16,7 +16,11 @@ flowchart LR
     D & V & T --> E[Search export]
   end
   subgraph Web
-    E --> S[Browser search]
+    E --> S[Browser search and ranking]
+    A -->|Region ID, intent, palette, placed looks| G[Goes well in]
+    G --> S
+    P -->|Look or reference pins| O[Object recommendations]
+    O --> S
     P[Studio palette] -->|Query and facets| S
     S -->|Grouped hits| P
     P -->|Placement| A[Room draft]
@@ -34,6 +38,9 @@ flowchart LR
 | Assets export | Approved records → versioned manifest, previews and vector files | Shipping a private inventory behind a hidden tab |
 | Web search | Compatible bundle, installed catalog, query and filters → ranked asset hits with appearance keys and match reasons | Comparing vectors from different spaces |
 | Studio palette and room draft | Selected hit → existing ref and material selections | Storing vector IDs or scores in a room |
+| Studio region editor | Region ID and author choices → optional `RegionPresentation.furnishingIntent` with `purposes: string[]` and `styles: string[]` | Guessing values from a name, palette or current selection |
+| Studio room context | Region ID, `propPalette` and placement anchors → separate candidate looks and placed `PropLook` counts | Treating an unplaced palette choice as present or deriving gameplay membership |
+| Library recommendations | Mode, eligible looks and either object references or region context → grouped `PropLook` results with reasons | Using a highlighted card as an implicit room reference |
 | Local Lab intake | Source request → deduplicated review candidate | Marking a candidate Ready or publishing it |
 
 ## Walk one cupboard through
@@ -41,6 +48,16 @@ flowchart LR
 Take `dnd5e:env:keep-details:village_cupboard_02`. Its provider ref survives every step. The renderer derives a key for each verified finish. Suppose one is dark wood and another light wood. A description of the doors can be shared; the colors belong to separate observations. The export keeps the mapping from each observation back to its actual material choices.
 
 For **dark wooden cupboard**, Studio ranks eligible finishes and shows the dark thumbnail on one card. Choosing the light swatch changes the pending selection. Dragging it saves the cupboard ref and that light finish. Reopening the room needs neither the query nor the model. Original clears the material override.
+
+## Walk a captain’s quarters through
+
+The author names a region *The Watch*, chooses **Bedroom** and **Private office**, then **Military** and **Refined**. The editor stores stable vocabulary IDs on the region’s presentation, beside its palette. The room name is for the author, not a search term. An old room needs no migration just to open. The first intent edit uses the same scene-version promotion as a palette edit. Clearing both sets removes only the intent. Undo, rename and save/reopen preserve the distinction (R7–R8).
+
+Open **Goes well in** before selecting a prop. The library can suggest a bed and writing desk because both purposes count; one item need not serve both. A refined lamp might rank well for either. Each card names the reason it earned, such as *writing desk · private office*. Unspecified attributes contribute nothing. A matching finish is a preference, not a requirement, unless the author explicitly filters for it.
+
+Search **nightstand**. A bedside table is a direct match. A compact side table is an alternative when its uses and measured size support the suggestion. A banquet table does not qualify merely because its label contains *table*. Save a lamp to the palette: its finish can guide the room, but the lamp is not present. Place it: Studio resolves its anchor cell against the target region and can favor another missing role. It must still allow repeated pieces such as bunks. Moving the lamp changes that count, not either region’s attributes.
+
+Switch to **Goes well with** on a bunk. It suggests a footlocker or a lamp; **Similar use** can suggest a different bed, not an insert. **Looks similar** can follow the bunk’s actual finish. Switching regions alone must not redirect those object modes when the same references and filters are held fixed (R6). See the [comparison cases](furnishing.md).
 
 ## Separations
 
@@ -50,6 +67,8 @@ For **dark wooden cupboard**, Studio ranks eligible finishes and shows the dark 
 | Can I place it? | Installed Studio catalog |
 | What does it look like? | Rendered appearance, not the atlas filename |
 | What did I place? | Room draft, not today’s top result |
+| What belongs here? | Author intent, with palette preferences and existing placements as separate signals |
+| Which limits are mandatory? | Explicit filters, availability and compatible appearance bindings, not a suggested room purpose |
 
 Combining all colors and conditions on the object makes a clean light finish and a worn dark finish falsely match a clean dark query.
 
@@ -61,8 +80,12 @@ Combining all colors and conditions on the object makes a clean light finish and
 | R2 | Short filter lists | Curator reviews new concepts | Free-form filter labels |
 | R3 | Useful previews | Workstation renders each candidate | Cross-pack permutations |
 | R4 | Measurable value of each space | Trial runs multiple encoders | Always ship both |
+| R6 | Distinct answers for substitutes and complements | The library needs separate ranking checks | One similarity list with different headings |
+| R7–R8 | Useful suggestions before placement | Authors choose intent; curators maintain matching terms | Parsing the room name or requiring a complete profile |
 
 ## Edges and changes
+
+When no purpose, style, palette or placed look is available, **Goes well in** invites the author to set intent rather than ranking from the first card. A room with no intent can still use its palette or placements as direct references without assigning labels. Unavailable vocabulary IDs survive save/reopen as unrecognized choices and do not affect scores. Malformed intent is rejected at the field path; duplicate IDs count once. Removing a region removes its intent. Missing discovery data never prevents editing the room or placing an installed prop.
 
 R3 leaves arbitrary combinations to manual editing. A new texture family changes provider bindings, not retrieval. A synonym changes vocabulary, not room refs. A future Valkey reader consumes the versioned export; it needs its own compatibility and ranking checks (R1, R5). Moving the testing server to Valkey is independent of discovery.
 
@@ -75,3 +98,6 @@ R3 leaves arbitrary combinations to manual editing. A new texture family changes
 | Binding choices | rpg-dnd5e-web: `src/rendering/worldMaterialTypes.ts` |
 | Literal search and paging | rpg-dnd5e-web: `src/concepts/world-building/WorldBuildingConcept.tsx` — `filteredCatalog`, `shownAssets` |
 | Saved selection | rpg-dnd5e-web: `src/concepts/world-building/roomDraft.ts` |
+| Region edits and validation | Web world-building: `authoringRegions.ts` — `validateRegionPresentation`; `serialization.ts`; `regionPalette.ts` — `setPalette`; `regionEdits.ts` |
+| Region membership for display | Web world-building: `regionAtCell.ts` — `regionsAtCell`; `studioArrange.ts` |
+| Library search and mode selection | Web world-building: `libraryCatalog.ts` — `searchLibrary`; `PaletteDiscovery.tsx`; `discoveryBridge.ts` |

@@ -9,7 +9,11 @@ flowchart LR
   M --> T[Text vectors]
   V --> I[Image vectors]
   M & T & I --> E[Versioned export per audience]
-  E --> B[Studio browser search]
+  E --> B[Studio search and recommendations]
+  L[Selected look or pinned references] -->|Object modes| B
+  U[Explicit purposes and styles] --> G[Region context]
+  D[Palette and placements] --> G
+  G -->|Goes well in| B
   Q[Author query and filters] --> B
   C[Installed catalog] --> B
   B --> A[One card per asset with matching appearance]
@@ -31,6 +35,10 @@ flowchart LR
 
 **Retrieval.** Only Studio loads search resources, on demand. Keep literal names and refs usable during load and failure. Filter eligible appearances before ranking; all finish predicates must hold on the same appearance. Preserve exact matches and object relevance. Rank each embedding space with its own compatible query encoder; combine ranks, not raw distances. Group by asset before paging. Preview the best matching finish. Selecting and placing it uses existing refs and material overrides; saved rooms never depend on the index.
 
+**Region intent.** A region has optional, independent sets of purposes and styles keyed by its stable ID. Empty means unspecified. Only an explicit author edit changes these values. Renaming a region, selecting a look, editing the palette and moving a prop do not classify the region. Intent travels with the authored region, not the search index or gameplay state.
+
+**Recommendations.** Looks similar prioritizes visual resemblance to the selected finish. Similar use prioritizes substitutes for the selected object’s job. Goes well with complements explicit reference looks or, without pins, the selected look. Goes well in uses the target region independently of selection. Palette choices express preferences; only placements count as present. Region preferences influence ranking, not eligibility. Recommendations never place objects or alter the palette.
+
 ## Rulings
 
 | ID | status | scope | ruled by | date |
@@ -42,7 +50,7 @@ flowchart LR
 | R5 | deferred-until-comparison | Which encoders and spaces earn their browser cost | — | — |
 | R6 | settled | Separate Looks similar, Similar use, Goes well with (object or pins) and Goes well in (region) | Kirk | 2026-12-28 |
 | R7 | settled | Authors specify region intent first. Defer inferring it from names, palettes or placements. | Kirk | 2026-12-28 |
-| R8 | open — on the story | [Furnishing shape](furnishing.md): initial region fields and examples | — | — |
+| R8 | settled | Optional, multi-value purposes and styles; defer occupant, wealth and condition as region fields | Kirk | 2026-12-29 |
 
 ## Open
 

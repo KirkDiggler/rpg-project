@@ -25,7 +25,7 @@ flowchart TD
 
 ## Three ways to describe a room
 
-A name-only shortcut is cheap but cannot tell whether *The Watch* is a guardroom or a tavern. A required room template is consistent but forces a captain’s bedroom and office into a single category. **Proposed: optional structured intent.** Start with one or more purposes and optional style. Test occupant, wealth and condition on real rooms before making them standard fields. Blank means unspecified. Renaming a region does not change its purpose.
+A name-only shortcut is cheap but cannot tell whether *The Watch* is a guardroom or a tavern. A required room template is consistent but forces a captain’s bedroom and office into a single category. **Chosen: optional structured intent (R8).** Authors can specify several purposes, several styles, either or neither. Leave occupant, wealth and condition for a later comparison. Blank means unspecified. Renaming a region does not change its purpose.
 
 Intent says what the author wants. The palette records looks under consideration. Placements record what is there. A lamp in the palette is not a lamp already in the room. A prop can serve multiple purposes; an alternate use is not a claim about collision, support or gameplay. Matching a room is a suggestion, not a placement restriction.
 
