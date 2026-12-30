@@ -1,7 +1,6 @@
 # A feature that offers a choice when used
 
-Part of [design.md](design.md). Status: draft, waiting on ruling R21 on the
-story, [rpg-project#1949](https://github.com/KirkDiggler/rpg-project/issues/1949).
+Part of [design.md](design.md). Status: shape settled by ruling R21 (approach 1), 30 December 2026; story [rpg-project#1949](https://github.com/KirkDiggler/rpg-project/issues/1949).
 
 ## What we want
 
@@ -88,6 +87,6 @@ option is the case that exists today, unchanged.
 Not accepted: a Disengage-only Cunning Action under its own name, renamed
 later.
 
-## Ruling asked
+## Ruling
 
-R21, on the story: is approach 1 the shape?
+R21: approach 1 is the shape. KirkDiggler, 30 December 2026.
