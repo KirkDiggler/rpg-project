@@ -16,23 +16,29 @@ technical authority. Leading grants no authority to delegate or publish.
 Recover the parent outcome and its observable finish line from the conversation
 and existing brief. A **milestone** is progress toward that outcome; an
 **assignment** is bounded work given to an owner. Neither completion proves the
-parent outcome. Keep all three distinct in the brief, shared picture and
+parent outcome. Keep all three distinct in the brief, progress reports and
 handoffs. Retain the current Team, decisions, constraints, ownership and explicit
 pauses; do not restart discovery or turn an idea into an assignment.
 
 Reconcile active work and owners before arranging more work; do not duplicate
 an active assignment. If delegation is authorized and available, use visible
-asynchronous builders for bounded implementation under the workspace's dispatch
-rules. Give each the goal, scope, owner, constraints, relevant decisions, required
+asynchronous builders for bounded implementation, following the workspace's
+[dispatch load chain (§1)](../../../docs/teams/roles/working-agreements.md#1-dispatch-briefs-must-point-here--fresh-agents-inherit-nothing)
+and [model and context selection (§9)](../../../docs/teams/roles/working-agreements.md#9-match-the-model-and-context-to-the-task).
+Give each the goal, scope, owner, constraints, relevant decisions, required
 evidence and stop boundary. Arrange a return signal for each independent builder;
 one builder's return does not imply another has returned. If authority or tools
 are missing, name the blocked work and continue independent authorized work.
 
 Stay available while builders work: answer the operator, investigate narrow
 questions and route changes without synchronously waiting when useful work is
-available. When a shared visual picture is available, read it before editing,
-preserve human edits, and keep the goal, journey, evidence, outstanding decisions,
-blockers, owners and next moves visible. Otherwise use the existing brief.
+available. For story work, keep the operator-facing **week-goal issue**, **story
+issue** (including its state, rulings and shown work) and **overview page** current
+as the [story skill](../story/SKILL.md#the-shapes) specifies; use its
+[reporting guidance](../story/SKILL.md#when-to-do-what) for slice status. When a
+shared session Page is available, use it to complement those records: read it
+before editing, preserve human edits, and keep the goal, journey, evidence, outstanding decisions,
+blockers, owners and next moves visible. Without a Page, use the existing brief.
 
 ## Choose the next move
 
