@@ -9,6 +9,7 @@ Follows the status and effects story, rpg-project#1859.
 | [class-rows.md](class-rows.md) | All twelve classes, levels 1 to 3, as rows of what each level brings and what each row waits on |
 | [edition-picks.md](edition-picks.md) | Where 2014 and 2024 differ at these levels, and what was picked |
 | [what-exists.md](what-exists.md) | What the engine already does that this work reuses, as read on 28 December 2026 |
+| [features-that-choose.md](features-that-choose.md) | A feature that offers a choice when used: what we want, what the build cannot say, the shape asked |
 
 No walkthrough exists yet. The design holds the shape and the rulings; owners
 and contracts are not settled, and the walkthrough is written when they are.

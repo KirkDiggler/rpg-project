@@ -97,6 +97,10 @@ the offer are the tooling that exists; the pool is
 | R18 | The work starts with the one 2014 subclass per class. Whether added subclasses are original or from the published books is decided when the first one is added. | settled | rulebook | KirkDiggler | 2026-12-29 |
 | R19 | The ranger takes the 2024 Deft Explorer in place of Natural Explorer: Expertise in one skill and two languages. The 2014 feature does nothing in this game. | settled | rulebook | KirkDiggler | 2026-12-29 |
 | R20 | Casting beyond level 1 spells from level 1 slots is its own story, rpg-project#1951, run separately from this one. | settled | rulebook, session | KirkDiggler | 2026-12-29 |
+| R21 | A feature that offers a choice when used: one feature describes its options, a row per option. See [features-that-choose.md](features-that-choose.md). | open — on the story | rulebook, session | | |
+| R22 | A level the class table fills and this build cannot: refused, or taken silently. | open — on the story | rulebook | | |
+| R23 | Danger Sense: a sight fact on the save first, or the broader advantage now. | open — on the story | rulebook | | |
+| R24 | Berserker: exhaustion first, or Frenzy without its cost. | open — on the story | rulebook | | |
 
 ## Open
 
