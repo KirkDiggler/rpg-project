@@ -98,7 +98,7 @@ the offer are the tooling that exists; the pool is
 | R19 | The ranger takes the 2024 Deft Explorer in place of Natural Explorer: Expertise in one skill and two languages. The 2014 feature does nothing in this game. | settled | rulebook | KirkDiggler | 2026-12-29 |
 | R20 | Casting beyond level 1 spells from level 1 slots is its own story, rpg-project#1951, run separately from this one. | settled | rulebook, session | KirkDiggler | 2026-12-29 |
 | R21 | A feature that offers a choice when used: one feature describes its options, a row per option. See [features-that-choose.md](features-that-choose.md). | settled | rulebook, session | KirkDiggler | 2026-12-30 |
-| R22 | A level the class table fills and this build grants nothing at is refused, naming what is not built. Levels that grant part of their table are not covered. | settled | rulebook | KirkDiggler | 2026-12-30 |
+| R22 | A level is taken with whatever the build has. Nothing refuses a level for content not yet built, and nothing reports it. Characters are created fresh before every playtest. An earlier cut refused such a level; it was withdrawn when the operator ruled out carrying characters between builds before beta. A build version on the sheet is a migration note, not built. | settled | rulebook | KirkDiggler | 2026-12-30 |
 | R23 | Danger Sense waits for a sight fact on the save; the broader advantage is not built. | settled | rulebook | KirkDiggler | 2026-12-30 |
 | R24 | Exhaustion is built before the Berserker's rows; Frenzy does not ship without its cost. | settled | rulebook | KirkDiggler | 2026-12-30 |
 
